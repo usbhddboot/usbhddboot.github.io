@@ -1,268 +1,788 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="theme-color" content="#0062E6">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Thêm Windows PE &amp; Gói Ứng Dụng Vào USB BOOT - USB HDD BOOT</title>
 
-  <title>Hướng dẫn thêm Windows PE vào USB BOOT | USB HDD BOOT</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Hướng dẫn chi tiết cách tải và thêm Windows PE 7/8.1/10 (32-bit, 64-bit) vào thư mục WINPE và gói driver ứng dụng vào thư mục APPS trên USB HDD BOOT để cứu hộ máy tính.">
+    <meta name="keywords" content="Windows PE, thêm Windows PE vào USB BOOT, USB HDD BOOT, W10PE64.WIM, Appx64.iso, thư mục WINPE, thư mục APPS, cứu hộ máy tính, ghost Windows">
+    <meta name="author" content="Hoàng Đợi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#091e3a">
+    <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" />
+    <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
 
-  <!-- SEO -->
-  <meta name="description" content="Hướng dẫn chi tiết cách thêm Windows PE vào USB BOOT để cứu hộ máy tính, chia ổ, ghost, và cài lại Windows dễ dàng.">
-  <meta name="keywords" content="Windows PE, USB BOOT, thêm Windows PE, cứu hộ máy tính, ghost Windows, chia ổ">
-  <meta name="author" content="Hoàng Đợi">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">
+    <!-- Open Graph Meta (Facebook, Zalo) -->
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:site_name" content="USB HDD BOOT">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Hướng dẫn thêm Windows PE vào USB BOOT - USB HDD BOOT">
+    <meta property="og:description" content="Chi tiết cách tải và tích hợp Windows PE 7/8.1/10 cùng gói driver, ứng dụng cứu hộ vào USB HDD BOOT nhanh chóng và chính xác.">
+    <meta property="og:url" content="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">
+    <meta property="og:image" content="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot-1024x1024.webp">
+    <meta property="og:image:alt" content="Hướng dẫn thêm Windows PE vào USB BOOT">
+    <meta property="article:author" content="Hoàng Đợi">
+    <meta property="article:published_time" content="2025-05-04T06:43:00+07:00">
+    <meta property="article:modified_time" content="2026-11-26T19:28:00+07:00">
 
-  <!-- Icons -->
-  <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" href="https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png">
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@usbhddboot">
+    <meta name="twitter:title" content="Hướng dẫn thêm Windows PE vào USB BOOT - USB HDD BOOT">
+    <meta name="twitter:description" content="Hướng dẫn thêm tệp WIM Windows PE và gói ứng dụng APPS vào USB HDD BOOT để cứu hộ, chia ổ và cài Windows.">
+    <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot-1024x1024.webp">
 
-  <!-- Open Graph -->
-  <meta property="og:locale" content="vi_VN">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Hướng dẫn thêm Windows PE vào USB BOOT">
-  <meta property="og:description" content="Chi tiết cách thêm Windows PE vào USB BOOT để cứu hộ máy tính, ghost, chia ổ, và nhiều tác vụ khác.">
-  <meta property="og:url" content="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">
-  <meta property="og:image" content="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot.jpg">
-  <meta property="og:image:secure_url" content="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot.jpg">
-  <meta property="og:image:alt" content="Hướng dẫn thêm Windows PE vào USB BOOT">
-  <meta property="article:published_time" content="2025-05-04T00:00:00+07:00">
-  <meta property="article:modified_time" content="2025-12-22T00:00:00+07:00">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hướng dẫn thêm Windows PE vào USB BOOT">
-  <meta name="twitter:description" content="Chi tiết cách thêm Windows PE vào USB BOOT để cứu hộ máy tính, ghost, chia ổ, và nhiều tác vụ khác.">
-  <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot.jpg">
-  <meta name="twitter:site" content="@usbhddboot">
-
-  <!-- Structured Data: Article -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Hướng dẫn thêm Windows PE vào USB BOOT",
-    "description": "Hướng dẫn chi tiết cách thêm Windows PE vào USB BOOT để cứu hộ máy tính, chia ổ, ghost, và cài lại Windows dễ dàng.",
-    "inLanguage": "vi-VN",
-    "url": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html",
-    "image": [
-      "https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot.jpg"
-    ],
-    "author": {
-      "@type": "Person",
-      "name": "Hoàng Đợi"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "USB HDD BOOT",
-      "url": "https://usbhddboot.github.io/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
-        "width": 1070,
-        "height": 1070
-      }
-    },
-    "datePublished": "2025-05-04T00:00:00+07:00",
-    "dateModified": "2025-12-22T00:00:00+07:00",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html"
+    <!-- Structured Data (JSON-LD: TechArticle + HowTo + BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Trang chủ",
+              "item": "https://usbhddboot.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hướng dẫn sử dụng",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Thêm Windows PE vào USB BOOT",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html"
+            }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html#article",
+          "headline": "Hướng dẫn thêm Windows PE vào USB BOOT",
+          "description": "Hướng dẫn chi tiết cách thêm Windows PE vào USB BOOT để cứu hộ máy tính, chia ổ, ghost, và cài lại Windows dễ dàng.",
+          "image": "https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot-1024x1024.webp",
+          "inLanguage": "vi-VN",
+          "author": {
+            "@type": "Person",
+            "name": "Hoàng Đợi"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "USB HDD BOOT",
+            "url": "https://usbhddboot.github.io/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
+              "width": 1070,
+              "height": 1070
+            }
+          },
+          "datePublished": "2025-05-04T06:43:00+07:00",
+          "dateModified": "2026-11-26T19:28:00+07:00",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html"
+          }
+        },
+        {
+          "@type": "HowTo",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html#howto",
+          "name": "Cách thêm Windows PE và gói ứng dụng cứu hộ vào USB HDD BOOT",
+          "description": "Hướng dẫn tải tệp WIM Windows PE và gói ứng dụng ISO để tích hợp đúng thư mục trên USB HDD BOOT.",
+          "image": "https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot.webp",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Tải về phiên bản Windows PE (.WIM) và chép vào thư mục WINPE",
+              "text": "Chọn tải phiên bản Windows PE 7, 8.1 hoặc 10 (32-bit/64-bit), sau đó chép vào thư mục WINPE trên USB BOOT và đổi tên chính xác như W10PE64.WIM hoặc W10PE32.WIM.",
+              "image": "https://usbhddboot.github.io/assets/images/huong-dan-them-winpe-vao-usb-boot.webp"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Tải gói ứng dụng, driver (.ISO) và chép vào thư mục APPS",
+              "text": "Tải gói ứng dụng cho WinPE 32-bit hoặc 64-bit, chép vào thư mục APPS trên USB BOOT và đặt tên đúng là Appx86.iso hoặc Appx64.iso.",
+              "image": "https://usbhddboot.github.io/assets/images/huong-dan-them-goi-ung-dung-cho-winpe.webp"
+            }
+          ]
+        }
+      ]
     }
-  }
-  </script>
+    </script>
 
-  <!-- Fonts + CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Preconnect & Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-  <style>
-    body { font-family: 'Roboto', sans-serif; line-height: 1.7; padding-top: 0; }
-    h1, h2 { color: #0062E6; margin-top: 30px; }
-    table th, table td { text-align: center; vertical-align: middle; }
+    <style>
+        :root {
+            --brand-dark: #091e3a;
+            --brand-primary: #0052cc;
+            --surface-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+        }
 
-    .hero{
-      background: linear-gradient(to right, #0062E6, #33AEFF);
-      color: #fff;
-      padding: 80px 20px 40px;
-      text-align: center;
-    }
-    .btn-custom{ margin: 10px; }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    .content-wrap{
-      max-width: 980px;
-      margin: 0 auto;
-    }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-main);
+            line-height: 1.7;
+            background-color: var(--surface-light);
+        }
 
-    footer{
-      background-color: #007BFF;
-      color: #fff;
-      padding: 20px 0;
-      margin-top: 40px;
-    }
-  </style>
+        section {
+            scroll-margin-top: 76px;
+        }
+
+        /* Navbar đồng bộ toàn website */
+        .navbar-custom {
+            background-color: rgba(9, 30, 58, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .nav-link {
+            color: #e2e8f0;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus,
+        .navbar-custom .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Hero Section tương phản cao (> 7:1) */
+        .hero {
+            background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
+            color: #ffffff;
+            padding: 64px 0 60px;
+        }
+
+        .breadcrumb-hero .breadcrumb-item,
+        .breadcrumb-hero .breadcrumb-item a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-hero .breadcrumb-item a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-hero .breadcrumb-item.active {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .breadcrumb-hero .breadcrumb-item + .breadcrumb-item::before {
+            color: #94a3b8;
+        }
+
+        .hero-subtitle {
+            color: #e2e8f0;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .btn-hero-primary {
+            background-color: #ffffff;
+            color: var(--brand-dark);
+            font-weight: 700;
+            border: 2px solid #ffffff;
+            padding: 0.7rem 1.6rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-primary:hover {
+            background-color: #e2e8f0;
+            border-color: #e2e8f0;
+            color: var(--brand-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-outline {
+            background-color: transparent;
+            color: #ffffff;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            padding: 0.7rem 1.6rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-outline:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 16px -4px rgba(9, 30, 58, 0.05);
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 575.98px) {
+            .content-card {
+                padding: 1.5rem 1.25rem;
+            }
+        }
+
+        .section-heading {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .section-heading i {
+            color: var(--brand-primary);
+        }
+
+        .benefit-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 1.25rem;
+        }
+
+        .benefit-list li {
+            position: relative;
+            padding-left: 1.85rem;
+            margin-bottom: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        .benefit-list li i {
+            position: absolute;
+            left: 0;
+            top: 0.22rem;
+            color: var(--brand-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Bảng tải tệp tin */
+        .winpe-table thead th {
+            background-color: var(--brand-dark);
+            color: #ffffff;
+            font-weight: 600;
+            border-color: var(--brand-dark);
+            padding: 0.85rem 1rem;
+            vertical-align: middle;
+        }
+
+        .winpe-table tbody td {
+            padding: 0.85rem 1rem;
+            vertical-align: middle;
+            border-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .winpe-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .file-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #0f172a;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 0.22rem 0.55rem;
+            border-radius: 0.4rem;
+            display: inline-block;
+        }
+
+        .folder-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            color: var(--brand-primary);
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.35rem;
+        }
+
+        .btn-winpe-download {
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            padding: 0.38rem 0.85rem;
+            border-radius: 0.45rem;
+            font-size: 0.875rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-winpe-download:hover {
+            background-color: #003d99;
+            color: #ffffff;
+        }
+
+        .btn-apps-download {
+            background-color: #15803d;
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            padding: 0.38rem 0.85rem;
+            border-radius: 0.45rem;
+            font-size: 0.875rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-apps-download:hover {
+            background-color: #166534;
+            color: #ffffff;
+        }
+
+        .alert-note {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 5px solid #d97706;
+            border-radius: 0.65rem;
+            padding: 1rem 1.25rem;
+            color: #78350f;
+            font-size: 0.95rem;
+        }
+
+        /* Footer đồng bộ */
+        footer {
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="container content-wrap">
-      <h1 class="display-5 fw-bold">Hướng dẫn thêm Windows PE vào USB BOOT</h1>
-      <p class="lead">Chi tiết cách tích hợp Windows PE để cứu hộ máy tính nhanh chóng</p>
-      <a href="https://usbhddboot.github.io" class="btn btn-light btn-lg btn-custom">Trang chủ</a>
-      <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="btn btn-outline-light btn-lg btn-custom">Hướng dẫn sử dụng</a>
-    </div>
-  </header>
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
+                <i class="bi bi-usb-drive-fill text-info" aria-hidden="true"></i>
+                <span>USB HDD BOOT</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#winpe">1. Tải Windows PE</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#apps">2. Gói ứng dụng WinPE</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn cơ bản</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Tải USB HDD BOOT
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-  <!-- Nội dung -->
-  <main class="container py-4 content-wrap">
-    <p><strong>Windows PE</strong> (Windows Preinstallation Environment) là công cụ cực kỳ hữu ích trong việc cứu hộ máy tính. Nó giúp bạn thực hiện các thao tác như phục hồi hệ điều hành, sao lưu dữ liệu, ghost ổ đĩa, chia ổ, và cài lại Windows nhanh chóng. Việc thêm <strong>Windows PE vào USB BOOT</strong> giúp bạn có một công cụ cứu hộ di động mạnh mẽ, luôn sẵn sàng khi máy tính gặp sự cố.</p>
+    <!-- Header Hero Section -->
+    <header class="hero text-center">
+        <div class="container">
+            <nav aria-label="Breadcrumb" class="d-flex justify-content-center mb-3">
+                <ol class="breadcrumb breadcrumb-hero mb-0">
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Thêm Windows PE vào USB BOOT</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 fw-bold mb-3">Hướng dẫn thêm Windows PE vào USB BOOT</h1>
+            <p class="lead hero-subtitle mb-4">
+                Chi tiết cách tích hợp môi trường cứu hộ Windows PE 7/8.1/10 cùng bộ driver và ứng dụng chuyên dụng để cứu hộ máy tính nhanh chóng.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://usbhddboot.github.io/" class="btn btn-hero-primary btn-lg">
+                    <i class="bi bi-house-door me-2" aria-hidden="true"></i>Trang chủ
+                </a>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="btn btn-hero-outline btn-lg">
+                    <i class="bi bi-book me-2" aria-hidden="true"></i>Hướng dẫn sử dụng
+                </a>
+            </div>
+        </div>
+    </header>
 
-    <img src="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot.jpg"
-         alt="Hướng dẫn thêm Windows PE vào USB BOOT"
-         class="img-fluid rounded shadow mb-4 d-block mx-auto"
-         loading="lazy">
+    <!-- Nội dung chính -->
+    <main class="py-5">
+        <div class="container" style="max-width: 920px;">
 
-    <h2>Chuẩn bị trước khi thêm WinPE</h2>
-    <ul>
-      <li>USB/HDD đã tạo boot bằng USB HDD BOOT</li>
-      <li>Dung lượng trống đủ cho file WIM/ISO</li>
-      <li>Biết WinPE bạn cần dùng là 32-bit hay 64-bit để tải đúng bản</li>
-    </ul>
+            <!-- Giới thiệu -->
+            <article class="content-card">
+                <p class="fs-5 text-dark mb-4">
+                    <strong>Windows PE</strong> (Windows Preinstallation Environment) là môi trường hệ điều hành thu gọn cực kỳ hữu ích trong việc cứu hộ máy tính. Nó giúp bạn thực hiện các thao tác như phục hồi hệ điều hành, sao lưu dữ liệu, ghost ổ đĩa, chia ổ và cài lại Windows nhanh chóng. Việc thêm <strong>Windows PE vào USB BOOT</strong> giúp bạn sở hữu một công cụ cứu hộ di động mạnh mẽ, luôn sẵn sàng khi máy tính gặp sự cố.
+                </p>
 
-    <div class="alert alert-warning">
-      <strong>Lưu ý an toàn:</strong> Chỉ tải WinPE/Apps từ nguồn tin cậy do USB HDD BOOT cung cấp. Không dùng file lạ để tránh mã độc.
-    </div>
+                <figure class="text-center my-4">
+                    <img src="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot.webp"
+                         alt="Hướng dẫn thêm Windows PE vào USB BOOT"
+                         width="600"
+                         height="400"
+                         fetchpriority="high"
+                         class="img-fluid rounded-3 border shadow-sm mx-auto d-block">
+                    <figcaption class="text-muted small mt-2">
+                        Tích hợp môi trường cứu hộ Windows PE đa phiên bản vào USB HDD BOOT
+                    </figcaption>
+                </figure>
 
-    <p><strong>Lợi ích của việc sử dụng Windows PE trên USB BOOT:</strong></p>
-    <ul>
-      <li><strong>Cứu hộ máy tính</strong>: Khôi phục hệ điều hành khi máy tính không thể khởi động.</li>
-      <li><strong>Sao lưu và phục hồi dữ liệu</strong>: Lưu trữ và phục hồi dữ liệu quan trọng.</li>
-      <li><strong>Cài đặt lại Windows</strong>: Cài đặt mới hoặc sửa chữa hệ điều hành Windows.</li>
-    </ul>
+                <h2 class="h5 fw-bold text-dark mb-3">Lợi ích của việc sử dụng Windows PE trên USB BOOT:</h2>
+                <ul class="benefit-list">
+                    <li>
+                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                        <span><strong>Cứu hộ máy tính:</strong> Khởi động vào giao diện đồ họa trực quan để sửa lỗi boot và khôi phục hệ điều hành khi Windows không thể vào được.</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                        <span><strong>Sao lưu và phục hồi dữ liệu:</strong> Truy cập ổ cứng để sao chép dữ liệu quan trọng, ghost hoặc phân vùng lại ổ đĩa an toàn.</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                        <span><strong>Cài đặt lại Windows:</strong> Cài đặt mới hoặc sửa chữa các phiên bản hệ điều hành Windows trực tiếp từ file ISO.</span>
+                    </li>
+                </ul>
 
-    <p>Hãy cùng tìm hiểu các bước cụ thể trong hướng dẫn dưới đây để thêm <strong>Windows PE vào USB BOOT</strong> của bạn!</p>
+                <p class="text-secondary mb-0">
+                    Hãy cùng thực hiện theo 2 bước chi tiết dưới đây để thêm <strong>Windows PE</strong> và <strong>gói ứng dụng đi kèm</strong> vào USB BOOT của bạn!
+                </p>
+            </article>
 
-    <h2>1. Tải về Windows PE</h2>
-    <p>Dưới đây là một số phiên bản Windows PE mà bạn có thể lựa chọn tải về và thêm vào usb boot để sử dụng.</p>
-    <p><strong>Hướng dẫn:</strong> Sau khi tải về, sao chép file <code>.WIM</code> vào thư mục <code>WINPE</code> và đổi tên tập tin theo đúng như bảng sau:</p>
+            <!-- Mục 1: Tải về Windows PE -->
+            <section class="content-card" id="winpe">
+                <h2 class="section-heading">
+                    <i class="bi bi-windows" aria-hidden="true"></i>
+                    <span>1. Tải về Windows PE và chép vào thư mục WINPE</span>
+                </h2>
+                <p class="text-muted mb-2">
+                    Dưới đây là các phiên bản Windows PE (32-bit và 64-bit) tương thích tốt với USB HDD BOOT để bạn lựa chọn tải về.
+                </p>
+                <p class="text-dark mb-4">
+                    <strong>Cách thực hiện:</strong> Sau khi tải về, hãy sao chép tệp <code>.WIM</code> vào thư mục <span class="folder-pill">WINPE</span> trên USB BOOT và đổi tên tập tin theo đúng quy định trong bảng sau:
+                </p>
 
-    <img src="https://usbhddboot.github.io/assets/images/huong-dan-them-winpe-vao-usb-boot.png"
-         alt="Hướng dẫn sao chép WinPE vào USB HDD BOOT"
-         class="img-fluid rounded shadow mb-4 d-block mx-auto"
-         loading="lazy">
+                <figure class="text-center mb-4">
+                    <img loading="lazy"
+                         src="https://usbhddboot.github.io/assets/images/huong-dan-them-winpe-vao-usb-boot.webp"
+                         alt="Hướng dẫn sao chép tệp WIM Windows PE vào thư mục WINPE của USB HDD BOOT"
+                         width="600"
+                         height="310"
+                         class="img-fluid rounded-3 border shadow-sm mx-auto d-block">
+                    <figcaption class="text-muted small mt-2">
+                        Vị trí thư mục <code>WINPE</code> và tên các tệp <code>.WIM</code> chuẩn trên USB BOOT
+                    </figcaption>
+                </figure>
 
-    <table class="table table-bordered">
-      <thead class="table-primary">
-        <tr>
-          <th>Phiên bản</th>
-          <th>Tập tin</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Windows PE 10 - 32 bit</td>
-          <td>W10PE32.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EvxvWmMoFb9DqZref7M7jkcB4rqKiFJCPyZA77ZZ_02_Sw?e=2Xqty8"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm btn-primary mt-2">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Windows PE 10 - 64 bit</td>
-          <td>W10PE64.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/Ev4Rj-H7rCtOuZlNGkt82V4BewE0mh7d-zCQOwTCeri5GQ?e=Ru3lHr"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm btn-primary mt-2">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Windows PE 8.1 - 32 bit</td>
-          <td>W8PE32.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/Eramksrm02RGvSYypAXyWDgBUHko9Xnj3nDQYEwaKlJshw?e=Jbyj6b"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm btn-primary mt-2">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Windows PE 8.1 - 64 bit</td>
-          <td>W8PE64.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EoBPfoeK8cxDp1ztm7-BGwMBt1Ywc4eGs6tUS6FP1VVRtA?e=4s8BBu"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm btn-primary mt-2">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Windows PE 7 - 32 bit</td>
-          <td>W7PE32.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EtckEoNnvlNJqP4pC7wArPABekvSksHUfvExnUSUBFxhow?e=eErY3L"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm btn-primary mt-2">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Windows PE 7 - 64 bit</td>
-          <td>W7PE64.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/Eo9Y_2-LUmFEtOb8MllwpyABF_LvqN8K5irOXL-UsmbkEA?e=fc3O2h"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm btn-primary mt-2">Tải xuống</a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+                <div class="table-responsive">
+                    <table class="table table-bordered winpe-table mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Phiên bản Windows PE</th>
+                                <th scope="col" class="text-center" style="width: 230px;">Tên tập tin quy định</th>
+                                <th scope="col" class="text-center" style="width: 150px;">Liên kết tải</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Windows PE 10 - 32 bit</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">W10PE32.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="W10PE32.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EvxvWmMoFb9DqZref7M7jkcB4rqKiFJCPyZA77ZZ_02_Sw?e=2Xqty8" target="_blank" rel="noopener noreferrer" class="btn btn-winpe-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Windows PE 10 - 64 bit</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">W10PE64.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="W10PE64.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/Ev4Rj-H7rCtOuZlNGkt82V4BewE0mh7d-zCQOwTCeri5GQ?e=cMEuHr" target="_blank" rel="noopener noreferrer" class="btn btn-winpe-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Windows PE 8.1 - 32 bit</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">W8PE32.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="W8PE32.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/Eramksrm02RGvSYypAXyWDgBUHko9Xnj3nDQYEwaKlJshw?e=Jbyj6b" target="_blank" rel="noopener noreferrer" class="btn btn-winpe-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Windows PE 8.1 - 64 bit</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">W8PE64.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="W8PE64.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EoBPfoeK8cxDp1ztm7-BGwMBt1Ywc4eGs6tUS6FP1VVRtA?e=4s8BBu" target="_blank" rel="noopener noreferrer" class="btn btn-winpe-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Windows PE 7 - 32 bit</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">W7PE32.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="W7PE32.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EtckEoNnvlNJqP4pC7wArPABekvSksHUfvExnUSUBFxhow?e=eErY3L" target="_blank" rel="noopener noreferrer" class="btn btn-winpe-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Windows PE 7 - 64 bit</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">W7PE64.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="W7PE64.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/Eo9Y_2-LUmFEtOb8MllwpyABF_LvqN8K5irOXL-UsmbkEA?e=fc3O2h" target="_blank" rel="noopener noreferrer" class="btn btn-winpe-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-    <h2>2. Tải về gói ứng dụng cho Windows PE</h2>
-    <p>Dưới đây là gói Driver và các ứng dụng cứu hộ máy tính có thể chạy được trong môi trường Windows PE.</p>
-    <p><strong>Hướng dẫn:</strong> Sau khi tải về, chép file <code>.ISO</code> vào thư mục <code>APPS</code> và đổi tên tập tin theo đúng theo bảng sau:</p>
+            <!-- Mục 2: Tải về gói ứng dụng cho Windows PE -->
+            <section class="content-card" id="apps">
+                <h2 class="section-heading">
+                    <i class="bi bi-grid-fill" aria-hidden="true"></i>
+                    <span>2. Tải về gói ứng dụng &amp; Driver cho Windows PE</span>
+                </h2>
+                <p class="text-muted mb-2">
+                    Dưới đây là gói Driver (mạng LAN/Wi-Fi, ổ cứng NVMe/RAID) và bộ ứng dụng cứu hộ máy tính chạy trực tiếp bên trong môi trường Windows PE.
+                </p>
+                <p class="text-dark mb-4">
+                    <strong>Cách thực hiện:</strong> Sau khi tải về, hãy sao chép tệp <code>.iso</code> vào thư mục <span class="folder-pill">APPS</span> trên USB BOOT và đổi tên tập tin theo đúng quy định trong bảng sau:
+                </p>
 
-    <img src="https://usbhddboot.github.io/assets/images/huong-dan-them-goi-ung-dung-cho-winpe.png"
-         alt="Hướng dẫn sao chép gói ứng dụng cho WinPE vào USB HDD BOOT"
-         class="img-fluid rounded shadow mb-4 d-block mx-auto"
-         loading="lazy">
+                <figure class="text-center mb-4">
+                    <img loading="lazy"
+                         src="https://usbhddboot.github.io/assets/images/huong-dan-them-goi-ung-dung-cho-winpe.webp"
+                         alt="Hướng dẫn sao chép gói ứng dụng Appx86.iso và Appx64.iso vào thư mục APPS của USB HDD BOOT"
+                         width="600"
+                         height="310"
+                         class="img-fluid rounded-3 border shadow-sm mx-auto d-block">
+                    <figcaption class="text-muted small mt-2">
+                        Vị trí thư mục <code>APPS</code> chứa gói phần mềm và driver cho WinPE
+                    </figcaption>
+                </figure>
 
-    <table class="table table-bordered">
-      <thead class="table-success">
-        <tr>
-          <th>Gói ứng dụng</th>
-          <th>Tập tin</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Ứng dụng cho WinPE 32 bit</td>
-          <td>Appx86.iso<br>
-            <a href="https://1drv.ms/u/c/089b9dc3d422648c/EZJY7H-jnBxLvosW8C_d_MUBC13b75MC7jH7PapAjl3jDQ?e=kmojZi"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm btn-success mt-2">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Ứng dụng cho WinPE 64 bit</td>
-          <td>Appx64.iso<br>
-            <a href="https://1drv.ms/u/c/089b9dc3d422648c/EU3NIXLSDX9HgkaN5HdEqHkBMyb6INeYRlbIoZzlfpFT8g?e=CDMRJh"
-               target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm btn-success mt-2">Tải xuống</a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered winpe-table mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Gói ứng dụng &amp; Driver</th>
+                                <th scope="col" class="text-center" style="width: 230px;">Tên tập tin quy định</th>
+                                <th scope="col" class="text-center" style="width: 150px;">Liên kết tải</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ứng dụng &amp; Driver cho WinPE 32 bit</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">Appx86.iso</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="Appx86.iso" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/u/c/089b9dc3d422648c/EZJY7H-jnBxLvosW8C_d_MUBC13b75MC7jH7PapAjl3jDQ?e=kmojZi" target="_blank" rel="noopener noreferrer" class="btn btn-apps-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ứng dụng &amp; Driver cho WinPE 64 bit</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">Appx64.iso</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="Appx64.iso" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/u/c/089b9dc3d422648c/EU3NIXLSDX9HgkaN5HdEqHkBMyb6INeYRlbIoZzlfpFT8g?e=CDMRJh" target="_blank" rel="noopener noreferrer" class="btn btn-apps-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-    <h2>Kết luận</h2>
-    <p>Như vậy, qua các bước hướng dẫn chi tiết trên, bạn đã biết cách tải về và tích hợp Windows PE vào USB BOOT. Sau khi hoàn tất quá trình này, bạn có thể sử dụng USB để cứu hộ máy tính, chia ổ cứng, ghost, và cài đặt lại hệ điều hành Windows một cách nhanh chóng và dễ dàng. Nếu trong quá trình thực hiện có bất kỳ thắc mắc hoặc gặp lỗi, đừng ngần ngại phản hồi với chúng tôi qua fanpage USB HDD BOOT
-      <a href="https://fb.me/usbhddboot" target="_blank" rel="noopener noreferrer">https://fb.me/usbhddboot</a>
-    </p>
-    <p>Cảm ơn bạn đã tin tưởng sử dụng phần mềm USB HDD BOOT – một công cụ miễn phí, tiện dụng và không ngừng được cải tiến nhằm phục vụ tốt nhất cho công việc của mọi người!</p>
-  </main>
+                <div class="alert-note d-flex align-items-start gap-2" role="note">
+                    <i class="bi bi-exclamation-triangle-fill text-warning fs-5 flex-shrink-0 mt-1" aria-hidden="true"></i>
+                    <div>
+                        <strong>Lưu ý quan trọng:</strong> Hãy phân biệt đúng 2 thư mục đích và chữ hoa/thường: các tệp hệ điều hành <code>.WIM</code> đặt trong thư mục <code>WINPE</code>, còn các tệp gói phần mềm <code>Appx86.iso</code> / <code>Appx64.iso</code> đặt trong thư mục <code>APPS</code>. Nếu thiếu tệp trong thư mục <code>APPS</code>, màn hình Desktop của WinPE sẽ không hiển thị đầy đủ biểu tượng công cụ cứu hộ.
+                    </div>
+                </div>
+            </section>
 
-  <!-- Footer -->
-  <footer class="text-center">
-    <p>© 2025 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
-  </footer>
+            <!-- Kết luận & Hỗ trợ -->
+            <section class="content-card mb-0">
+                <h2 class="section-heading">
+                    <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                    <span>Kết luận &amp; Hỗ trợ kỹ thuật</span>
+                </h2>
+                <p class="text-secondary">
+                    Như vậy, qua các bước hướng dẫn chi tiết trên, bạn đã biết cách tải về và tích hợp <strong>Windows PE</strong> cùng bộ ứng dụng cứu hộ vào <strong>USB BOOT</strong>. Sau khi hoàn tất, bạn có thể khởi động vào WinPE để cứu hộ máy tính, chia ổ cứng, ghost và cài đặt lại hệ điều hành Windows một cách nhanh chóng. Nếu trong quá trình thực hiện có bất kỳ thắc mắc hoặc gặp lỗi, đừng ngần ngại phản hồi qua fanpage chính thức của <strong>USB HDD BOOT</strong>:
+                </p>
+                <div class="mb-3">
+                    <a href="https://m.me/usbhddboot" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary fw-semibold">
+                        <i class="bi bi-messenger me-2" aria-hidden="true"></i>Nhắn tin hỗ trợ qua Fanpage USB HDD BOOT
+                    </a>
+                </div>
+                <p class="text-secondary mb-0">
+                    Cảm ơn bạn đã tin tưởng sử dụng phần mềm <strong>USB HDD BOOT</strong> – một công cụ miễn phí, tiện dụng và không ngừng được cải tiến nhằm phục vụ tốt nhất cho công việc của mọi người!
+                </p>
+            </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        </div>
+    </main>
+
+    <!-- Footer đồng bộ toàn website -->
+    <footer class="text-center">
+        <div class="container">
+            <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
+                <a href="https://usbhddboot.github.io/">Trang chủ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+            </nav>
+            <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
+            <small class="text-white-50">Công cụ tạo USB cứu hộ máy tính miễn phí chuẩn UEFI &amp; Legacy</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS & Tiện ích giao diện -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Tự đóng menu điều hướng trên mobile khi nhấp ra ngoài hoặc chọn mục
+            var navbar = document.querySelector('.navbar-custom');
+            var navbarCollapse = document.getElementById('mainNavbar');
+
+            if (navbar && navbarCollapse && window.bootstrap) {
+                var closeNavbar = function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+                    }
+                };
+
+                document.addEventListener('click', function (event) {
+                    if (!navbar.contains(event.target)) {
+                        closeNavbar();
+                    }
+                });
+
+                navbarCollapse.querySelectorAll('.nav-link, .btn').forEach(function (link) {
+                    link.addEventListener('click', closeNavbar);
+                });
+            }
+
+            // 2. Sao chép nhanh tên tệp tin quy định (.WIM / .iso)
+            document.querySelectorAll('.copy-name-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var filename = this.getAttribute('data-filename');
+                    if (navigator.clipboard && filename) {
+                        navigator.clipboard.writeText(filename).then(function () {
+                            var icon = btn.querySelector('i');
+                            icon.className = 'bi bi-check2 text-success';
+                            setTimeout(function () {
+                                icon.className = 'bi bi-clipboard';
+                            }, 1500);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>

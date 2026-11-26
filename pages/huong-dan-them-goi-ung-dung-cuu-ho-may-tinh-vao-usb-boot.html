@@ -1,290 +1,936 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0062E6">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Thêm Gói Ứng Dụng Cứu Hộ Máy Tính Vào USB BOOT - USB HDD BOOT</title>
 
-  <title>Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT | USB HDD BOOT</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Hướng dẫn chi tiết cách tải và thêm các gói ứng dụng cứu hộ máy tính (Hiren's Boot, Acronis, Ghost, Partition Wizard, Antivirus) vào thư mục DATA của USB HDD BOOT.">
+    <meta name="keywords" content="thêm ứng dụng vào USB BOOT, gói cứu hộ USB HDD BOOT, Hiren's Boot WIM, Acronis ISO, Norton Ghost, thư mục DATA USB BOOT, cứu hộ máy tính">
+    <meta name="author" content="Hoàng Đợi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#091e3a">
+    <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html" />
+    <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
 
-  <!-- SEO Meta -->
-  <meta name="description" content="Hướng dẫn chi tiết cách thêm gói ứng dụng cứu hộ máy tính vào USB BOOT để giúp việc phục hồi hệ thống, sao lưu, chia ổ, và các tác vụ khác dễ dàng.">
-  <meta name="keywords" content="USB BOOT, ứng dụng cứu hộ máy tính, sao lưu, chia ổ, phục hồi hệ thống">
-  <meta name="author" content="Hoàng Đợi">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">
+    <!-- Open Graph Meta (Facebook, Zalo) -->
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:site_name" content="USB HDD BOOT">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT - USB HDD BOOT">
+    <meta property="og:description" content="Chi tiết cách tải và tích hợp thêm Hiren's Boot, Acronis, Ghost, Partition Wizard và đĩa cứu hộ diệt virus vào USB HDD BOOT.">
+    <meta property="og:url" content="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">
+    <meta property="og:image" content="https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot-1024x1024.webp">
+    <meta property="og:image:alt" content="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT">
+    <meta property="article:author" content="Hoàng Đợi">
+    <meta property="article:published_time" content="2025-05-04T06:43:20+07:00">
+    <meta property="article:modified_time" content="2026-11-26T19:37:00+07:00">
 
-  <!-- Icons -->
-  <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
-  <link rel="apple-touch-icon" href="https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png">
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@usbhddboot">
+    <meta name="twitter:title" content="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT - USB HDD BOOT">
+    <meta name="twitter:description" content="Tích hợp thêm gói cứu hộ WIM/ISO vào thư mục DATA trên USB HDD BOOT nhanh chóng và chính xác.">
+    <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot-1024x1024.webp">
 
-  <!-- Open Graph (Facebook, Zalo) -->
-  <meta property="og:locale" content="vi_VN">
-  <meta property="og:site_name" content="USB HDD BOOT">
-  <meta property="og:title" content="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT">
-  <meta property="og:description" content="Chi tiết cách thêm các gói ứng dụng cứu hộ vào USB BOOT để phục hồi hệ thống, ghost, chia ổ và các tác vụ khác.">
-  <meta property="og:image" content="https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.jpg">
-  <meta property="og:image:secure_url" content="https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.jpg">
-  <meta property="og:image:alt" content="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT">
-  <meta property="og:url" content="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">
-  <meta property="og:type" content="article">
-  <meta property="article:published_time" content="2025-05-04T00:00:00+07:00">
-  <meta property="article:modified_time" content="2025-12-22T00:00:00+07:00">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT">
-  <meta name="twitter:description" content="Chi tiết cách thêm các gói ứng dụng cứu hộ vào USB BOOT để phục hồi hệ thống, ghost, chia ổ và các tác vụ khác.">
-  <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.jpg">
-  <meta name="twitter:image:alt" content="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT">
-
-  <!-- Structured Data (Article) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "@id": "https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html#article",
-    "headline": "Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT",
-    "description": "Hướng dẫn chi tiết cách thêm gói ứng dụng cứu hộ máy tính vào USB BOOT để giúp phục hồi hệ thống, sao lưu, chia ổ và các tác vụ khác.",
-    "url": "https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html",
-    "image": [
-      "https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.jpg"
-    ],
-    "inLanguage": "vi-VN",
-    "author": {
-      "@type": "Person",
-      "name": "Hoàng Đợi"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "USB HDD BOOT",
-      "url": "https://usbhddboot.github.io/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png"
-      }
-    },
-    "datePublished": "2025-05-04T00:00:00+07:00",
-    "dateModified": "2025-12-22T00:00:00+07:00",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html"
+    <!-- Structured Data (JSON-LD: TechArticle + HowTo + BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Trang chủ",
+              "item": "https://usbhddboot.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hướng dẫn sử dụng",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Thêm gói ứng dụng cứu hộ vào USB BOOT",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html"
+            }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html#article",
+          "headline": "Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT",
+          "description": "Hướng dẫn chi tiết cách thêm gói ứng dụng cứu hộ máy tính vào USB BOOT để giúp việc phục hồi hệ thống, sao lưu, chia ổ, và các tác vụ khác dễ dàng.",
+          "image": "https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot-1024x1024.webp",
+          "inLanguage": "vi-VN",
+          "author": {
+            "@type": "Person",
+            "name": "Hoàng Đợi"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "USB HDD BOOT",
+            "url": "https://usbhddboot.github.io/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
+              "width": 1070,
+              "height": 1070
+            }
+          },
+          "datePublished": "2025-05-04T06:43:20+07:00",
+          "dateModified": "2026-11-26T19:37:00+07:00",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html"
+          }
+        },
+        {
+          "@type": "HowTo",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html#howto",
+          "name": "Cách thêm gói ứng dụng cứu hộ máy tính vào USB HDD BOOT",
+          "description": "Các bước tải tệp tin WIM/ISO cứu hộ và tích hợp vào thư mục DATA trên USB BOOT.",
+          "image": "https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.webp",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Tải về các gói ứng dụng cứu hộ",
+              "text": "Truy cập danh sách gói ứng dụng tương thích và tải các tệp tin định dạng .WIM hoặc .ISO cần thiết về máy tính."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Sao chép các tệp vào thư mục DATA trên USB BOOT",
+              "text": "Mở ổ đĩa USB BOOT đã tạo và sao chép các tệp ứng dụng vừa tải vào đúng thư mục DATA."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Kiểm tra chính xác tên tập tin",
+              "text": "Đảm bảo tên các tập tin trong thư mục DATA khớp chính xác với tên quy định, bao gồm cả chữ hoa và chữ thường."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Khởi động lại máy tính và boot từ USB",
+              "text": "Khởi động lại máy tính, nhấn phím tắt Boot Menu (F12, ESC, F2 tùy hãng máy) để chọn USB BOOT và khởi chạy công cụ cứu hộ."
+            }
+          ]
+        }
+      ]
     }
-  }
-  </script>
+    </script>
 
-  <!-- Fonts + Bootstrap CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Preconnect & Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-  <style>
-    body { font-family: 'Roboto', sans-serif; line-height: 1.7; padding-top: 0; }
-    h1, h2 { color: #0062E6; margin-top: 30px; }
-    table th, table td { text-align: center; vertical-align: middle; }
-    .hero {
-      background: linear-gradient(to right, #0062E6, #33AEFF);
-      color: white;
-      padding: 80px 20px 40px;
-      text-align: center;
-    }
-    footer {
-      background-color: #007BFF;
-      color: white;
-      padding: 20px 0;
-      margin-top: 40px;
-    }
-    .btn-custom { margin: 10px; }
-  </style>
+    <style>
+        :root {
+            --brand-dark: #091e3a;
+            --brand-primary: #0052cc;
+            --surface-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-main);
+            line-height: 1.7;
+            background-color: var(--surface-light);
+        }
+
+        section {
+            scroll-margin-top: 76px;
+        }
+
+        /* Navbar đồng bộ toàn website */
+        .navbar-custom {
+            background-color: rgba(9, 30, 58, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .nav-link {
+            color: #e2e8f0;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus,
+        .navbar-custom .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Hero Section tương phản cao (> 7:1) */
+        .hero {
+            background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
+            color: #ffffff;
+            padding: 64px 0 60px;
+        }
+
+        .breadcrumb-hero .breadcrumb-item,
+        .breadcrumb-hero .breadcrumb-item a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-hero .breadcrumb-item a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-hero .breadcrumb-item.active {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .breadcrumb-hero .breadcrumb-item + .breadcrumb-item::before {
+            color: #94a3b8;
+        }
+
+        .hero-subtitle {
+            color: #e2e8f0;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        .btn-hero-primary {
+            background-color: #ffffff;
+            color: var(--brand-dark);
+            font-weight: 700;
+            border: 2px solid #ffffff;
+            padding: 0.7rem 1.6rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-primary:hover {
+            background-color: #e2e8f0;
+            border-color: #e2e8f0;
+            color: var(--brand-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-outline {
+            background-color: transparent;
+            color: #ffffff;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            padding: 0.7rem 1.6rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-outline:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 16px -4px rgba(9, 30, 58, 0.05);
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 575.98px) {
+            .content-card {
+                padding: 1.5rem 1.25rem;
+            }
+        }
+
+        .section-heading {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .section-heading i {
+            color: var(--brand-primary);
+        }
+
+        /* Bảng gói ứng dụng cứu hộ */
+        .packages-table thead th {
+            background-color: var(--brand-dark);
+            color: #ffffff;
+            font-weight: 600;
+            border-color: var(--brand-dark);
+            padding: 0.9rem 1rem;
+            vertical-align: middle;
+        }
+
+        .packages-table tbody td {
+            padding: 0.85rem 1rem;
+            vertical-align: middle;
+            border-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .packages-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .file-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #0f172a;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 0.22rem 0.55rem;
+            border-radius: 0.4rem;
+            display: inline-block;
+        }
+
+        .btn-pkg-download {
+            background-color: #15803d;
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            padding: 0.38rem 0.85rem;
+            border-radius: 0.45rem;
+            font-size: 0.875rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-pkg-download:hover {
+            background-color: #166534;
+            color: #ffffff;
+        }
+
+        /* Danh sách các bước thực hiện */
+        .step-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.15rem;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .alert-note {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 5px solid #d97706;
+            border-radius: 0.65rem;
+            padding: 1rem 1.25rem;
+            color: #78350f;
+            font-size: 0.95rem;
+        }
+
+        /* Footer đồng bộ */
+        footer {
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- Header Hero Section -->
-  <header class="hero">
-    <div class="container">
-      <h1 class="display-5 fw-bold">Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT</h1>
-      <p class="lead">Hướng dẫn chi tiết cách thêm các gói ứng dụng cứu hộ máy tính vào USB BOOT để phục hồi hệ thống, sao lưu dữ liệu và các tác vụ khác.</p>
-      <a href="https://usbhddboot.github.io" class="btn btn-light btn-lg btn-custom">Trang chủ</a>
-      <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="btn btn-outline-light btn-lg btn-custom">Hướng dẫn sử dụng</a>
-    </div>
-  </header>
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
+                <i class="bi bi-usb-drive-fill text-info" aria-hidden="true"></i>
+                <span>USB HDD BOOT</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#packages">Danh sách gói cứu hộ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#steps">Các bước thêm</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn cơ bản</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Tải USB HDD BOOT
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-  <!-- Nội dung chính -->
-  <div class="container mt-5">
-    <p>Một trong những tính năng nổi bật của USB HDD BOOT là khả năng tùy biến linh hoạt, cho phép người dùng dễ dàng thêm vào các bộ công cụ cứu hộ như Acronis True Image, Norton Ghost, Partition Wizard, Hiren’s BootCD PE, phần mềm diệt virus và nhiều ứng dụng khác. Việc tích hợp thêm các gói ứng dụng giúp USB cứu hộ trở nên đa năng, đáp ứng nhiều tình huống từ sao lưu – phục hồi dữ liệu đến phân vùng ổ cứng và kiểm tra phần cứng.</p>
+    <!-- Header Hero Section -->
+    <header class="hero text-center">
+        <div class="container">
+            <nav aria-label="Breadcrumb" class="d-flex justify-content-center mb-3">
+                <ol class="breadcrumb breadcrumb-hero mb-0">
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Thêm gói ứng dụng cứu hộ</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 fw-bold mb-3">Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT</h1>
+            <p class="lead hero-subtitle mb-4">
+                Tích hợp thêm Hiren's BootCD PE, Acronis True Image, Norton Ghost, Partition Wizard và bộ công cụ diệt virus vào USB HDD BOOT chỉ với vài thao tác đơn giản.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://usbhddboot.github.io/" class="btn btn-hero-primary btn-lg">
+                    <i class="bi bi-house-door me-2" aria-hidden="true"></i>Trang chủ
+                </a>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="btn btn-hero-outline btn-lg">
+                    <i class="bi bi-book me-2" aria-hidden="true"></i>Hướng dẫn sử dụng
+                </a>
+            </div>
+        </div>
+    </header>
 
-    <img src="https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.jpg"
-         alt="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào USB BOOT"
-         class="img-fluid rounded shadow mb-4 d-block mx-auto"
-         loading="lazy">
+    <!-- Nội dung chính -->
+    <main class="py-5">
+        <div class="container" style="max-width: 940px;">
 
-    <div class="alert alert-warning">
-      <strong>Lưu ý an toàn:</strong> Chỉ tải gói ứng dụng từ nguồn tin cậy do USB HDD BOOT cung cấp. Không dùng file lạ để tránh mã độc.
-    </div>
+            <!-- Mở đầu & Hình minh họa -->
+            <article class="content-card">
+                <p class="fs-5 text-dark mb-4">
+                    Một trong những tính năng nổi bật của <strong>USB HDD BOOT</strong> là khả năng tùy biến linh hoạt, cho phép người dùng dễ dàng thêm vào các bộ công cụ cứu hộ như <strong>Acronis True Image, Norton Ghost, Partition Wizard, Hiren’s BootCD PE</strong>, phần mềm diệt virus và nhiều ứng dụng khác. Việc tích hợp thêm các gói ứng dụng giúp USB cứu hộ trở nên đa năng, đáp ứng nhiều tình huống từ sao lưu – phục hồi dữ liệu đến phân vùng ổ cứng và kiểm tra phần cứng.
+                </p>
 
-    <p>Trong bài viết này, tôi sẽ hướng dẫn chi tiết cách thêm các gói ứng dụng cứu hộ máy tính vào USB HDD BOOT một cách chính xác và dễ dàng nhất.</p>
+                <figure class="text-center my-4">
+                    <img src="https://usbhddboot.github.io/assets/images/them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.webp"
+                         alt="Hướng dẫn thêm gói ứng dụng cứu hộ máy tính vào thư mục DATA trên USB BOOT"
+                         width="600"
+                         height="400"
+                         fetchpriority="high"
+                         class="img-fluid rounded-3 border shadow-sm mx-auto d-block">
+                    <figcaption class="text-muted small mt-2">
+                        Tùy biến và mở rộng kho công cụ cứu hộ chuyên sâu trên USB HDD BOOT
+                    </figcaption>
+                </figure>
 
-    <h2>1. Chuẩn bị và tải về các gói ứng dụng cứu hộ máy tính</h2>
-    <p>Dưới đây là một số công cụ được khuyên dùng và tương thích tốt với USB HDD BOOT:</p>
+                <p class="text-secondary mb-0">
+                    Trong bài viết này, bạn sẽ được hướng dẫn chi tiết cách tải và thêm các gói ứng dụng cứu hộ máy tính vào USB HDD BOOT một cách chính xác và dễ dàng nhất.
+                </p>
+            </article>
 
-    <table class="table table-bordered">
-      <thead class="table-success">
-        <tr>
-          <th>Tên gói ứng dụng</th>
-          <th>Tên tập tin &amp; Tải xuống</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Terabyte Drive Image Backup &amp; Restore Suite V3.37 – 64BIT</td>
-          <td>
-            TERABYTEx64.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EpjbopRpIZdLj_EM1Ac5HnYB8kME31MZM8LtYq2fMb8g1Q?e=IaqTLE" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Terabyte Drive Image Backup &amp; Restore Suite V3.37 – 32BIT</td>
-          <td>
-            TERABYTEx86.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EiVQEubH2MZAueBjEC0cw9cBAvqgypRzwD0v_y6E6DRGqw?e=lsD5EW" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Symantec Ghost 11.5</td>
-          <td>
-            GHOST.ISO<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EtgUFZd00vNLihF8BxhcZt0B3IGhkVHDHTsL0uxTqeEWPg?e=UfixUO" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Smart Fdisk 2.05</td>
-          <td>
-            SFDISK25.ISO<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EjMnak9TwApDvZQrFlhJ3FIBkbr4cxO8Zoayhc_km5Xf9A?e=FozAfG" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Partition Magic Pro 8.0.5</td>
-          <td>
-            PQM805.ISO<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EryD74AZv7JNjH8uz4beV1ABLpcJGraaU1ugq1YL1ELZ6g?e=Q9xE8D" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Minitool Partition Wizard Boot Disk 12.1</td>
-          <td>
-            PWx64.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EsUQQHz652dJuSP97v8Cfq8B8nX4OV9JcPQc5hrT9lWOrQ?e=LA5tmn" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Hiren's Boot CD PE v1.0.1</td>
-          <td>
-            HIRENS.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/ErOjFSSjUBJBkjtQ61QG5FYBV7uNwt1oSODm_nNkYaRuFA?e=2GJKgs" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Hiren's Boot CD 15.2</td>
-          <td>
-            HIRENS.ISO<br>
-            <a class="btn btn-sm btn-success mt-1 disabled" href="#" tabindex="-1" aria-disabled="true">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Easeus Disk Copy 2.3</td>
-          <td>
-            DISKCOPY23.ISO<br>
-            <a href="https://1drv.ms/f/c/089b9dc3d422648c/EnOLZHBYgbRBq0P4VbJ1UegBHz0RRbFk5n8JjvWv3muT0w?e=L9CkYO" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Aomei Partition Assistant Unlimited 8.8</td>
-          <td>
-            PAx64.WIM<br>
-            <a href="https://1drv.ms/f/c/089b9dc3d422648c/EtSsRSOSGRtAqniVJDtnmRMB9F0Kf-nMpIa2bSGjWdv_rg?e=ocZTlw" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Acronis True Image 2020</td>
-          <td>
-            ATI20.ISO<br>
-            <a href="https://1drv.ms/f/c/089b9dc3d422648c/EhoCqAjR45tFuFRYd7jekxwB9lJjSXeAwPM09ujQKEMW6Q?e=VlN2ca" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Acronis True Image 2018</td>
-          <td>
-            ATI18.ISO<br>
-            <a href="https://1drv.ms/f/c/089b9dc3d422648c/EqfaiiaAwyNHrvQh2rXLx1IBVhHj4reFp4bFPWbg49swBA?e=UtTNRU" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Acronic Disk Director 12.5</td>
-          <td>
-            ADD12.WIM<br>
-            <a href="https://1drv.ms/f/c/089b9dc3d422648c/Eq-5Z67wcx9CjGSFJkCKhUMB9laKBOklYecpcdiY8rl01Q?e=vN0nwE" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Windows Password Recovery Tool</td>
-          <td>
-            WPRT.WIM<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EuEbCo3oj4pHjtbLOPwJLQQB2edEqJPxJj4t7o8KVQ7vzg?e=7C1Eh4" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Kaspersky Rescue Disk 2018</td>
-          <td>
-            KAV18.ISO<br>
-            <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/Eu6BRc2I9GZFpFnBLDcMTFQB7xj7ok8301yf5lGmNXY27g?e=LYfdVf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Bitdefender Rescue CD</td>
-          <td>
-            BITDEFENDER.ISO<br>
-            <a href="https://1drv.ms/f/c/089b9dc3d422648c/ElnWq_XXWmZPvjHhUeNMZN0BwE73nghmMQ3XbKxV2v2AeQ?e=0AlT1b" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>Avira Rescue CD Boot</td>
-          <td>
-            AVIRA.ISO<br>
-            <a href="https://1drv.ms/f/c/089b9dc3d422648c/Ep70DrIkVrBMrF8zCN9CKmwBoA7XhfuKWWRqQa9Ta-FaCg?e=KbVmib" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-        <tr>
-          <td>AVG Rescue CD Boot</td>
-          <td>
-            AVG.ISO<br>
-            <a href="https://1drv.ms/f/c/089b9dc3d422648c/EmKmgS7pVvpGn6g5uzUUzLwBNIJYHMXRCh6X5wPTqoNNaA?e=y98YpR" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success mt-1">Tải xuống</a>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+            <!-- Mục 1: Danh sách gói ứng dụng -->
+            <section class="content-card" id="packages">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                    <h2 class="section-heading mb-0">
+                        <i class="bi bi-box-seam-fill" aria-hidden="true"></i>
+                        <span>1. Chuẩn bị và tải về các gói ứng dụng cứu hộ</span>
+                    </h2>
+                    <div class="input-group" style="max-width: 280px;">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted" aria-hidden="true"></i></span>
+                        <input type="search" id="packageSearch" class="form-control border-start-0" placeholder="Tìm tên công cụ hoặc tệp..." aria-label="Tìm kiếm gói ứng dụng cứu hộ">
+                    </div>
+                </div>
 
-    <h2>2. Hướng dẫn thêm các gói ứng dụng cứu hộ máy tính vào USB Boot</h2>
-    <p>Để sử dụng các ứng dụng cứu hộ từ USB BOOT, bạn có thể làm theo các bước dưới đây:</p>
-    <ol>
-      <li><strong>Tải về các ứng dụng cứu hộ:</strong> Truy cập và tải các phần mềm cứu hộ cần thiết từ danh sách có sẵn ở trên.</li>
-      <li><strong>Sao chép các tệp vào USB BOOT:</strong> Sau khi tải về, sao chép các tệp ứng dụng vào thư mục <code>DATA</code> trên USB BOOT.</li>
-      <li><strong>Kiểm tra lại tên tập tin:</strong> Đảm bảo tên tập tin trong thư mục <code>DATA</code> đúng chuẩn (phân biệt hoa/thường).</li>
-      <li><strong>Khởi động lại máy tính và boot từ USB:</strong> Chọn USB BOOT làm thiết bị khởi động (F12/ESC/F2 tùy máy).</li>
-    </ol>
+                <p class="text-muted mb-4">
+                    Dưới đây là danh sách 18 gói công cụ được khuyên dùng và tương thích tốt nhất với cấu trúc khởi động của USB HDD BOOT:
+                </p>
 
-    <h2>Kết luận</h2>
-    <p>Hy vọng bài viết này đã cung cấp cho bạn đầy đủ thông tin cần thiết để tùy biến USB BOOT theo nhu cầu cá nhân. Nếu trong quá trình thực hiện có bất kỳ thắc mắc hoặc gặp lỗi, đừng ngần ngại phản hồi với chúng tôi qua fanpage USB HDD BOOT <a href="https://fb.me/usbhddboot" target="_blank" rel="noopener noreferrer">https://fb.me/usbhddboot</a></p>
-    <p>Cảm ơn bạn đã tin tưởng sử dụng phần mềm USB HDD BOOT – một công cụ miễn phí, tiện dụng và không ngừng được cải tiến nhằm phục vụ tốt nhất cho công việc của mọi người!</p>
-  </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered packages-table mb-0" id="packagesTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">Tên gói ứng dụng</th>
+                                <th scope="col" class="text-center" style="width: 250px;">Tên tập tin quy định</th>
+                                <th scope="col" class="text-center" style="width: 150px;">Liên kết tải</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Terabyte Drive Image Backup &amp; Restore Suite V3.37 – 64BIT</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">TERABYTEx64.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="TERABYTEx64.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EpjbopRpIZdLj_EM1Ac5HnYB8kME31MZM8LtYq2fMb8g1Q?e=IaqTLE" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Terabyte Drive Image Backup &amp; Restore Suite V3.37 – 32BIT</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">TERABYTEx86.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="TERABYTEx86.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EiVQEubH2MZAueBjEC0cw9cBAvqgypRzwD0v_y6E6DRGqw?e=lsD5EW" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Symantec Ghost 11.5</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">GHOST.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="GHOST.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EtgUFZd00vNLihF8BxhcZt0B3IGhkVHDHTsL0uxTqeEWPg?e=UfixUO" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Smart Fdisk 2.05</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">SFDISK25.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="SFDISK25.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EjMnak9TwApDvZQrFlhJ3FIBkbr4cxO8Zoayhc_km5Xf9A?e=FozAfG" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Partition Magic Pro 8.0.5</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">PQM805.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="PQM805.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EryD74AZv7JNjH8uz4beV1ABLpcJGraaU1ugq1YL1ELZ6g?e=Q9xE8D" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Minitool Partition Wizard Boot Disk 12.1</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">PWx64.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="PWx64.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EsUQQHz652dJuSP97v8Cfq8B8nX4OV9JcPQc5hrT9lWOrQ?e=LA5tmn" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hiren's Boot CD PE v1.0.1</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">HIRENS.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="HIRENS.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/ErOjFSSjUBJBkjtQ61QG5FYBV7uNwt1oSODm_nNkYaRuFA?e=2GJKgs" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hiren's Boot CD 15.2</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">HIRENS.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="HIRENS.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/Eh1Hlvel-etJpWhjwyd2I2sBV2f-oTy4m-6VibZjyy1Aag?e=imBzyB" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>EaseUS Disk Copy 2.3</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">DISKCOPY23.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="DISKCOPY23.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/EnOLZHBYgbRBq0P4VbJ1UegBHz0RRbFk5n8JjvWv3muT0w?e=L9CkYO" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>AOMEI Partition Assistant Unlimited 8.8</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">PAx64.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="PAx64.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/EtSsRSOSGRtAqniVJDtnmRMB9F0Kf-nMpIa2bSGjWdv_rg?e=ocZTlw" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acronis True Image 2020</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">ATI20.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="ATI20.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/EhoCqAjR45tFuFRYd7jekxwB9lJjSXeAwPM09ujQKEMW6Q?e=VlN2ca" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acronis True Image 2018</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">ATI18.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="ATI18.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/EqfaiiaAwyNHrvQh2rXLx1IBVhHj4reFp4bFPWbg49swBA?e=UtTNRU" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acronis Disk Director 12.5</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">ADD12.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="ADD12.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/Eq-5Z67wcx9CjGSFJkCKhUMB9laKBOklYecpcdiY8rl01Q?e=vN0nwE" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Windows Password Recovery Tool</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">WPRT.WIM</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="WPRT.WIM" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/EuEbCo3oj4pHjtbLOPwJLQQB2edEqJPxJj4t7o8KVQ7vzg?e=7C1Eh4" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kaspersky Rescue Disk 2018</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">KAV18.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="KAV18.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/7f3094245b1fdf3a/Eu6BRc2I9GZFpFnBLDcMTFQB7xj7ok8301yf5lGmNXY27g?e=LYfdVf" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bitdefender Rescue CD</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">BITDEFENDER.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="BITDEFENDER.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/ElnWq_XXWmZPvjHhUeNMZN0BwE73nghmMQ3XbKxV2v2AeQ?e=0AlT1b" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Avira Rescue CD Boot</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">AVIRA.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="AVIRA.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/Ep70DrIkVrBMrF8zCN9CKmwBoA7XhfuKWWRqQa9Ta-FaCg?e=KbVmib" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>AVG Rescue CD Boot</strong></td>
+                                <td class="text-center">
+                                    <code class="file-badge">AVG.ISO</code>
+                                    <button type="button" class="btn btn-link btn-sm text-secondary p-0 ms-1 copy-name-btn" data-filename="AVG.ISO" title="Sao chép tên tệp">
+                                        <i class="bi bi-clipboard" aria-hidden="true"></i>
+                                    </button>
+                                </td>
+                                <td class="text-center">
+                                    <a href="https://1drv.ms/f/c/089b9dc3d422648c/EmKmgS7pVvpGn6g5uzUUzLwBNIJYHMXRCh6X5wPTqoNNaA?e=y98YpR" target="_blank" rel="noopener noreferrer" class="btn btn-pkg-download">
+                                        <i class="bi bi-download me-1" aria-hidden="true"></i>Tải xuống
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr id="noPackageFound" style="display: none;">
+                                <td colspan="3" class="text-center text-muted py-4">
+                                    Không tìm thấy gói ứng dụng cứu hộ phù hợp với từ khóa tìm kiếm.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-  <footer class="text-center">
-    <p>© 2025 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
-  </footer>
+            <!-- Mục 2: Các bước thực hiện -->
+            <section class="content-card" id="steps">
+                <h2 class="section-heading">
+                    <i class="bi bi-list-check" aria-hidden="true"></i>
+                    <span>2. Hướng dẫn thêm các gói ứng dụng cứu hộ vào USB Boot</span>
+                </h2>
+                <p class="text-muted mb-4">
+                    Sau khi đã chuẩn bị xong các tệp công cụ cần thiết, hãy thực hiện lần lượt 4 bước dưới đây để tích hợp vào USB BOOT:
+                </p>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+                <ol class="step-list mb-4">
+                    <li class="step-item">
+                        <span class="step-number">1</span>
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-1">Tải về các ứng dụng cứu hộ</h3>
+                            <p class="text-secondary mb-0">Truy cập và tải các phần mềm cứu hộ cần thiết định dạng <code>.WIM</code> hoặc <code>.ISO</code> từ bảng danh sách phía trên.</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">2</span>
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-1">Sao chép các tệp vào thư mục <code>DATA</code> trên USB BOOT</h3>
+                            <p class="text-secondary mb-0">Mở phân vùng dữ liệu của USB BOOT trong File Explorer và sao chép toàn bộ các tệp ứng dụng vừa tải vào đúng thư mục <code>DATA</code>.</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">3</span>
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-1">Kiểm tra chính xác tên tập tin</h3>
+                            <p class="text-secondary mb-0">Đảm bảo tên các tập tin trong thư mục <code>DATA</code> khớp chính xác với cột <em>Tên tập tin quy định</em> ở bảng trên, bao gồm cả việc phân biệt <strong>chữ hoa và chữ thường</strong> (ví dụ: <code>PWx64.WIM</code>, <code>TERABYTEx64.WIM</code>).</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">4</span>
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-1">Khởi động lại máy tính và boot từ USB</h3>
+                            <p class="text-secondary mb-0">Khởi động lại máy tính, nhấn phím gọi Boot Menu (thường là <kbd>F12</kbd>, <kbd>ESC</kbd>, <kbd>F2</kbd> hoặc <kbd>F11</kbd> tùy hãng máy), chọn thiết bị USB BOOT và khởi chạy công cụ cứu hộ từ menu.</p>
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="alert-note d-flex align-items-start gap-2" role="note">
+                    <i class="bi bi-exclamation-triangle-fill text-warning fs-5 flex-shrink-0 mt-1" aria-hidden="true"></i>
+                    <div>
+                        <strong>Lưu ý quan trọng:</strong> Menu khởi động của USB HDD BOOT nhận diện gói ứng dụng dựa trên tên tệp cố định trong thư mục <code>DATA</code>. Nếu sai một ký tự hoặc sai định dạng chữ hoa/thường, công cụ tương ứng sẽ không hiển thị hoặc báo lỗi không tìm thấy tệp khi khởi chạy.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kết luận & Hỗ trợ -->
+            <section class="content-card mb-0">
+                <h2 class="section-heading">
+                    <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                    <span>Kết luận &amp; Hỗ trợ kỹ thuật</span>
+                </h2>
+                <p class="text-secondary">
+                    Hy vọng bài viết này đã cung cấp cho bạn đầy đủ thông tin cần thiết để tùy biến USB BOOT theo nhu cầu cá nhân. Nếu trong quá trình thực hiện có bất kỳ thắc mắc hoặc gặp lỗi, đừng ngần ngại phản hồi qua fanpage chính thức của <strong>USB HDD BOOT</strong>:
+                </p>
+                <div class="mb-3">
+                    <a href="https://m.me/usbhddboot" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary fw-semibold">
+                        <i class="bi bi-messenger me-2" aria-hidden="true"></i>Nhắn tin hỗ trợ qua Fanpage USB HDD BOOT
+                    </a>
+                </div>
+                <p class="text-secondary mb-0">
+                    Cảm ơn bạn đã tin tưởng sử dụng phần mềm <strong>USB HDD BOOT</strong> – một công cụ miễn phí, tiện dụng và không ngừng được cải tiến nhằm phục vụ tốt nhất cho công việc của mọi người!
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer đồng bộ toàn website -->
+    <footer class="text-center">
+        <div class="container">
+            <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
+                <a href="https://usbhddboot.github.io/">Trang chủ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+            </nav>
+            <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
+            <small class="text-white-50">Công cụ tạo USB cứu hộ máy tính miễn phí chuẩn UEFI &amp; Legacy</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS & Tiện ích giao diện -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Tự đóng menu điều hướng trên mobile khi nhấp ra ngoài hoặc chọn mục
+            var navbar = document.querySelector('.navbar-custom');
+            var navbarCollapse = document.getElementById('mainNavbar');
+
+            if (navbar && navbarCollapse && window.bootstrap) {
+                var closeNavbar = function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+                    }
+                };
+
+                document.addEventListener('click', function (event) {
+                    if (!navbar.contains(event.target)) {
+                        closeNavbar();
+                    }
+                });
+
+                navbarCollapse.querySelectorAll('.nav-link, .btn').forEach(function (link) {
+                    link.addEventListener('click', closeNavbar);
+                });
+            }
+
+            // 2. Lọc nhanh danh sách gói cứu hộ (hỗ trợ cả tiếng Việt có dấu và không dấu)
+            var searchInput = document.getElementById('packageSearch');
+            var packageRows = document.querySelectorAll('#packagesTable tbody tr:not(#noPackageFound)');
+            var emptyRow = document.getElementById('noPackageFound');
+
+            if (searchInput && packageRows.length) {
+                var normalizeText = function (str) {
+                    return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+                };
+
+                searchInput.addEventListener('input', function () {
+                    var keyword = normalizeText(this.value.trim());
+                    var visibleCount = 0;
+
+                    packageRows.forEach(function (row) {
+                        var isMatch = !keyword || normalizeText(row.textContent).indexOf(keyword) !== -1;
+                        row.style.display = isMatch ? '' : 'none';
+                        if (isMatch) visibleCount++;
+                    });
+
+                    if (emptyRow) {
+                        emptyRow.style.display = visibleCount === 0 ? '' : 'none';
+                    }
+                });
+            }
+
+            // 3. Sao chép nhanh tên tệp quy định (tránh gõ nhầm hoa/thường)
+            document.querySelectorAll('.copy-name-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var filename = this.getAttribute('data-filename');
+                    if (navigator.clipboard && navigator.clipboard.writeText && filename) {
+                        navigator.clipboard.writeText(filename).then(function () {
+                            var icon = btn.querySelector('i');
+                            icon.className = 'bi bi-check2 text-success';
+                            setTimeout(function () {
+                                icon.className = 'bi bi-clipboard';
+                            }, 1500);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>

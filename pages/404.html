@@ -1,174 +1,456 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 - Không tìm thấy trang</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Không Tìm Thấy Trang | USB HDD BOOT</title>
 
-  <!-- SEO Meta -->
-  <meta name="description" content="Trang 404 - Không tìm thấy trang bạn yêu cầu trên USB HDD BOOT. Vui lòng kiểm tra lại đường dẫn hoặc quay về trang chủ." />
-  <meta name="keywords" content="404, không tìm thấy trang, lỗi trang, usb boot" />
-  <meta name="author" content="Hoàng Đợi" />
-  <meta name="robots" content="noindex, follow">
-  <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Trang 404 - Không tìm thấy trang bạn yêu cầu trên USB HDD BOOT. Vui lòng kiểm tra lại đường dẫn hoặc quay về trang chủ để tải phần mềm và xem hướng dẫn." />
+    <meta name="keywords" content="404, không tìm thấy trang, lỗi trang, usb boot, usb hdd boot" />
+    <meta name="author" content="Hoàng Đợi" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#091e3a" />
+    <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="404 - Không tìm thấy trang" />
-  <meta property="og:description" content="Trang 404 - Không tìm thấy trang bạn yêu cầu trên USB HDD BOOT." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://usbhddboot.github.io/404.html" />
-  <meta property="og:image" content="https://usbhddboot.github.io/assets/images/404.jpg" />
+    <!-- Open Graph (Facebook, Zalo) -->
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="USB HDD BOOT" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="404 - Không Tìm Thấy Trang | USB HDD BOOT" />
+    <meta property="og:description" content="Rất tiếc, trang bạn đang tìm kiếm không tồn tại hoặc đã được di chuyển. Chọn các mục bên dưới để tiếp tục sử dụng USB HDD BOOT." />
+    <meta property="og:url" content="https://usbhddboot.github.io/404.html" />
+    <meta property="og:image" content="https://usbhddboot.github.io/assets/images/404.jpg" />
+    <meta property="og:image:alt" content="404 - Không tìm thấy trang trên USB HDD BOOT" />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="404 - Không tìm thấy trang" />
-  <meta name="twitter:description" content="Trang 404 - Không tìm thấy trang bạn yêu cầu trên USB HDD BOOT." />
-  <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/404.jpg" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@usbhddboot" />
+    <meta name="twitter:title" content="404 - Không Tìm Thấy Trang | USB HDD BOOT" />
+    <meta name="twitter:description" content="Trang bạn đang tìm kiếm không tồn tại. Quay về trang chủ hoặc truy cập hướng dẫn sử dụng USB HDD BOOT." />
+    <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/404.jpg" />
 
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Preconnect & Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-  <!-- Custom CSS -->
-  <style>
-    body {
-      font-family: 'Roboto', sans-serif;
-      background-color: #f8f9fa;
-    }
-    .hero {
-      background: linear-gradient(to right, #dc3545, #ff6b6b);
-      color: white;
-      padding: 60px 20px;
-      text-align: center;
-    }
-    .content {
-      padding: 40px 20px;
-      max-width: 900px;
-      margin: auto;
-    }
-    h2 {
-      margin-top: 40px;
-      color: #dc3545;
-    }
-    .list-group-item {
-      font-size: 1.2rem;
-      padding: 15px;
-    }
-    .list-group-item:hover {
-      background-color: #e9ecef;
-    }
-    .list-group-item i {
-      margin-right: 10px;
-    }
-    footer {
-      background: linear-gradient(to right, #dc3545, #ff6b6b);
-      color: white;
-      padding: 20px 0;
-    }
-  </style>
+    <style>
+        :root {
+            --brand-dark: #091e3a;
+            --brand-primary: #0052cc;
+            --surface-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-main);
+            line-height: 1.7;
+            background-color: var(--surface-light);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        /* Navbar đồng bộ toàn website */
+        .navbar-custom {
+            background-color: rgba(9, 30, 58, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .nav-link {
+            color: #e2e8f0;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus {
+            color: #ffffff;
+        }
+
+        /* Hero Section tương phản cao (> 7:1) */
+        .hero {
+            background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
+            color: #ffffff;
+            padding: 64px 0 60px;
+        }
+
+        .error-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            color: #e2e8f0;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .btn-hero-primary {
+            background-color: #ffffff;
+            color: var(--brand-dark);
+            font-weight: 700;
+            border: 2px solid #ffffff;
+            padding: 0.7rem 1.6rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-primary:hover {
+            background-color: #e2e8f0;
+            border-color: #e2e8f0;
+            color: var(--brand-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-outline {
+            background-color: transparent;
+            color: #ffffff;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            padding: 0.7rem 1.6rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-outline:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Navigation Cards */
+        .nav-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.75rem 1.5rem;
+            box-shadow: 0 4px 16px -4px rgba(9, 30, 58, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-4px);
+            border-color: #93c5fd;
+            box-shadow: 0 12px 24px -8px rgba(9, 30, 58, 0.12);
+        }
+
+        .icon-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 0.9rem;
+            background-color: #eff6ff;
+            color: var(--brand-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-card-action {
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            font-weight: 600;
+            border: none;
+            padding: 0.5rem 1.15rem;
+            border-radius: 0.55rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-card-action:hover {
+            background-color: #003d99;
+            color: #ffffff;
+        }
+
+        .bad-url-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer đồng bộ toàn website */
+        footer {
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- Header -->
-  <header class="hero">
-    <div class="container">
-      <h1 class="display-5 fw-bold">404 - Không tìm thấy trang</h1>
-      <p class="lead">Rất tiếc, trang bạn đang tìm kiếm không tồn tại hoặc đã bị xóa.</p>
-    </div>
-  </header>
-
-<!-- Nội dung -->
-<div class="content">
-  <h2>Trang không tồn tại !</h2>
-  <p>Bạn có thể truy cập các phần sau để tiếp tục sử dụng USB HDD BOOT:</p>
-
-  <div class="row row-cols-1 row-cols-md-2 g-4">
-    
-    <div class="col">
-      <div class="card h-100 text-center">
-        <div class="card-body">
-          <div class="fs-1 text-danger mb-3"><i class="bi bi-house-door-fill"></i></div>
-          <h5 class="card-title fw-bold">Trang chủ</h5>
-          <p class="card-text">Khám phá các tính năng của USB HDD BOOT.</p>
-          <a href="https://usbhddboot.github.io" class="btn btn-danger">
-            <i class="bi bi-box-arrow-up-right me-1"></i> Truy cập trang
-          </a>
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
+                <i class="bi bi-usb-drive-fill text-info" aria-hidden="true"></i>
+                <span>USB HDD BOOT</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Tải về
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
-      </div>
-    </div>
+    </nav>
 
-    <div class="col">
-      <div class="card h-100 text-center">
-        <div class="card-body">
-          <div class="fs-1 text-danger mb-3"><i class="bi bi-cloud-arrow-down-fill"></i></div>
-          <h5 class="card-title fw-bold">Tải về</h5>
-          <p class="card-text">Tải miễn phí bản mới nhất phần mềm USB HDD BOOT.</p>
-          <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-danger">
-            <i class="bi bi-box-arrow-down me-1"></i> Truy cập trang
-          </a>
+    <!-- Header Hero Section -->
+    <header class="hero text-center">
+        <div class="container">
+            <div class="error-badge">
+                <i class="bi bi-exclamation-circle-fill text-warning" aria-hidden="true"></i>
+                <span>Lỗi 404 • Page Not Found</span>
+            </div>
+            <h1 class="display-5 fw-bold mb-3">404 - Không tìm thấy trang</h1>
+            <p class="lead hero-subtitle mb-4">
+                Rất tiếc, đường dẫn bạn truy cập không tồn tại, đã bị xóa hoặc được di chuyển sang địa chỉ mới.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://usbhddboot.github.io/" class="btn btn-hero-primary btn-lg">
+                    <i class="bi bi-house-door me-2" aria-hidden="true"></i>Quay về Trang chủ
+                </a>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-hero-outline btn-lg">
+                    <i class="bi bi-download me-2" aria-hidden="true"></i>Tải USB HDD BOOT
+                </a>
+            </div>
         </div>
-      </div>
-    </div>
+    </header>
 
-    <div class="col">
-      <div class="card h-100 text-center">
-        <div class="card-body">
-          <div class="fs-1 text-danger mb-3"><i class="bi bi-journal-text"></i></div>
-          <h5 class="card-title fw-bold">Hướng dẫn sử dụng</h5>
-          <p class="card-text">Chi tiết từng bước để bạn làm chủ phần mềm USB HDD BOOT.</p>
-          <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="btn btn-danger">
-            <i class="bi bi-book me-1"></i> Truy cập trang
-          </a>
+    <!-- Nội dung điều hướng nhanh -->
+    <main class="py-5">
+        <div class="container" style="max-width: 960px;">
+
+            <div class="text-center mb-4">
+                <h2 class="h4 fw-bold text-dark mb-2">Bạn muốn tiếp tục ở đâu trên USB HDD BOOT?</h2>
+                <p class="text-muted mb-3">Chọn một trong các chuyên mục chính thức dưới đây để truy cập nhanh:</p>
+                <div class="bad-url-box d-inline-block text-break" id="requestedUrlBox" style="display: none !important;">
+                    <i class="bi bi-link-45deg text-primary me-1" aria-hidden="true"></i>
+                    Đường dẫn không hợp lệ: <code class="text-danger fw-semibold" id="requestedUrlText"></code>
+                </div>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+                <div class="col">
+                    <div class="nav-card h-100 text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="icon-circle">
+                                <i class="bi bi-house-door-fill" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark mb-2">Trang chủ</h3>
+                            <p class="text-muted small mb-4">Khám phá tổng quan tính năng tạo USB Boot UEFI/Legacy của USB HDD BOOT.</p>
+                        </div>
+                        <div>
+                            <a href="https://usbhddboot.github.io/" class="btn btn-card-action w-100">
+                                <i class="bi bi-arrow-right-circle me-1" aria-hidden="true"></i> Truy cập trang
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="nav-card h-100 text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="icon-circle">
+                                <i class="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark mb-2">Tải về</h3>
+                            <p class="text-muted small mb-4">Tải miễn phí phiên bản mới nhất của USB HDD BOOT kèm mã MD5/SHA-1.</p>
+                        </div>
+                        <div>
+                            <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-card-action w-100">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i> Tải phần mềm
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="nav-card h-100 text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="icon-circle">
+                                <i class="bi bi-journal-text" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark mb-2">Hướng dẫn sử dụng</h3>
+                            <p class="text-muted small mb-4">Chi tiết từng bước tạo USB cứu hộ và tích hợp bộ cài Windows ISO.</p>
+                        </div>
+                        <div>
+                            <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="btn btn-card-action w-100">
+                                <i class="bi bi-book me-1" aria-hidden="true"></i> Xem hướng dẫn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="nav-card h-100 text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="icon-circle">
+                                <i class="bi bi-windows" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark mb-2">Thêm Windows PE</h3>
+                            <p class="text-muted small mb-4">Hướng dẫn tích hợp Win10PE, Win11PE, Win8PE vào USB cứu hộ máy tính.</p>
+                        </div>
+                        <div>
+                            <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" class="btn btn-card-action w-100">
+                                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i> Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="nav-card h-100 text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="icon-circle">
+                                <i class="bi bi-tools" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark mb-2">Thêm gói ứng dụng cứu hộ</h3>
+                            <p class="text-muted small mb-4">Tích hợp Hiren's Boot, Acronis, Ghost, Partition Wizard vào thư mục DATA.</p>
+                        </div>
+                        <div>
+                            <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html" class="btn btn-card-action w-100">
+                                <i class="bi bi-plus-square me-1" aria-hidden="true"></i> Xem chi tiết
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="nav-card h-100 text-center d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="icon-circle">
+                                <i class="bi bi-messenger" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 fw-bold text-dark mb-2">Liên hệ hỗ trợ</h3>
+                            <p class="text-muted small mb-4">Nhắn tin trực tiếp qua Fanpage USB HDD BOOT để được hỗ trợ kỹ thuật.</p>
+                        </div>
+                        <div>
+                            <a href="https://m.me/usbhddboot" target="_blank" rel="noopener noreferrer" class="btn btn-card-action w-100">
+                                <i class="bi bi-chat-dots me-1" aria-hidden="true"></i> Nhắn tin hỗ trợ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
-      </div>
-    </div>
+    </main>
 
-    <div class="col">
-      <div class="card h-100 text-center">
-        <div class="card-body">
-          <div class="fs-1 text-danger mb-3"><i class="bi bi-windows"></i></div>
-          <h5 class="card-title fw-bold">Thêm Windows PE</h5>
-          <p class="card-text">Hướng dẫn tích hợp Windows PE vào USB BOOT để cứu hộ máy tính hiệu quả.</p>
-          <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" class="btn btn-danger">
-            <i class="bi bi-plus-circle me-1"></i> Truy cập trang
-          </a>
+    <!-- Footer đồng bộ toàn website -->
+    <footer class="text-center">
+        <div class="container">
+            <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
+                <a href="https://usbhddboot.github.io/">Trang chủ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+            </nav>
+            <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
+            <small class="text-white-50">Công cụ tạo USB cứu hộ máy tính miễn phí chuẩn UEFI &amp; Legacy</small>
         </div>
-      </div>
-    </div>
+    </footer>
 
-    <div class="col">
-      <div class="card h-100 text-center">
-        <div class="card-body">
-          <div class="fs-1 text-danger mb-3"><i class="bi bi-tools"></i></div>
-          <h5 class="card-title fw-bold">Thêm gói ứng dụng cứu hộ</h5>
-          <p class="card-text">Hướng dẫn tích hợp công cụ cứu hộ vào USB HDD BOOT.</p>
-          <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html" class="btn btn-danger">
-            <i class="bi bi-plus-square me-1"></i> Truy cập trang
-          </a>
-        </div>
-      </div>
-    </div>
+    <!-- Bootstrap JS Bundle & Tiện ích 404 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Tự đóng menu điều hướng trên mobile khi nhấp ra ngoài hoặc chọn mục
+            var navbar = document.querySelector('.navbar-custom');
+            var navbarCollapse = document.getElementById('mainNavbar');
 
-    <div class="col">
-      <div class="card h-100 text-center">
-        <div class="card-body">
-          <div class="fs-1 text-danger mb-3"><i class="bi bi-facebook"></i></div>
-          <h5 class="card-title fw-bold">Liên hệ hỗ trợ</h5>
-          <p class="card-text">Liên hệ với chúng tôi qua Facebook để nhận được hỗ trợ kỹ thuật.</p>
-          <a href="https://fb.me/usbhddboot" target="_blank" rel="noopener noreferrer" class="btn btn-danger">
-            <i class="bi bi-chat-dots me-1"></i> Truy cập trang
-          </a>
-        </div>
-      </div>
-    </div>
+            if (navbar && navbarCollapse && window.bootstrap) {
+                var closeNavbar = function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+                    }
+                };
 
-  </div>
-</div>
+                document.addEventListener('click', function (event) {
+                    if (!navbar.contains(event.target)) {
+                        closeNavbar();
+                    }
+                });
 
-  <!-- Footer -->
-  <footer class="text-center">
-    <p>© 2025 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
-  </footer>
+                navbarCollapse.querySelectorAll('.nav-link, .btn').forEach(function (link) {
+                    link.addEventListener('click', closeNavbar);
+                });
+            }
+
+            // 2. Hiển thị đường dẫn bị lỗi nếu người dùng truy cập từ một URL sai cụ thể
+            var path = window.location.pathname;
+            var urlBox = document.getElementById('requestedUrlBox');
+            var urlText = document.getElementById('requestedUrlText');
+            if (urlBox && urlText && path && path !== '/404.html') {
+                urlText.textContent = path;
+                urlBox.style.removeProperty('display');
+            }
+        });
+    </script>
 </body>
 </html>
