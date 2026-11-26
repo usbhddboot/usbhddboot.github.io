@@ -1,305 +1,903 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hướng dẫn sử dụng USB HDD BOOT</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng Dẫn Sử Dụng USB HDD BOOT Chi Tiết Từ A-Z - Tạo USB Boot UEFI/Legacy</title>
 
-  <!-- SEO Meta -->
-  <meta name="description" content="Hướng dẫn sử dụng USB HDD BOOT để tạo USB boot chuẩn UEFI/Legacy để cài đặt Windows và cứu hộ máy tính." />
-  <meta name="keywords" content="hướng dẫn USB HDD BOOT, tạo USB boot, cứu hộ máy tính, UEFI Legacy, USB Cài Win, Hoàng Đợi" />
-  <meta name="author" content="Hoàng Đợi" />
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" />
-  <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
-  
-  <!-- Open Graph (Facebook, Zalo...) -->
-  <meta property="og:title" content="Hướng dẫn sử dụng USB HDD BOOT" />
-  <meta property="og:description" content="Hướng dẫn chi tiết cách tạo USB boot đa năng chuẩn UEFI/Legacy và cứu hộ máy tính bằng USB HDD BOOT." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" />
-  <meta property="og:image" content="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-1024x1024.webp" />
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Hướng dẫn sử dụng USB HDD BOOT chi tiết từng bước: tạo menu boot cho Windows, tạo USB boot đa năng chuẩn UEFI/Legacy, tích hợp nhiều bộ cài Windows ISO và sửa lỗi [044-X]." />
+    <meta name="keywords" content="hướng dẫn USB HDD BOOT, tạo USB boot, cứu hộ máy tính, UEFI Legacy, USB Cài Win, sửa lỗi 044-X, tạo menu boot cho Windows, Hoàng Đợi" />
+    <meta name="author" content="Hoàng Đợi" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#091e3a" />
+    <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" />
+    <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hướng dẫn sử dụng USB HDD BOOT" />
-  <meta name="twitter:description" content="Hướng dẫn chi tiết cách tạo USB boot đa năng chuẩn UEFI/Legacy và cứu hộ máy tính bằng USB HDD BOOT." />
-  <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-1024x1024.webp" />
-  
-  <!-- Structured Data -->
-	<script type="application/ld+json">
-	{
-	  "@context": "https://schema.org",
-	  "@type": "TechArticle",
-	  "headline": "Hướng dẫn sử dụng USB HDD BOOT",
-	  "description": "Hướng dẫn chi tiết cách sử dụng phần mềm USB HDD BOOT để tạo USB boot chuẩn UEFI/Legacy và cứu hộ máy tính.",
-	  "image": "https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-1024x1024.webp",
-	  "author": {
-	    "@type": "Person",
-	    "name": "Hoàng Đợi"
-	  },
-	  "publisher": {
-	    "@type": "Organization",
-	    "name": "USB HDD BOOT",
-	    "logo": {
-	      "@type": "ImageObject",
-	      "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
-	      "width": 1070,
-	      "height": 1070
-	    }
-	  },
-	  "datePublished": "2025-05-04T06:43:11+07:00",
-	  "dateModified": "2025-05-13T21:42:20+07:00",
-	  "mainEntityOfPage": {
-	    "@type": "WebPage",
-	    "@id": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html"
-	  }
-	}
-	</script>
+    <!-- Open Graph (Facebook, Zalo) -->
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content="USB HDD BOOT" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Hướng Dẫn Sử Dụng USB HDD BOOT Chi Tiết Từ A-Z" />
+    <meta property="og:description" content="Hướng dẫn chi tiết cách tạo USB boot đa năng chuẩn UEFI/Legacy, tích hợp nhiều bộ cài Windows và cứu hộ máy tính bằng USB HDD BOOT." />
+    <meta property="og:url" content="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" />
+    <meta property="og:image" content="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-1024x1024.webp" />
+    <meta property="og:image:alt" content="Hướng dẫn sử dụng phần mềm tạo USB cứu hộ USB HDD BOOT" />
+    <meta property="article:author" content="Hoàng Đợi" />
+    <meta property="article:published_time" content="2025-05-04T06:43:11+07:00" />
+    <meta property="article:modified_time" content="2026-11-26T19:57:00+07:00" />
 
-  <!-- Fonts and CSS -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"></noscript>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@usbhddboot" />
+    <meta name="twitter:title" content="Hướng Dẫn Sử Dụng USB HDD BOOT Chi Tiết Từ A-Z" />
+    <meta name="twitter:description" content="Hướng dẫn chi tiết cách tạo USB boot đa năng chuẩn UEFI/Legacy và cứu hộ máy tính bằng USB HDD BOOT." />
+    <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-1024x1024.webp" />
 
-  <style>
-    body { font-family: 'Roboto', sans-serif; line-height: 1.7; padding-top: 0; }
-    table th, table td { text-align: center; vertical-align: middle; }
-    .hero {
-      background: linear-gradient(to right, #0062E6, #33AEFF);
-      color: white;
-      padding: 60px 20px;
-      text-align: center;
+    <!-- Structured Data (JSON-LD: TechArticle + HowTo + BreadcrumbList) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Trang chủ",
+              "item": "https://usbhddboot.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hướng dẫn sử dụng USB HDD BOOT",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html"
+            }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html#article",
+          "headline": "Hướng dẫn sử dụng USB HDD BOOT",
+          "description": "Hướng dẫn chi tiết cách sử dụng phần mềm USB HDD BOOT để tạo USB boot chuẩn UEFI/Legacy, tích hợp nhiều bộ cài Windows và cứu hộ máy tính.",
+          "image": "https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-1024x1024.webp",
+          "inLanguage": "vi-VN",
+          "author": {
+            "@type": "Person",
+            "name": "Hoàng Đợi"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "USB HDD BOOT",
+            "url": "https://usbhddboot.github.io/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
+              "width": 1070,
+              "height": 1070
+            }
+          },
+          "datePublished": "2025-05-04T06:43:11+07:00",
+          "dateModified": "2026-11-26T19:57:00+07:00",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html"
+          }
+        },
+        {
+          "@type": "HowTo",
+          "@id": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html#howto",
+          "name": "Cách tạo USB Boot đa năng chuẩn UEFI và Legacy với USB HDD BOOT",
+          "description": "Các bước chuẩn bị USB, tạo phân vùng khởi động, tích hợp Windows PE và bộ cài đặt Windows ISO bằng USB HDD BOOT.",
+          "image": "https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot.webp",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Chuẩn bị USB và tải phần mềm",
+              "text": "Chuẩn bị USB hoặc ổ cứng di động dung lượng từ 16GB trở lên và tải về phiên bản USB HDD BOOT mới nhất."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Khởi chạy phần mềm với quyền quản trị",
+              "text": "Giải nén tệp tải về, nhấp chuột phải vào file thực thi của USB HDD BOOT và chọn Run As Administrator."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Tạo USB Boot đa năng",
+              "text": "Chọn chức năng Tạo boot đa năng cho USB, chọn ổ đĩa USB, chọn định dạng phân vùng và nhấn Bắt đầu."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Tích hợp Windows PE, công cụ cứu hộ và bộ cài Windows ISO",
+              "text": "Sao chép các gói cứu hộ vào các thư mục WINPE, APPS, DATA và dùng tính năng Chọn gói để thêm tệp ISO cài đặt Windows."
+            }
+          ]
+        }
+      ]
     }
-    .content {
-      padding: 40px 20px;
-      max-width: 900px;
-      margin: auto;
-      font-size: 18px;
-    }
-    h2 {
-      margin-top: 40px;
-      color: #0056b3;
-      font-weight: bold;
-    }
-    .section-title {
-        font-weight: bold;
-        margin-top: 40px;
-        text-align: center;
-    }
-    ul, ol {
-      padding-left: 20px;
-    }
-    .download-link a {
-      text-decoration: none;
-      color: #0d6efd;
-    }
-    .download-link a:hover {
-      color: #0056b3;
-      text-decoration: underline;
-    }
-    .note {
-      background-color: #fff3cd;
-      border-left: 5px solid #ffc107;
-      padding: 10px;
-      margin-top: 20px;
-    }
-    .video iframe {
-      width: 100%;
-      height: 400px;
-      margin-top: 20px;
-    }
-    .youtube-video {
-        max-width: 560px;
-        margin: 20px auto;
-        position: relative;
-    }
-    .youtube-thumbnail img {
-        width: 100%;
-        height: auto;
-        display: block;
-    }
-    .youtube-thumbnail::after {
-        content: '▶';
-        font-size: 48px;
-        color: white;
-        background: rgba(0, 0, 0, 0.6);
-        border-radius: 50%;
-        padding: 10px 20px;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        pointer-events: none;
-    }
-    footer {
-      background: linear-gradient(to right, #33AEFF, #0062E6);
-      color: white;
-      padding: 20px 0;
-    }
-    .btn-custom {
-        margin: 10px;
-    }
-  </style>
+    </script>
+
+    <!-- Preconnect & Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-dark: #091e3a;
+            --brand-primary: #0052cc;
+            --surface-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-main);
+            line-height: 1.7;
+            background-color: var(--surface-light);
+        }
+
+        section {
+            scroll-margin-top: 84px;
+        }
+
+        /* Navbar đồng bộ toàn website */
+        .navbar-custom {
+            background-color: rgba(9, 30, 58, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .nav-link {
+            color: #e2e8f0;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus,
+        .navbar-custom .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Hero Section tương phản cao (> 7:1) */
+        .hero {
+            background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
+            color: #ffffff;
+            padding: 64px 0 60px;
+        }
+
+        .breadcrumb-hero .breadcrumb-item,
+        .breadcrumb-hero .breadcrumb-item a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-hero .breadcrumb-item a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-hero .breadcrumb-item.active {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .breadcrumb-hero .breadcrumb-item + .breadcrumb-item::before {
+            color: #94a3b8;
+        }
+
+        .hero-subtitle {
+            color: #e2e8f0;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .btn-hero-primary {
+            background-color: #ffffff;
+            color: var(--brand-dark);
+            font-weight: 700;
+            border: 2px solid #ffffff;
+            padding: 0.7rem 1.6rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-primary:hover {
+            background-color: #e2e8f0;
+            border-color: #e2e8f0;
+            color: var(--brand-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-outline {
+            background-color: transparent;
+            color: #ffffff;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            padding: 0.7rem 1.6rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-outline:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 16px -4px rgba(9, 30, 58, 0.05);
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 575.98px) {
+            .content-card {
+                padding: 1.5rem 1.25rem;
+            }
+        }
+
+        .section-heading {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 1.4rem;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .section-heading i {
+            color: var(--brand-primary);
+        }
+
+        /* Mục lục bài viết */
+        .toc-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.85rem;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.5rem 1rem;
+        }
+
+        .toc-list a {
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .toc-list a:hover {
+            text-decoration: underline;
+        }
+
+        /* Danh sách bước */
+        .step-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.1rem;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.85rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .folder-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #0f172a;
+            background-color: #e2e8f0;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.35rem;
+        }
+
+        .sub-step-box {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.7rem;
+            padding: 1rem 1.25rem;
+            margin-top: 0.75rem;
+        }
+
+        /* Trình phát YouTube tối ưu hiệu năng (Facade) */
+        .video-wrapper {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .youtube-video {
+            max-width: 640px;
+            margin: 0.75rem auto 0;
+            position: relative;
+            border-radius: 0.85rem;
+            overflow: hidden;
+            box-shadow: 0 8px 24px -8px rgba(9, 30, 58, 0.22);
+            background-color: #000000;
+        }
+
+        .youtube-thumbnail {
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .youtube-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .youtube-thumbnail:hover img {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        .youtube-play-btn {
+            position: absolute;
+            width: 68px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: rgba(220, 38, 38, 0.92);
+            color: #ffffff;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .youtube-thumbnail:hover .youtube-play-btn {
+            background-color: #dc2626;
+            transform: scale(1.08);
+        }
+
+        .alert-note {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 5px solid #d97706;
+            border-radius: 0.65rem;
+            padding: 1rem 1.25rem;
+            color: #78350f;
+            font-size: 0.95rem;
+        }
+
+        /* Footer đồng bộ toàn website */
+        footer {
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- Header -->
-  <header class="hero">
-    <div class="container">
-      <h1 class="display-5 fw-bold">Hướng dẫn sử dụng USB HDD BOOT</h1>
-      <p class="lead">Chi tiết từng bước để bạn làm chủ phần mềm cứu hộ máy tính</p>
-      <a href="https://usbhddboot.github.io" class="btn btn-light btn-lg btn-custom">Trang chủ</a>
-      <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-outline-light btn-lg btn-custom">Tải về USB HDD BOOT</a>
-    </div>
-  </header>
-
-  <!-- Nội dung -->
-  <div class="content">
-    <p>Bạn đang cần một giải pháp đơn giản nhưng hiệu quả để tạo USB boot đa năng? USB HDD Boot là công cụ lý tưởng giúp bạn tích hợp các phần mềm cứu hộ, cài đặt hệ điều hành và khắc phục lỗi máy tính chỉ với một chiếc USB nhỏ gọn.</p>
-    
-    <img src="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot.webp" alt="Hướng dẫn sử dụng USB HDD BOOT" width="600" height="400" class="img-fluid rounded shadow mb-4 d-block mx-auto">
-	
-	<p>Phần mềm này không yêu cầu kỹ năng chuyên sâu và hoàn toàn không cần cài đặt, bạn chỉ cần tải về, giải nén và bắt đầu sử dụng. USB HDD BOOT hỗ trợ cả chuẩn UEFI và Legacy, phù hợp với hầu hết các dòng máy tính hiện nay, đồng thời tích hợp nhiều công cụ hữu ích như Windows PE, ứng dụng cứu hộ, diệt virus, và công cụ phục hồi dữ liệu.</p>
-	
-	<p>Trong bài viết này, chúng tôi sẽ hướng dẫn bạn chi tiết từng bước để tải và sử dụng phần mềm USB HDD BOOT, giúp bạn tạo USB boot nhanh chóng và dễ dàng. Hãy cùng khám phá các tính năng và cách sử dụng USB HDD BOOT để bạn có thể làm chủ phần mềm cứu hộ máy tính này một cách hiệu quả.</p>
-	
-    <h2>1. Chuẩn bị và tải về phần mềm</h2>
-    <ul>
-      <li>Ổ đĩa USB hoặc ổ cứng di động, khuyến cáo có dung lượng 16Gb trở lên.</li>
-      <li>Truy cập trang: <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" target="_blank">Tải về USB HDD BOOT</a> phiên bản mới nhất</li>
-      <li>Tải về các gói bổ sung:
-        <ul>
-          <li>Gói cài đặt Windows 11, 10, 8, 7, XP và Windows Server (ISO x64-x86) - <code>Đang cập nhật</code></li>
-          <li>Windows PE 7, 8, 10 và các ứng dụng cho Windows PE <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" target="_blank">Tại đây</a></li>
-          <li>Các gói ứng dụng cho Menu Boot <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html" target="_blank">Tại đây</a></li>
-        </ul>
-      </li>
-    </ul>
-
-    <h2>2. Khởi chạy phần mềm</h2>
-    <p>Sau khi tải về, giải nén và chạy file thực thi của USB HDD BOOT với quyền quản trị ( Right click -> Run As Administrator ).  Giao diện chính của phần mềm sẽ hiển thị hai tùy chọn chính:</p>
-    <ul>
-      <li><strong>Tạo menu boot cho Windows:</strong> Khởi động menu boot trực tiếp trên hệ điều hành hiện tại.</li>
-      <li><strong>Tạo boot đa năng cho USB:</strong> Dùng để tạo USB boot chuẩn UEFI/Legacy.</li>
-    </ul>
-    
-    <img loading="lazy" src="https://usbhddboot.github.io/assets/images/usb-hdd-boot-v2.2022.02.webp" alt="Giao diện chính của phần mềm USB HDD BOOT" width="600" height="303" class="img-fluid rounded shadow mb-4 d-block mx-auto">
-    
-    <h2>3. Tạo menu boot cho Windows</h2>
-    <p>Chức năng <strong>Tạo menu boot cho Windows</strong> của USB HDD BOOT cho phép bạn tích hợp trực tiếp vào hệ điều hành Windows đang sử dụng mà không cần USB boot. Khi khởi động lại máy tính, menu boot sẽ tự động xuất hiện, cung cấp các lựa chọn để bạn có thể chạy <strong>Windows PE</strong> hoặc các <strong>công cụ cứu hộ máy tính</strong> ngay lập tức, giúp bạn khắc phục sự cố đăng nhập Windows, phân vùng ổ đĩa hoặc quản lý hệ thống một cách nhanh chóng.</p>
-    <ol>
-        <li><strong>Chạy phần mềm USB HDD BOOT:</strong> Mở file thực thi của USB HDD BOOT với <strong>quyền quản trị</strong> trên máy tính của bạn. ( Right click -> Run As Administrator )</li>
-        <li><strong>Chọn chức năng "Tạo menu boot cho Windows":</strong> Trong giao diện phần mềm, chọn chức năng "Tạo menu boot cho Windows".</li>
-        <li><strong>Nhấn nút "Bắt đầu":</strong> Sau khi chọn chức năng, nhấn vào nút <strong>"Bắt đầu"</strong> để phần mềm tự động nhận diện hệ điều hành và phân vùng hệ thống của bạn.</li>
-        <li><strong>Cài đặt thành công và sao chép công cụ cứu hộ:</strong> Sau khi phần mềm thông báo cài đặt thành công, sao chép các Windows PE và các công cụ cứu hộ máy tính vào thư mục sau trên phân vùng hệ thống của bạn:
-            <code>[Phân vùng hệ thống] \:USBHDDBOOT\DATA</code> ( Xem video hướng dẫn bên dưới )
-        </li>
-        <li><strong>Khởi động lại máy tính:</strong> Sau khi sao chép các công cụ cứu hộ vào thư mục, bạn có thể khởi động lại máy tính. Khi máy tính khởi động lại, <strong>menu boot</strong> sẽ xuất hiện để bạn có thể lựa chọn và chạy Windows PE hoặc các công cụ cứu hộ máy tính.</li>
-    </ol>
-    <h3>Xem video hướng dẫn Tạo menu boot cho Windows</h3>
-    
-    <div class="youtube-video" data-id="bwp0ZlJWrzA">
-        <div class="youtube-thumbnail" style="position: relative; cursor: pointer;">
-            <img src="https://img.youtube.com/vi/bwp0ZlJWrzA/hqdefault.jpg" alt="Video hướng dẫn Tạo menu boot cho Windows" title="Video hướng dẫn Tạo menu boot cho Windows" width="480" height="360" loading="lazy">
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
+                <i class="bi bi-usb-drive-fill text-info" aria-hidden="true"></i>
+                <span>USB HDD BOOT</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#intro">Hướng dẫn sử dụng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Tải về
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
-    </div>
+    </nav>
 
-    <h2>4. Tạo USB Boot đa năng cho USB</h2>
-    <ol>
-      <li>Chọn chức năng "Tạo boot đa năng cho USB"</li>
-      <li>Chọn ổ đĩa USB mà bạn muốn tạo boot.</li>
-      <li>Chọn định dạng ổ đĩa USB phù hợp với nhu cầu sử dụng của bạn.</li>
-      <li>Nhấn vào nút "Bắt đầu" để phần mềm sẽ định dạng USB, tạo phân vùng boot, chép dữ liệu vào USB và chờ đến khi có thông báo của phần mềm.</li>
-      <li>Sao chép các gói đã tải vào thư mục tương ứng:
-        <ul>
-          <li><strong>WINPE</strong>: chứa các file Windows PE</li>
-          <li><strong>APPS</strong>: chứa ứng dụng cho Windows PE</li>
-          <li><strong>DATA</strong>: chứa công cụ menu boot cứu hộ máy tính, khôi phục dữ liệu, phần mềm diệt virus, ...</li>
-        </ul>
-      </li>
-      <li>Tích hợp nhiều bộ cài đặt Windows, để cài đặt Windows bằng USB
-        <ul>
-          <li>Bước 1: Chạy file thực thi của USB HDD BOOT với quyền quản trị ( Right click -> Run As Administrator ).</li>
-          <li>Bước 2: Tại giao diện chính của phần mềm, chọn chức năng "Tạo boot đa năng cho USB"</li>
-          <li>Bước 3: Chọn ổ đĩa USB mà bạn đã tạo boot trước đó.</li>
-          <li>Bước 4: Nhấn chọn "Phiên bản hệ điều hành Windows".</li>
-          <li>Bước 5: Nhấn vào nút "Chọn gói" để chọn tệp ISO cài đặt Windows</li>
-          <li>Bước 6: Nhấn vào nút "Bắt đầu" để phần mềm kiểm tra và sao chép tệp ISO cài đặt Windows vào usb.</li>
-          <li>Bước 7: Lập lại các thao tác từ Bước 1 đến Bước 6 để tích hợp nhiều phiên bản hệ điều hành khác nhau.</li>
-        </ul>
-      </li>
-      <li>Khởi động lại máy tính và thiết lập BIOS/UEFI để khởi động từ USB.</li>
-    </ol>
-    <h3>Xem video hướng dẫn Tạo USB Boot đa năng cho USB</h3>
-    
-    <div class="youtube-video" data-id="iYQ8vWc7-F4">
-        <div class="youtube-thumbnail" style="position: relative; cursor: pointer;">
-            <img src="https://img.youtube.com/vi/iYQ8vWc7-F4/hqdefault.jpg" alt="Video hướng dẫn Tạo USB Boot đa năng cho USB" title="Video hướng dẫn Tạo USB Boot đa năng cho USB" width="480" height="360" loading="lazy">
+    <!-- Header Hero Section -->
+    <header class="hero text-center">
+        <div class="container">
+            <nav aria-label="Breadcrumb" class="d-flex justify-content-center mb-3">
+                <ol class="breadcrumb breadcrumb-hero mb-0">
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/">Trang chủ</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Hướng dẫn sử dụng USB HDD BOOT</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 fw-bold mb-3">Hướng dẫn sử dụng USB HDD BOOT</h1>
+            <p class="lead hero-subtitle mb-4">
+                Chi tiết từng bước để bạn làm chủ phần mềm tạo USB Boot đa năng chuẩn UEFI &amp; Legacy, cài đặt Windows và cứu hộ máy tính.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://usbhddboot.github.io/" class="btn btn-hero-primary btn-lg">
+                    <i class="bi bi-house-door me-2" aria-hidden="true"></i>Trang chủ
+                </a>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-hero-outline btn-lg">
+                    <i class="bi bi-download me-2" aria-hidden="true"></i>Tải về USB HDD BOOT
+                </a>
+            </div>
         </div>
-    </div>
-    
-    <h2>5. Cập nhật dữ liệu mới</h2>
-    <p>Nếu bạn đã sử dụng các phiên bản trước như USB HDD BOOT v2.7.2020.2, USB HDD BOOT v2.7.2020.3 hoặc USB HDD BOOT v2.8.2022.01 để tạo USB boot, và gặp phải tình trạng thiếu menu cài đặt Windows sau khi tích hợp các gói cài đặt Windows, bạn cần cập nhật dữ liệu lên phiên bản USB HDD BOOT v2.8.2022.02. Để thực hiện cập nhật này, hãy làm theo các bước hướng dẫn dưới đây:</p>
-    <ol>
-      <li>Chạy phần mềm và chọn lại ổ USB</li>
-      <li>Nhấn "Cập nhật dữ liệu mới" nếu có thông báo</li>
-      <li>Chờ quá trình cập nhật hoàn tất</li>
-    </ol>
-    <h3>Xem video hướng dẫn Hướng dẫn cập nhật USB HDD BOOT</h3>
-    
-    <div class="youtube-video" data-id="whSdc5t7BHI">
-        <div class="youtube-thumbnail" style="position: relative; cursor: pointer;">
-            <img src="https://img.youtube.com/vi/whSdc5t7BHI/hqdefault.jpg" alt="Video hướng dẫn Hướng dẫn cập nhật USB HDD BOOT" title="Video hướng dẫn Hướng dẫn cập nhật USB HDD BOOT" width="480" height="360" loading="lazy">
-        </div>
-    </div>
-    
-    <h2>6. Khắc phục lỗi [044-X]</h2>
-    <p>Đây là lỗi usb của bạn không cho định dạng, chia phân vùng. Nếu trong quá trình tạo boot cho usb, phần mềm USB HDD BOOT báo lỗi không định dạng được usb, hãy dùng <strong>Minitool Partition Wizard</strong> để:</p>
-    <ul>
-      <li>Xóa tất cả phân vùng</li>
-      <li>Tạo lại phân vùng mới</li>
-      <li>Thử tạo boot lại bằng USB HDD BOOT</li>
-    </ul>
-    <h3>Xem video hướng dẫn khắc phục lỗi khi tạo USB Boot</h3>
-    
-    <div class="youtube-video" data-id="dh1mxRg1aRU">
-        <div class="youtube-thumbnail" style="position: relative; cursor: pointer;">
-            <img src="https://img.youtube.com/vi/dh1mxRg1aRU/hqdefault.jpg" alt="Video hướng dẫn khắc phục lỗi khi tạo USB Boot" title="Video hướng dẫn khắc phục lỗi khi tạo USB Boot" width="480" height="360" loading="lazy">
-        </div>
-    </div>
+    </header>
 
-	<h2>Kết luận</h2>
-	<p><strong>USB HDD BOOT</strong> là công cụ không thể thiếu cho người dùng máy tính, đặc biệt là kỹ thuật viên và người hay cài đặt hoặc cứu hộ hệ điều hành. Với giao diện thân thiện, hỗ trợ cả chuẩn UEFI và Legacy, phần mềm giúp bạn dễ dàng tạo một chiếc USB boot đa năng, tích hợp nhiều công cụ cứu hộ, cài đặt Windows, diệt virus và quản lý phân vùng.</p>
-	<p>Hy vọng với hướng dẫn chi tiết trong bài viết, bạn có thể tự tin tạo và sử dụng USB HDD BOOT một cách hiệu quả. Đừng quên truy cập website chính thức <a href="https://usbhddboot.github.io" target="_blank">https://usbhddboot.github.io</a> để cập nhật phiên bản mới và các tài nguyên hữu ích khác. Nếu thấy hữu ích, hãy chia sẻ phần mềm và bài viết này đến cộng đồng để cùng nhau hỗ trợ và phát triển.</p>
-  </div>
-  <!-- Footer -->
-  <footer class="text-center">
-    <p>© 2025 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
-  </footer>
-  
-  <!-- Youtube Script -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const videos = document.querySelectorAll(".youtube-video");
+    <!-- Nội dung chính -->
+    <main class="py-5" id="intro">
+        <div class="container" style="max-width: 920px;">
 
-        videos.forEach(video => {
-            const thumbnail = video.querySelector(".youtube-thumbnail");
-            thumbnail.addEventListener("click", function () {
-                const videoId = video.getAttribute("data-id");
-                const iframe = document.createElement("iframe");
-                iframe.setAttribute("src", "https://www.youtube.com/embed/" + videoId + "?autoplay=1");
-                iframe.setAttribute("frameborder", "0");
-                iframe.setAttribute("allowfullscreen", "1");
-                iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
-                iframe.style.width = "100%";
-                iframe.style.height = "315px";
-                video.innerHTML = "";
-                video.appendChild(iframe);
+            <!-- Mở đầu & Mục lục -->
+            <article class="content-card">
+                <p class="fs-5 text-dark mb-4">
+                    Bạn đang cần một giải pháp đơn giản nhưng hiệu quả để tạo USB boot đa năng? <strong>USB HDD BOOT</strong> là công cụ lý tưởng giúp bạn tích hợp các phần mềm cứu hộ, cài đặt hệ điều hành và khắc phục lỗi máy tính chỉ với một chiếc USB nhỏ gọn.
+                </p>
+
+                <figure class="text-center my-4">
+                    <img src="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot.webp"
+                         alt="Hướng dẫn sử dụng USB HDD BOOT tạo USB cứu hộ đa năng"
+                         width="600"
+                         height="400"
+                         fetchpriority="high"
+                         class="img-fluid rounded-3 border shadow-sm mx-auto d-block">
+                    <figcaption class="text-muted small mt-2">
+                        Tạo USB cứu hộ đa năng và bộ cài Windows chuẩn UEFI/Legacy với USB HDD BOOT
+                    </figcaption>
+                </figure>
+
+                <p class="text-secondary">
+                    Phần mềm này không yêu cầu kỹ năng chuyên sâu và hoàn toàn không cần cài đặt, bạn chỉ cần tải về, giải nén và bắt đầu sử dụng. <strong>USB HDD BOOT</strong> hỗ trợ cả chuẩn <strong>UEFI</strong> và <strong>Legacy</strong>, phù hợp với hầu hết các dòng máy tính hiện nay, đồng thời tích hợp nhiều công cụ hữu ích như Windows PE, ứng dụng cứu hộ, diệt virus và công cụ phục hồi dữ liệu.
+                </p>
+
+                <p class="text-secondary mb-0">
+                    Trong bài viết này, chúng tôi sẽ hướng dẫn bạn chi tiết từng bước để tải và sử dụng phần mềm USB HDD BOOT, giúp bạn tạo USB boot nhanh chóng và dễ dàng.
+                </p>
+
+                <!-- Mục lục điều hướng nhanh -->
+                <nav class="toc-box" aria-label="Mục lục hướng dẫn sử dụng">
+                    <div class="fw-bold text-dark mb-2">
+                        <i class="bi bi-list-ul text-primary me-1" aria-hidden="true"></i> Nội dung hướng dẫn:
+                    </div>
+                    <ul class="toc-list">
+                        <li><a href="#buoc-1">1. Chuẩn bị và tải về phần mềm</a></li>
+                        <li><a href="#buoc-2">2. Khởi chạy phần mềm</a></li>
+                        <li><a href="#buoc-3">3. Tạo menu boot cho Windows</a></li>
+                        <li><a href="#buoc-4">4. Tạo USB Boot đa năng cho USB</a></li>
+                        <li><a href="#buoc-5">5. Cập nhật dữ liệu mới</a></li>
+                        <li><a href="#buoc-6">6. Khắc phục lỗi [044-X]</a></li>
+                    </ul>
+                </nav>
+            </article>
+
+            <!-- Mục 1 -->
+            <section class="content-card" id="buoc-1">
+                <h2 class="section-heading">
+                    <i class="bi bi-1-circle-fill" aria-hidden="true"></i>
+                    <span>1. Chuẩn bị và tải về phần mềm</span>
+                </h2>
+                <ul class="text-secondary mb-0">
+                    <li class="mb-2">Ổ đĩa USB hoặc ổ cứng di động, khuyến cáo có dung lượng <strong>16GB trở lên</strong>.</li>
+                    <li class="mb-2">Truy cập trang: <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="fw-semibold">Tải về USB HDD BOOT</a> phiên bản mới nhất.</li>
+                    <li>Tải về các gói bổ sung tùy theo nhu cầu:
+                        <ul class="mt-2">
+                            <li class="mb-1">Gói cài đặt Windows 11, 10, 8, 7, XP và Windows Server (ISO x64-x86) – <span class="badge bg-secondary-subtle text-secondary-emphasis">Đang cập nhật</span></li>
+                            <li class="mb-1">Windows PE 7, 8, 10 và các ứng dụng cho Windows PE – <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" class="fw-semibold">Xem hướng dẫn tại đây</a></li>
+                            <li>Các gói ứng dụng cho Menu Boot (Hiren's Boot, Acronis, Ghost, Partition Wizard...) – <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html" class="fw-semibold">Xem hướng dẫn tại đây</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Mục 2 -->
+            <section class="content-card" id="buoc-2">
+                <h2 class="section-heading">
+                    <i class="bi bi-2-circle-fill" aria-hidden="true"></i>
+                    <span>2. Khởi chạy phần mềm</span>
+                </h2>
+                <p class="text-secondary">
+                    Sau khi tải về, giải nén và chạy file thực thi của USB HDD BOOT với quyền quản trị (<code>Right click -&gt; Run As Administrator</code>). Giao diện chính của phần mềm sẽ hiển thị hai tùy chọn chính:
+                </p>
+                <ul class="text-secondary mb-4">
+                    <li class="mb-2"><strong>Tạo menu boot cho Windows:</strong> Khởi động menu boot cứu hộ trực tiếp trên hệ điều hành Windows hiện tại mà không cần dùng USB.</li>
+                    <li><strong>Tạo boot đa năng cho USB:</strong> Dùng để tạo USB boot chuẩn UEFI/Legacy và tích hợp bộ cài Windows ISO.</li>
+                </ul>
+
+                <figure class="text-center mb-0">
+                    <img loading="lazy"
+                         src="https://usbhddboot.github.io/assets/images/usb-hdd-boot-v2.2022.02.webp"
+                         alt="Giao diện chính của phần mềm USB HDD BOOT"
+                         width="600"
+                         height="303"
+                         class="img-fluid rounded-3 border shadow-sm mx-auto d-block">
+                    <figcaption class="text-muted small mt-2">
+                        Giao diện chính của phần mềm USB HDD BOOT
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- Mục 3 -->
+            <section class="content-card" id="buoc-3">
+                <h2 class="section-heading">
+                    <i class="bi bi-3-circle-fill" aria-hidden="true"></i>
+                    <span>3. Tạo menu boot cho Windows</span>
+                </h2>
+                <p class="text-secondary mb-4">
+                    Chức năng <strong>Tạo menu boot cho Windows</strong> của USB HDD BOOT cho phép bạn tích hợp trực tiếp vào hệ điều hành Windows đang sử dụng mà không cần USB boot. Khi khởi động lại máy tính, menu boot sẽ tự động xuất hiện, cung cấp các lựa chọn để bạn chạy <strong>Windows PE</strong> hoặc các <strong>công cụ cứu hộ máy tính</strong> ngay lập tức, giúp khắc phục sự cố đăng nhập Windows, phân vùng ổ đĩa hoặc quản lý hệ thống nhanh chóng.
+                </p>
+
+                <ol class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">1</span>
+                        <div>
+                            <strong class="text-dark">Chạy phần mềm USB HDD BOOT:</strong> Mở file thực thi của USB HDD BOOT với <strong>quyền quản trị</strong> trên máy tính (<code>Right click -&gt; Run As Administrator</code>).
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">2</span>
+                        <div>
+                            <strong class="text-dark">Chọn chức năng "Tạo menu boot cho Windows":</strong> Trong giao diện chính của phần mềm, nhấn chọn mục <strong>"Tạo menu boot cho Windows"</strong>.
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">3</span>
+                        <div>
+                            <strong class="text-dark">Nhấn nút "Bắt đầu":</strong> Phần mềm sẽ tự động nhận diện hệ điều hành và nạp menu khởi động vào phân vùng hệ thống của bạn.
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">4</span>
+                        <div>
+                            <strong class="text-dark">Cài đặt thành công và sao chép công cụ cứu hộ:</strong> Sau khi phần mềm thông báo cài đặt thành công, sao chép các tệp Windows PE và công cụ cứu hộ vào thư mục trên phân vùng hệ thống:
+                            <div class="mt-1"><code class="folder-badge">[Phân vùng hệ thống]\USBHDDBOOT\DATA</code></div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">5</span>
+                        <div>
+                            <strong class="text-dark">Khởi động lại máy tính:</strong> Khi máy tính khởi động lại, <strong>menu boot</strong> sẽ xuất hiện để bạn lựa chọn chạy Windows PE hoặc các công cụ cứu hộ máy tính.
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="video-wrapper">
+                    <h3 class="h6 fw-bold text-dark text-center mb-2">
+                        <i class="bi bi-youtube text-danger me-1" aria-hidden="true"></i> Video hướng dẫn Tạo menu boot cho Windows
+                    </h3>
+                    <div class="youtube-video" data-id="bwp0ZlJWrzA">
+                        <div class="youtube-thumbnail" role="button" tabindex="0" aria-label="Phát video hướng dẫn Tạo menu boot cho Windows">
+                            <img src="https://img.youtube.com/vi/bwp0ZlJWrzA/hqdefault.jpg" alt="Video hướng dẫn Tạo menu boot cho Windows" width="480" height="360" loading="lazy">
+                            <span class="youtube-play-btn" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mục 4 -->
+            <section class="content-card" id="buoc-4">
+                <h2 class="section-heading">
+                    <i class="bi bi-4-circle-fill" aria-hidden="true"></i>
+                    <span>4. Tạo USB Boot đa năng cho USB</span>
+                </h2>
+
+                <ol class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">1</span>
+                        <div>Chọn chức năng <strong>"Tạo boot đa năng cho USB"</strong> trên giao diện chính.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">2</span>
+                        <div>Chọn đúng ổ đĩa USB hoặc ổ cứng di động mà bạn muốn tạo boot.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">3</span>
+                        <div>Chọn định dạng phân vùng ổ đĩa USB (FAT32 hoặc NTFS) phù hợp với nhu cầu sử dụng.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">4</span>
+                        <div>Nhấn vào nút <strong>"Bắt đầu"</strong> để phần mềm định dạng USB, tạo phân vùng boot, chép dữ liệu khởi động vào USB và chờ đến khi có thông báo hoàn tất.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">5</span>
+                        <div>
+                            Sao chép các gói đã tải vào các thư mục tương ứng trên phân vùng dữ liệu của USB:
+                            <ul class="mt-2 mb-0 text-secondary">
+                                <li class="mb-1"><code class="folder-badge">WINPE</code>: chứa các file Windows PE (<code>.WIM</code> / <code>.ISO</code>)</li>
+                                <li class="mb-1"><code class="folder-badge">APPS</code>: chứa gói ứng dụng mở rộng cho Windows PE</li>
+                                <li><code class="folder-badge">DATA</code>: chứa công cụ menu boot cứu hộ máy tính, khôi phục dữ liệu, phần mềm diệt virus...</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">6</span>
+                        <div class="w-100">
+                            <strong class="text-dark">Tích hợp nhiều bộ cài đặt Windows từ tệp ISO:</strong>
+                            <div class="sub-step-box small text-secondary">
+                                <ol class="mb-0 ps-3">
+                                    <li class="mb-1">Chạy file thực thi của USB HDD BOOT với quyền quản trị (<code>Right click -&gt; Run As Administrator</code>).</li>
+                                    <li class="mb-1">Tại giao diện chính, chọn chức năng <strong>"Tạo boot đa năng cho USB"</strong>.</li>
+                                    <li class="mb-1">Chọn ổ đĩa USB mà bạn đã tạo boot trước đó.</li>
+                                    <li class="mb-1">Nhấn chọn mục <strong>"Phiên bản hệ điều hành Windows"</strong> tương ứng.</li>
+                                    <li class="mb-1">Nhấn vào nút <strong>"Chọn gói"</strong> để trỏ tới tệp ISO cài đặt Windows.</li>
+                                    <li class="mb-1">Nhấn vào nút <strong>"Bắt đầu"</strong> để phần mềm kiểm tra và sao chép tệp ISO vào USB.</li>
+                                    <li>Lặp lại các thao tác từ Bước 1 đến Bước 6 nếu muốn tích hợp thêm nhiều phiên bản Windows khác nhau.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">7</span>
+                        <div>Khởi động lại máy tính, mở Boot Menu hoặc thiết lập trong BIOS/UEFI để khởi động từ USB.</div>
+                    </li>
+                </ol>
+
+                <div class="video-wrapper">
+                    <h3 class="h6 fw-bold text-dark text-center mb-2">
+                        <i class="bi bi-youtube text-danger me-1" aria-hidden="true"></i> Video hướng dẫn Tạo USB Boot đa năng cho USB
+                    </h3>
+                    <div class="youtube-video" data-id="iYQ8vWc7-F4">
+                        <div class="youtube-thumbnail" role="button" tabindex="0" aria-label="Phát video hướng dẫn Tạo USB Boot đa năng cho USB">
+                            <img src="https://img.youtube.com/vi/iYQ8vWc7-F4/hqdefault.jpg" alt="Video hướng dẫn Tạo USB Boot đa năng cho USB" width="480" height="360" loading="lazy">
+                            <span class="youtube-play-btn" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mục 5 -->
+            <section class="content-card" id="buoc-5">
+                <h2 class="section-heading">
+                    <i class="bi bi-5-circle-fill" aria-hidden="true"></i>
+                    <span>5. Cập nhật dữ liệu mới</span>
+                </h2>
+                <p class="text-secondary mb-3">
+                    Nếu bạn đã sử dụng các phiên bản trước như <strong>USB HDD BOOT v2.7.2020.2</strong>, <strong>v2.7.2020.3</strong> hoặc <strong>v2.8.2022.01</strong> để tạo USB boot và gặp tình trạng thiếu menu cài đặt Windows sau khi tích hợp các gói ISO, bạn cần cập nhật dữ liệu lên phiên bản <strong>USB HDD BOOT v2.8.2022.02</strong> theo các bước sau:
+                </p>
+
+                <ol class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">1</span>
+                        <div>Chạy phần mềm USB HDD BOOT bản mới nhất và chọn lại đúng ổ USB đã tạo boot trước đó.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">2</span>
+                        <div>Nhấn <strong>"Cập nhật dữ liệu mới"</strong> nếu phần mềm hiển thị thông báo nâng cấp.</div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">3</span>
+                        <div>Chờ quá trình cập nhật tệp tin khởi động hoàn tất (không làm mất dữ liệu hiện có trên USB).</div>
+                    </li>
+                </ol>
+
+                <div class="video-wrapper">
+                    <h3 class="h6 fw-bold text-dark text-center mb-2">
+                        <i class="bi bi-youtube text-danger me-1" aria-hidden="true"></i> Video hướng dẫn cập nhật USB HDD BOOT
+                    </h3>
+                    <div class="youtube-video" data-id="whSdc5t7BHI">
+                        <div class="youtube-thumbnail" role="button" tabindex="0" aria-label="Phát video hướng dẫn cập nhật USB HDD BOOT">
+                            <img src="https://img.youtube.com/vi/whSdc5t7BHI/hqdefault.jpg" alt="Video hướng dẫn cập nhật USB HDD BOOT" width="480" height="360" loading="lazy">
+                            <span class="youtube-play-btn" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mục 6 -->
+            <section class="content-card" id="buoc-6">
+                <h2 class="section-heading">
+                    <i class="bi bi-6-circle-fill" aria-hidden="true"></i>
+                    <span>6. Khắc phục lỗi [044-X]</span>
+                </h2>
+                <div class="alert-note d-flex align-items-start gap-2 mb-3" role="note">
+                    <i class="bi bi-exclamation-triangle-fill text-warning fs-5 flex-shrink-0 mt-1" aria-hidden="true"></i>
+                    <div>
+                        <strong>Nguyên nhân lỗi [044-X]:</strong> Lỗi này xảy ra khi cấu trúc bảng phân vùng cũ trên USB bị khóa hoặc xung đột khiến USB HDD BOOT không thể định dạng và chia lại phân vùng tự động.
+                    </div>
+                </div>
+                <p class="text-secondary mb-2">
+                    Để khắc phục triệt để, bạn hãy mở phần mềm <strong>MiniTool Partition Wizard</strong> (hoặc Disk Management) và thực hiện:
+                </p>
+                <ul class="text-secondary mb-0">
+                    <li class="mb-1">Xóa tất cả các phân vùng hiện có trên ổ đĩa USB (<code>Delete All Partitions</code>).</li>
+                    <li class="mb-1">Tạo lại một phân vùng mới duy nhất ở định dạng <code>Primary</code> và nhấn <strong>Apply</strong>.</li>
+                    <li>Mở lại phần mềm <strong>USB HDD BOOT</strong> và tiến hành tạo boot như bình thường.</li>
+                </ul>
+
+                <div class="video-wrapper">
+                    <h3 class="h6 fw-bold text-dark text-center mb-2">
+                        <i class="bi bi-youtube text-danger me-1" aria-hidden="true"></i> Video hướng dẫn khắc phục lỗi khi tạo USB Boot
+                    </h3>
+                    <div class="youtube-video" data-id="dh1mxRg1aRU">
+                        <div class="youtube-thumbnail" role="button" tabindex="0" aria-label="Phát video hướng dẫn khắc phục lỗi khi tạo USB Boot">
+                            <img src="https://img.youtube.com/vi/dh1mxRg1aRU/hqdefault.jpg" alt="Video hướng dẫn khắc phục lỗi khi tạo USB Boot" width="480" height="360" loading="lazy">
+                            <span class="youtube-play-btn" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kết luận -->
+            <section class="content-card mb-0">
+                <h2 class="section-heading">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Kết luận &amp; Hỗ trợ</span>
+                </h2>
+                <p class="text-secondary">
+                    <strong>USB HDD BOOT</strong> là công cụ không thể thiếu cho người dùng máy tính, đặc biệt là kỹ thuật viên và người thường xuyên cài đặt hoặc cứu hộ hệ điều hành. Với giao diện thân thiện, hỗ trợ cả chuẩn UEFI và Legacy, phần mềm giúp bạn dễ dàng tạo một chiếc USB boot đa năng, tích hợp nhiều công cụ cứu hộ, cài đặt Windows, diệt virus và quản lý phân vùng.
+                </p>
+                <p class="text-secondary mb-3">
+                    Hy vọng với hướng dẫn chi tiết trong bài viết, bạn có thể tự tin tạo và sử dụng USB HDD BOOT một cách hiệu quả. Đừng quên truy cập website chính thức <a href="https://usbhddboot.github.io/" class="fw-semibold">https://usbhddboot.github.io</a> để cập nhật phiên bản mới và các tài nguyên hữu ích khác.
+                </p>
+                <a href="https://m.me/usbhddboot" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary fw-semibold">
+                    <i class="bi bi-messenger me-2" aria-hidden="true"></i>Nhắn tin hỗ trợ qua Fanpage USB HDD BOOT
+                </a>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer đồng bộ toàn website -->
+    <footer class="text-center">
+        <div class="container">
+            <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
+                <a href="https://usbhddboot.github.io/">Trang chủ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+            </nav>
+            <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
+            <small class="text-white-50">Công cụ tạo USB cứu hộ máy tính miễn phí chuẩn UEFI &amp; Legacy</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle & Tiện ích giao diện / YouTube Lazy Embed -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Tự đóng menu điều hướng trên mobile khi nhấp ra ngoài hoặc chọn mục
+            var navbar = document.querySelector('.navbar-custom');
+            var navbarCollapse = document.getElementById('mainNavbar');
+
+            if (navbar && navbarCollapse && window.bootstrap) {
+                var closeNavbar = function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+                    }
+                };
+
+                document.addEventListener('click', function (event) {
+                    if (!navbar.contains(event.target)) {
+                        closeNavbar();
+                    }
+                });
+
+                navbarCollapse.querySelectorAll('.nav-link, .btn').forEach(function (link) {
+                    link.addEventListener('click', closeNavbar);
+                });
+            }
+
+            // 2. Tải iframe YouTube khi người dùng nhấn hoặc bấm Enter/Space (tiết kiệm băng thông & tăng PageSpeed)
+            document.querySelectorAll('.youtube-video').forEach(function (video) {
+                var thumbnail = video.querySelector('.youtube-thumbnail');
+                if (!thumbnail) return;
+
+                var loadIframe = function () {
+                    var videoId = video.getAttribute('data-id');
+                    if (!videoId) return;
+
+                    var iframe = document.createElement('iframe');
+                    iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+                    iframe.title = thumbnail.getAttribute('aria-label') || 'Video hướng dẫn USB HDD BOOT';
+                    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                    iframe.allowFullscreen = true;
+                    iframe.style.width = '100%';
+                    iframe.style.aspectRatio = '16 / 9';
+                    iframe.style.border = '0';
+                    iframe.style.display = 'block';
+
+                    video.innerHTML = '';
+                    video.appendChild(iframe);
+                };
+
+                thumbnail.addEventListener('click', loadIframe);
+                thumbnail.addEventListener('keydown', function (event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        loadIframe();
+                    }
+                });
             });
         });
-    });
     </script>
 </body>
 </html>
