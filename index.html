@@ -1,855 +1,1293 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="theme-color" content="#0062E6">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USB HDD BOOT - Tạo USB boot cứu hộ máy tính chuyên nghiệp UEFI/Legacy</title>
 
-  <title>USB HDD BOOT - Tạo USB boot cứu hộ máy tính chuyên nghiệp UEFI/Legacy</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="USB HDD BOOT là phần mềm cứu hộ máy tính miễn phí, giúp tạo USB Boot chuẩn UEFI/Legacy, hỗ trợ cài đặt Windows, tích hợp Windows PE và nhiều công cụ cứu hộ. Phát triển bởi Hoàng Đợi.">
+    <meta name="keywords" content="USB HDD BOOT, tạo USB boot, cứu hộ máy tính, boot UEFI, boot Legacy, Windows PE, Windows XP, Server 2003, Hoàng Đợi, phần mềm cứu hộ">
+    <meta name="author" content="Hoàng Đợi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#091e3a">
+    <link rel="canonical" href="https://usbhddboot.github.io/" />
+    <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
 
-  <meta name="description" content="USB HDD BOOT là phần mềm cứu hộ máy tính miễn phí, giúp tạo USB Boot chuẩn UEFI/Legacy, hỗ trợ cài đặt Windows, tích hợp Windows PE và nhiều công cụ cứu hộ. Phát triển bởi Hoàng Đợi.">
-  <meta name="keywords" content="USB HDD BOOT, tạo USB boot, cứu hộ máy tính, boot UEFI, boot Legacy, Windows PE, Windows XP, Server 2003, Hoàng Đợi, phần mềm cứu hộ">
-  <meta name="author" content="Hoàng Đợi">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://usbhddboot.github.io/">
-  <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
+    <!-- Open Graph Meta (Facebook, Zalo) -->
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="USB HDD BOOT">
+    <meta property="og:title" content="USB HDD BOOT - Cứu hộ máy tính chuyên nghiệp">
+    <meta property="og:description" content="USB HDD BOOT là phần mềm cứu hộ máy tính miễn phí, giúp tạo USB Boot chuẩn UEFI/Legacy, hỗ trợ cài đặt Windows, tích hợp Windows PE và nhiều công cụ cứu hộ. Phát triển bởi Hoàng Đợi.">
+    <meta property="og:image" content="https://usbhddboot.github.io/assets/images/usb-hdd-boot-cuu-ho-may-tinh-chuyen-nghiep.jpg">
+    <meta property="og:image:alt" content="Giao diện phần mềm tạo USB cứu hộ máy tính USB HDD BOOT">
+    <meta property="og:url" content="https://usbhddboot.github.io/">
 
-  <meta property="og:title" content="USB HDD BOOT - Cứu hộ máy tính chuyên nghiệp">
-  <meta property="og:description" content="USB HDD BOOT là phần mềm cứu hộ máy tính miễn phí, giúp tạo USB Boot chuẩn UEFI/Legacy, hỗ trợ cài đặt Windows, tích hợp Windows PE và nhiều công cụ cứu hộ. Phát triển bởi Hoàng Đợi.">
-  <meta property="og:image" content="https://usbhddboot.github.io/assets/images/usb-hdd-boot-cuu-ho-may-tinh-chuyen-nghiep.jpg">
-  <meta property="og:url" content="https://usbhddboot.github.io/">
-  <meta property="og:type" content="website">
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@usbhddboot">
+    <meta name="twitter:title" content="USB HDD BOOT - Cứu hộ máy tính chuyên nghiệp">
+    <meta name="twitter:description" content="USB HDD BOOT là phần mềm cứu hộ máy tính miễn phí, giúp tạo USB Boot chuẩn UEFI/Legacy, hỗ trợ cài đặt Windows, tích hợp Windows PE và nhiều công cụ cứu hộ. Phát triển bởi Hoàng Đợi.">
+    <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/usb-hdd-boot-cuu-ho-may-tinh-chuyen-nghiep.jpg">
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="USB HDD BOOT - Cứu hộ máy tính chuyên nghiệp">
-  <meta name="twitter:description" content="USB HDD BOOT là phần mềm cứu hộ máy tính miễn phí, giúp tạo USB Boot chuẩn UEFI/Legacy, hỗ trợ cài đặt Windows, tích hợp Windows PE và nhiều công cụ cứu hộ. Phát triển bởi Hoàng Đợi.">
-  <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/usb-hdd-boot-cuu-ho-may-tinh-chuyen-nghiep.jpg">
-  <meta name="twitter:site" content="@usbhddboot">
-
-  <!-- ✅ SoftwareApplication JSON-LD (STANDARDIZED) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": "https://usbhddboot.github.io/#software",
-    "name": "USB HDD BOOT",
-    "url": "https://usbhddboot.github.io/",
-    "image": [
-      "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
-      "https://usbhddboot.github.io/assets/images/usb-hdd-boot-cuu-ho-may-tinh-chuyen-nghiep.jpg"
-    ],
-    "description": "USB HDD BOOT là phần mềm tạo USB Boot cài đặt Windows, cứu hộ máy tính hỗ trợ chuẩn UEFI và Legacy, tích hợp Windows PE với nhiều công cụ cứu hộ đa năng, giao diện tiếng Việt thân thiện, dễ sử dụng. Hỗ trợ Windows XP, Windows Server 2003, Windows 7/8/10/11 và Windows Server (tùy bộ cài/công cụ đi kèm).",
-    "operatingSystem": "Windows",
-    "applicationCategory": "UtilitiesApplication",
-    "inLanguage": "vi-VN",
-    "author": {
-      "@type": "Person",
-      "name": "Hoàng Đợi"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "USB HDD BOOT",
-      "url": "https://usbhddboot.github.io/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
-        "width": 1070,
-        "height": 1070
-      }
-    },
-    "downloadUrl": "https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "VND",
-      "availability": "https://schema.org/InStock"
+    <!-- Structured Data (JSON-LD: WebSite + SoftwareApplication + FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://usbhddboot.github.io/#website",
+          "name": "USB HDD BOOT",
+          "url": "https://usbhddboot.github.io/",
+          "description": "Trang chủ chính thức của phần mềm tạo USB Boot cứu hộ máy tính và cài đặt Windows chuẩn UEFI/Legacy.",
+          "inLanguage": "vi-VN",
+          "publisher": {
+            "@type": "Person",
+            "name": "Hoàng Đợi"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://usbhddboot.github.io/#software",
+          "name": "USB HDD BOOT",
+          "url": "https://usbhddboot.github.io/",
+          "image": [
+            "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
+            "https://usbhddboot.github.io/assets/images/usb-hdd-boot-cuu-ho-may-tinh-chuyen-nghiep.jpg"
+          ],
+          "description": "USB HDD BOOT là phần mềm tạo USB Boot cài đặt Windows, cứu hộ máy tính hỗ trợ chuẩn UEFI và Legacy, tích hợp Windows PE với nhiều công cụ cứu hộ đa năng, giao diện tiếng Việt thân thiện, dễ sử dụng. Hỗ trợ Windows XP, Windows Server 2003, Windows 7/8/10/11 và Windows Server (tùy bộ cài/công cụ đi kèm).",
+          "operatingSystem": "Windows",
+          "applicationCategory": "UtilitiesApplication",
+          "inLanguage": "vi-VN",
+          "isAccessibleForFree": true,
+          "author": {
+            "@type": "Person",
+            "name": "Hoàng Đợi"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "USB HDD BOOT",
+            "url": "https://usbhddboot.github.io/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
+              "width": 1070,
+              "height": 1070
+            }
+          },
+          "downloadUrl": "https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html",
+          "softwareHelp": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "VND",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://usbhddboot.github.io/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Làm sao để tải USB HDD BOOT đúng từ trang chính thức?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Tải tại website chính thức: https://usbhddboot.github.io/ (mục Tải về). Không tải từ link lạ/nhóm chat để tránh bản bị chỉnh sửa." }
+            },
+            {
+              "@type": "Question",
+              "name": "Làm thế nào để tạo USB boot đa năng bằng USB HDD BOOT?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Sao lưu dữ liệu trong USB/ổ di động trước, cắm thiết bị, chạy bằng quyền Admin, chọn đúng USB/ổ, chọn chế độ UEFI/Legacy phù hợp rồi bắt đầu tạo theo hướng dẫn." }
+            },
+            {
+              "@type": "Question",
+              "name": "Tạo USB boot bằng USB HDD BOOT có làm mất dữ liệu không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Quá trình tạo boot thường format thiết bị nên sẽ mất dữ liệu. Hãy sao lưu trước khi thực hiện." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT có thể tạo USB boot chuẩn UEFI và Legacy không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Phần mềm hỗ trợ cả hai chuẩn UEFI và Legacy." }
+            },
+            {
+              "@type": "Question",
+              "name": "Vì sao USB đã tạo boot nhưng không boot được trên máy?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Thường do: chọn sai UEFI/Legacy, Secure Boot chưa phù hợp, thứ tự boot/Boot Menu chọn sai, USB lỗi/cổng USB kén, hoặc bộ công cụ/ISO chưa chép đúng." }
+            },
+            {
+              "@type": "Question",
+              "name": "Khi dùng máy UEFI có cần tắt Secure Boot không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Tùy máy. Nếu boot UEFI mà bị chặn, bạn có thể cần tắt Secure Boot hoặc dùng chế độ/phiên bản hỗ trợ Secure Boot (nếu có)." }
+            },
+            {
+              "@type": "Question",
+              "name": "Máy không nhận USB boot trong Boot Menu thì xử lý thế nào?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Hãy thử đổi cổng USB (ưu tiên USB 2.0 nếu máy kén), kiểm tra USB có bị lỗi, vào BIOS bật USB Boot/CSM (nếu cần), chọn đúng UEFI/Legacy và xem lại Secure Boot. Nếu vẫn không thấy, hãy tạo lại USB và test trên máy khác để loại trừ lỗi thiết bị." }
+            },
+            {
+              "@type": "Question",
+              "name": "Nên định dạng USB FAT32 hay NTFS để boot UEFI/Legacy?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Tùy mục đích. UEFI thường tương thích tốt với FAT32, còn NTFS tiện khi chứa file lớn. USB HDD BOOT sẽ hướng dẫn/thiết lập phù hợp theo chế độ bạn chọn; hãy làm đúng theo hướng dẫn trong phần mềm." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT là gì và dùng trong trường hợp nào?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Là phần mềm tạo USB boot để cài Windows, cứu hộ và sửa lỗi khi máy không vào được Windows." }
+            },
+            {
+              "@type": "Question",
+              "name": "Sau khi tải về có cần cài đặt USB HDD BOOT không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Không. Phần mềm chạy trực tiếp, không cần cài đặt vào Windows." }
+            },
+            {
+              "@type": "Question",
+              "name": "Có cần giải nén USB HDD BOOT trước khi sử dụng không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Giải nén file tải về trước khi chạy chương trình." }
+            },
+            {
+              "@type": "Question",
+              "name": "Vì sao phải chạy USB HDD BOOT bằng quyền quản trị (Run as Administrator)?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Vì phần mềm cần quyền cao để thao tác boot, USB và ổ cứng." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT có những chức năng chính nào?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Tạo USB/ổ cứng boot UEFI/Legacy, hỗ trợ thêm ISO cài Windows, tạo menu boot trong Windows (nếu máy còn vào Windows), và tích hợp các công cụ cứu hộ trong WinPE." }
+            },
+            {
+              "@type": "Question",
+              "name": "Chức năng tạo menu boot trong Windows của USB HDD BOOT là gì?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Là tính năng tạo lựa chọn khởi động (Boot Menu) để vào WinPE/công cụ cứu hộ ngay trên máy, khi Windows/ổ đĩa hệ thống vẫn hoạt động đủ điều kiện." }
+            },
+            {
+              "@type": "Question",
+              "name": "Menu boot trong Windows hoạt động như thế nào?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Sau khi tạo, khi restart sẽ có mục chọn vào WinPE/cứu hộ. Nếu không thấy, cần kiểm tra quyền Admin, cấu hình BCD/UEFI và Secure Boot." }
+            },
+            {
+              "@type": "Question",
+              "name": "Khi nào nên dùng menu boot trong Windows thay vì USB boot?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Dùng khi máy còn vào Windows được hoặc ổ hệ thống còn truy cập được; nếu máy không vào Windows/không boot ổ, nên dùng USB/ổ boot ngoài." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT yêu cầu USB dung lượng tối thiểu bao nhiêu?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Nên dùng USB từ 8GB trở lên để chứa đầy đủ công cụ." }
+            },
+            {
+              "@type": "Question",
+              "name": "Có thể dùng ổ cứng di động thay cho USB để tạo boot không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Ổ cứng di động dùng rất tốt khi cần chứa nhiều bộ cài." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT hỗ trợ những phiên bản Windows nào?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Hỗ trợ Windows 7/8/10/11 và Windows Server. Với Windows XP/Server 2003 phụ thuộc bộ cài/công cụ và phần cứng, nên khả năng tương thích có thể khác nhau." }
+            },
+            {
+              "@type": "Question",
+              "name": "Làm sao để thêm file ISO Windows vào USB boot?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Sau khi tạo boot, chép ISO vào thư mục theo chuẩn của USB HDD BOOT. Xem hướng dẫn chi tiết trong trang “Hướng dẫn sử dụng” để chép đúng vị trí và đặt tên đúng chuẩn." }
+            },
+            {
+              "@type": "Question",
+              "name": "Có thể tích hợp nhiều bộ cài Windows trên cùng một USB không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. USB HDD BOOT hỗ trợ nhiều bộ cài trên một USB." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT có tích hợp Windows PE không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Windows PE được tích hợp sẵn để cứu hộ hệ thống." }
+            },
+            {
+              "@type": "Question",
+              "name": "Windows PE trong USB HDD BOOT dùng để làm gì?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Dùng để cứu dữ liệu, sửa lỗi, sao lưu và phục hồi hệ thống." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT có thể dùng để cứu dữ liệu khi Windows không vào được không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Bạn boot vào WinPE và sao chép dữ liệu ra thiết bị khác." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT có cần Internet khi tạo USB boot không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Không bắt buộc Internet để tạo USB boot sau khi đã có đủ bộ công cụ. Internet chỉ cần khi bạn muốn tải/cập nhật thêm thành phần (nếu có)." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT có hỗ trợ ổ cứng chuẩn GPT và MBR không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Phần mềm hỗ trợ cả GPT và MBR." }
+            },
+            {
+              "@type": "Question",
+              "name": "Làm sao kiểm tra USB đã tạo boot thành công hay chưa?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Thử boot trực tiếp từ USB trên máy. Nên test thêm trên 1 máy khác (UEFI và/hoặc Legacy) để kiểm tra khả năng tương thích." }
+            },
+            {
+              "@type": "Question",
+              "name": "Có thể cập nhật thêm công cụ cứu hộ sau khi đã tạo USB boot không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Bạn có thể chép thêm công cụ theo hướng dẫn." }
+            },
+            {
+              "@type": "Question",
+              "name": "Nếu tạo USB boot bị lỗi thì cần kiểm tra những gì trước tiên?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Kiểm tra USB/ổ đang chọn có đúng không, quyền quản trị (Run as Administrator), và chọn đúng chế độ UEFI/Legacy theo máy." }
+            },
+            {
+              "@type": "Question",
+              "name": "USB HDD BOOT có dùng được cho máy đời cũ không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Máy dùng Legacy BIOS vẫn boot bình thường." }
+            },
+            {
+              "@type": "Question",
+              "name": "Có thể dùng một USB HDD BOOT cho nhiều máy khác nhau không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Có. Chỉ cần máy hỗ trợ boot từ USB." }
+            },
+            {
+              "@type": "Question",
+              "name": "Khi có phiên bản mới thì có cần tạo lại USB boot không?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Tùy mức thay đổi. Nếu cập nhật lớn (WinPE/công cụ lõi/bootloader) thì nên tạo lại. Nếu chỉ thêm ISO/công cụ rời thì thường chỉ cần chép bổ sung theo hướng dẫn." }
+            },
+            {
+              "@type": "Question",
+              "name": "Dùng USB hay ổ cứng di động làm boot tốt hơn?",
+              "acceptedAnswer": { "@type": "Answer", "text": "USB gọn nhẹ, tiện mang theo; ổ cứng di động phù hợp khi cần chứa nhiều ISO/công cụ dung lượng lớn. Cả hai đều dùng được, ưu tiên thiết bị chất lượng tốt để giảm lỗi trong quá trình boot." }
+            }
+          ]
+        }
+      ]
     }
-  }
-  </script>
+    </script>
 
-  <!-- ✅ FAQPage JSON-LD (REORDER ONLY) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "@id": "https://usbhddboot.github.io/#faq",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Làm sao để tải USB HDD BOOT đúng từ trang chính thức?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Tải tại website chính thức: https://usbhddboot.github.io/ (mục Tải về). Không tải từ link lạ/nhóm chat để tránh bản bị chỉnh sửa." }
-      },
-      {
-        "@type": "Question",
-        "name": "Làm thế nào để tạo USB boot đa năng bằng USB HDD BOOT?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sao lưu dữ liệu trong USB/ổ di động trước, cắm thiết bị, chạy bằng quyền Admin, chọn đúng USB/ổ, chọn chế độ UEFI/Legacy phù hợp rồi bắt đầu tạo theo hướng dẫn." }
-      },
-      {
-        "@type": "Question",
-        "name": "Tạo USB boot bằng USB HDD BOOT có làm mất dữ liệu không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Quá trình tạo boot thường format thiết bị nên sẽ mất dữ liệu. Hãy sao lưu trước khi thực hiện." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT có thể tạo USB boot chuẩn UEFI và Legacy không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Phần mềm hỗ trợ cả hai chuẩn UEFI và Legacy." }
-      },
-      {
-        "@type": "Question",
-        "name": "Vì sao USB đã tạo boot nhưng không boot được trên máy?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Thường do: chọn sai UEFI/Legacy, Secure Boot chưa phù hợp, thứ tự boot/Boot Menu chọn sai, USB lỗi/cổng USB kén, hoặc bộ công cụ/ISO chưa chép đúng." }
-      },
-      {
-        "@type": "Question",
-        "name": "Khi dùng máy UEFI có cần tắt Secure Boot không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Tùy máy. Nếu boot UEFI mà bị chặn, bạn có thể cần tắt Secure Boot hoặc dùng chế độ/phiên bản hỗ trợ Secure Boot (nếu có)." }
-      },
-      {
-        "@type": "Question",
-        "name": "Máy không nhận USB boot trong Boot Menu thì xử lý thế nào?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Hãy thử đổi cổng USB (ưu tiên USB 2.0 nếu máy kén), kiểm tra USB có bị lỗi, vào BIOS bật USB Boot/CSM (nếu cần), chọn đúng UEFI/Legacy và xem lại Secure Boot. Nếu vẫn không thấy, hãy tạo lại USB và test trên máy khác để loại trừ lỗi thiết bị." }
-      },
-      {
-        "@type": "Question",
-        "name": "Nên định dạng USB FAT32 hay NTFS để boot UEFI/Legacy?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Tùy mục đích. UEFI thường tương thích tốt với FAT32, còn NTFS tiện khi chứa file lớn. USB HDD BOOT sẽ hướng dẫn/thiết lập phù hợp theo chế độ bạn chọn; hãy làm đúng theo hướng dẫn trong phần mềm." }
-      },
+    <!-- Preconnect & Assets (Tối ưu tốc độ tải trang / Core Web Vitals) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT là gì và dùng trong trường hợp nào?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Là phần mềm tạo USB boot để cài Windows, cứu hộ và sửa lỗi khi máy không vào được Windows." }
-      },
-      {
-        "@type": "Question",
-        "name": "Sau khi tải về có cần cài đặt USB HDD BOOT không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Không. Phần mềm chạy trực tiếp, không cần cài đặt vào Windows." }
-      },
-      {
-        "@type": "Question",
-        "name": "Có cần giải nén USB HDD BOOT trước khi sử dụng không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Giải nén file tải về trước khi chạy chương trình." }
-      },
-      {
-        "@type": "Question",
-        "name": "Vì sao phải chạy USB HDD BOOT bằng quyền quản trị (Run as Administrator)?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Vì phần mềm cần quyền cao để thao tác boot, USB và ổ cứng." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT có những chức năng chính nào?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Tạo USB/ổ cứng boot UEFI/Legacy, hỗ trợ thêm ISO cài Windows, tạo menu boot trong Windows (nếu máy còn vào Windows), và tích hợp các công cụ cứu hộ trong WinPE." }
-      },
-      {
-        "@type": "Question",
-        "name": "Chức năng tạo menu boot trong Windows của USB HDD BOOT là gì?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Là tính năng tạo lựa chọn khởi động (Boot Menu) để vào WinPE/công cụ cứu hộ ngay trên máy, khi Windows/ổ đĩa hệ thống vẫn hoạt động đủ điều kiện." }
-      },
-      {
-        "@type": "Question",
-        "name": "Menu boot trong Windows hoạt động như thế nào?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sau khi tạo, khi restart sẽ có mục chọn vào WinPE/cứu hộ. Nếu không thấy, cần kiểm tra quyền Admin, cấu hình BCD/UEFI và Secure Boot." }
-      },
-      {
-        "@type": "Question",
-        "name": "Khi nào nên dùng menu boot trong Windows thay vì USB boot?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Dùng khi máy còn vào Windows được hoặc ổ hệ thống còn truy cập được; nếu máy không vào Windows/không boot ổ, nên dùng USB/ổ boot ngoài." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT yêu cầu USB dung lượng tối thiểu bao nhiêu?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Nên dùng USB từ 8GB trở lên để chứa đầy đủ công cụ." }
-      },
-      {
-        "@type": "Question",
-        "name": "Có thể dùng ổ cứng di động thay cho USB để tạo boot không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Ổ cứng di động dùng rất tốt khi cần chứa nhiều bộ cài." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT hỗ trợ những phiên bản Windows nào?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Hỗ trợ Windows 7/8/10/11 và Windows Server. Với Windows XP/Server 2003 phụ thuộc bộ cài/công cụ và phần cứng, nên khả năng tương thích có thể khác nhau." }
-      },
-      {
-        "@type": "Question",
-        "name": "Làm sao để thêm file ISO Windows vào USB boot?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sau khi tạo boot, chép ISO vào thư mục theo chuẩn của USB HDD BOOT. Xem hướng dẫn chi tiết trong trang “Hướng dẫn sử dụng” để chép đúng vị trí và đặt tên đúng chuẩn." }
-      },
-      {
-        "@type": "Question",
-        "name": "Có thể tích hợp nhiều bộ cài Windows trên cùng một USB không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. USB HDD BOOT hỗ trợ nhiều bộ cài trên một USB." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT có tích hợp Windows PE không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Windows PE được tích hợp sẵn để cứu hộ hệ thống." }
-      },
-      {
-        "@type": "Question",
-        "name": "Windows PE trong USB HDD BOOT dùng để làm gì?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Dùng để cứu dữ liệu, sửa lỗi, sao lưu và phục hồi hệ thống." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT có thể dùng để cứu dữ liệu khi Windows không vào được không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Bạn boot vào WinPE và sao chép dữ liệu ra thiết bị khác." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT có cần Internet khi tạo USB boot không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Không bắt buộc Internet để tạo USB boot sau khi đã có đủ bộ công cụ. Internet chỉ cần khi bạn muốn tải/cập nhật thêm thành phần (nếu có)." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT có hỗ trợ ổ cứng chuẩn GPT và MBR không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Phần mềm hỗ trợ cả GPT và MBR." }
-      },
-      {
-        "@type": "Question",
-        "name": "Làm sao kiểm tra USB đã tạo boot thành công hay chưa?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Thử boot trực tiếp từ USB trên máy. Nên test thêm trên 1 máy khác (UEFI và/hoặc Legacy) để kiểm tra khả năng tương thích." }
-      },
-      {
-        "@type": "Question",
-        "name": "Có thể cập nhật thêm công cụ cứu hộ sau khi đã tạo USB boot không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Bạn có thể chép thêm công cụ theo hướng dẫn." }
-      },
-      {
-        "@type": "Question",
-        "name": "Nếu tạo USB boot bị lỗi thì cần kiểm tra những gì trước tiên?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Kiểm tra USB/ổ đang chọn có đúng không, quyền quản trị (Run as Administrator), và chọn đúng chế độ UEFI/Legacy theo máy." }
-      },
-      {
-        "@type": "Question",
-        "name": "USB HDD BOOT có dùng được cho máy đời cũ không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Máy dùng Legacy BIOS vẫn boot bình thường." }
-      },
-      {
-        "@type": "Question",
-        "name": "Có thể dùng một USB HDD BOOT cho nhiều máy khác nhau không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Có. Chỉ cần máy hỗ trợ boot từ USB." }
-      },
-      {
-        "@type": "Question",
-        "name": "Khi có phiên bản mới thì có cần tạo lại USB boot không?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Tùy mức thay đổi. Nếu cập nhật lớn (WinPE/công cụ lõi/bootloader) thì nên tạo lại. Nếu chỉ thêm ISO/công cụ rời thì thường chỉ cần chép bổ sung theo hướng dẫn." }
-      },
-      {
-        "@type": "Question",
-        "name": "Dùng USB hay ổ cứng di động làm boot tốt hơn?",
-        "acceptedAnswer": { "@type": "Answer", "text": "USB gọn nhẹ, tiện mang theo; ổ cứng di động phù hợp khi cần chứa nhiều ISO/công cụ dung lượng lớn. Cả hai đều dùng được, ưu tiên thiết bị chất lượng tốt để giảm lỗi trong quá trình boot." }
-      }
-    ]
-  }
-  </script>
+    <style>
+        :root {
+            --brand-dark: #091e3a;
+            --brand-primary: #0052cc;
+            --surface-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+        }
 
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
-  </noscript>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        html {
+            scroll-behavior: smooth;
+        }
 
-  <style>
-    body {
-      font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.7;
-      padding-top: 0;
-    }
-    .hero {
-      background: linear-gradient(to right, #0062E6, #33AEFF);
-      color: #ffffff;
-      padding: 100px 20px;
-      text-align: center;
-    }
-    .features-icon {
-      font-size: 50px;
-      color: #007BFF;
-      margin-bottom: 15px;
-    }
-    .section-title {
-      margin-bottom: 40px;
-      font-weight: 700;
-    }
-    .second-title {
-      font-weight: 600;
-    }
-    footer {
-      background: linear-gradient(to right, #33AEFF, #0062E6);
-      color: #ffffff;
-      padding: 20px 0;
-    }
-    .btn-custom { margin: 10px; }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-main);
+            line-height: 1.7;
+            background-color: #ffffff;
+        }
 
-    /* Accessibility fixes */
-    .hero{ position:relative; }
-    .hero::before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:rgba(0,0,0,.14);
-    }
-    .hero > .container{ position:relative; z-index:1; }
-    .hero h1, .hero p{ text-shadow: 0 2px 4px rgba(0,0,0,.35); }
-    .hero .hero-highlight{ color:#FFD43B; font-weight:800; }
+        section {
+            scroll-margin-top: 72px;
+        }
 
-    /* FAQ spacing */
-    .faq-note{ color:#64748b; }
-  </style>
+        /* Navbar tối ưu độ tương phản */
+        .navbar-custom {
+            background-color: rgba(9, 30, 58, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .nav-link {
+            color: #e2e8f0;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus {
+            color: #ffffff;
+        }
+
+        /* Hero Section với độ tương phản chữ/nền > 7:1 */
+        .hero {
+            background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
+            color: #ffffff;
+            padding: 96px 0 88px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            color: #e2e8f0;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .hero-highlight {
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        .btn-hero-primary {
+            background-color: #ffffff;
+            color: var(--brand-dark);
+            font-weight: 700;
+            border: 2px solid #ffffff;
+            padding: 0.75rem 1.75rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-primary:hover {
+            background-color: #e2e8f0;
+            border-color: #e2e8f0;
+            color: var(--brand-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-hero-outline {
+            background-color: transparent;
+            color: #ffffff;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            padding: 0.75rem 1.75rem;
+            border-radius: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-hero-outline:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Section & Cards */
+        .section-light {
+            background-color: var(--surface-light);
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .section-lead {
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 3rem;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.75rem 1.5rem;
+            height: 100%;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(9, 30, 58, 0.12);
+            border-color: #cbd5e1;
+        }
+
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 0.85rem;
+            background-color: #eff6ff;
+            color: var(--brand-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .card-title-custom {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.65rem;
+        }
+
+        .card-text-custom {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Quick Guide Steps */
+        .guide-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.1rem 1.25rem;
+            background-color: var(--surface-light);
+            border: 1px solid #e2e8f0;
+            border-radius: 0.85rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .guide-step-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .guide-step-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        /* FAQ Accordion */
+        .faq-search-wrapper {
+            max-width: 640px;
+            margin: 0 auto 2rem;
+        }
+
+        .accordion-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem !important;
+            overflow: hidden;
+            margin-bottom: 0.85rem;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #ffffff;
+            padding: 1.15rem 1.25rem;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--brand-primary);
+            background-color: #f8fafc;
+            box-shadow: none;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: #cbd5e1;
+        }
+
+        .accordion-body {
+            color: var(--text-muted);
+            background-color: #ffffff;
+            padding: 1rem 1.25rem 1.25rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
 </head>
 
 <body>
-  <header class="hero">
-    <div class="container">
-      <h1 class="display-4 fw-bold">USB HDD BOOT</h1>
-      <p class="lead mt-3">
-        Giải pháp <span class="hero-highlight">cứu hộ máy tính chuyên nghiệp</span>,
-        dễ dùng cho mọi người, hỗ trợ chuẩn
-        <span class="hero-highlight">UEFI/Legacy</span>.
-      </p>
-      <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-light btn-lg btn-custom">
-        Tải về miễn phí
-      </a>
-      <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="btn btn-outline-light btn-lg btn-custom">
-        Hướng dẫn sử dụng
-      </a>
-    </div>
-  </header>
 
-  <main>
-    <section class="py-5 bg-light" id="about">
-      <div class="container">
-        <h2 class="text-center section-title">USB HDD BOOT là gì?</h2>
-        <p>
-          <strong class="text-primary">USB HDD BOOT</strong> là
-          <strong class="text-primary">phần mềm miễn phí giúp tạo USB boot đa năng</strong>
-          phục vụ cài đặt hệ điều hành, sửa lỗi, sao lưu và phục hồi dữ liệu.
-          Phần mềm hỗ trợ cả chuẩn <strong class="text-primary">UEFI và Legacy</strong>,
-          và <strong class="text-primary">hỗ trợ Windows XP, Windows Server 2003, Windows 7/8/10/11 và Windows Server (tùy bộ cài/công cụ đi kèm)</strong>.
-          Giao diện tiếng Việt thân thiện, sử dụng dễ dàng cho cả người mới và kỹ thuật viên chuyên nghiệp.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-5" id="features">
-      <div class="container">
-        <h2 class="text-center section-title">Tính năng nổi bật của USB HDD BOOT</h2>
-        <div class="row text-center">
-          <div class="col-md-3 mb-4">
-            <div class="features-icon">⚙️</div>
-            <h3 class="second-title">Tương thích mọi chuẩn BIOS (UEFI/Legacy)</h3>
-            <p>Khởi động dễ dàng trên cả máy UEFI và Legacy.</p>
-          </div>
-          <div class="col-md-3 mb-4">
-            <div class="features-icon">💻</div>
-            <h3 class="second-title">Tạo USB cài Windows</h3>
-            <p>Hỗ trợ nhiều phiên bản Windows (tùy bộ cài/công cụ đi kèm).</p>
-          </div>
-          <div class="col-md-3 mb-4">
-            <div class="features-icon">🛠️</div>
-            <h3 class="second-title">Công cụ cứu hộ đa dạng</h3>
-            <p>Windows PE, Ghost, Acronis, Partition Wizard và nhiều tiện ích khác.</p>
-          </div>
-          <div class="col-md-3 mb-4">
-            <div class="features-icon">🇻🇳</div>
-            <h3 class="second-title">Giao diện tiếng Việt</h3>
-            <p>Dễ hiểu, dễ dùng, thân thiện với người Việt.</p>
-          </div>
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
+                <i class="bi bi-usb-drive-fill text-info" aria-hidden="true"></i>
+                <span>USB HDD BOOT</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Giới thiệu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Tính năng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#why">Ưu điểm</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#quick-guide">Hướng dẫn nhanh</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">Hỏi đáp</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" title="Xem hướng dẫn tạo và sử dụng USB HDD BOOT">Hướng dẫn</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" title="Tải về phần mềm USB HDD BOOT bản mới nhất">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Tải về
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
-      </div>
-    </section>
+    </nav>
 
-    <section class="py-5 bg-light" id="why">
-      <div class="container">
-        <h2 class="text-center section-title">Vì sao nên chọn USB HDD BOOT?</h2>
-        <p>
-          Với khả năng hoạt động ổn định, dễ tùy chỉnh và hoàn toàn miễn phí,
-          <strong>phần mềm USB HDD BOOT</strong> là lựa chọn hàng đầu của kỹ thuật viên
-          và người yêu công nghệ tại Việt Nam.
-        </p>
-        <div class="row">
-          <div class="col-md-6 mb-4">
-            <h3 class="second-title">Hoạt động ổn định</h3>
-            <p>Tối ưu cho tốc độ boot và khả năng tương thích phần cứng.</p>
-          </div>
-          <div class="col-md-6 mb-4">
-            <h3 class="second-title">Linh hoạt cao</h3>
-            <p>Dễ dàng thêm bộ cài ISO, công cụ và tiện ích theo nhu cầu.</p>
-          </div>
+    <!-- Hero Section -->
+    <header class="hero text-center">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="bi bi-shield-check" aria-hidden="true"></i>
+                <span>Miễn phí 100% • Hỗ trợ chuẩn UEFI &amp; Legacy</span>
+            </div>
+            <h1 class="display-5 fw-bold mb-3">USB HDD BOOT</h1>
+            <p class="lead hero-subtitle mb-4">
+                Giải pháp <span class="hero-highlight">cứu hộ máy tính chuyên nghiệp</span>, dễ dùng cho mọi người, hỗ trợ chuẩn <span class="hero-highlight">UEFI/Legacy</span>.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-hero-primary btn-lg" title="Tải về miễn phí USB HDD BOOT">
+                    <i class="bi bi-download me-2" aria-hidden="true"></i>Tải về miễn phí
+                </a>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="btn btn-hero-outline btn-lg" title="Hướng dẫn chi tiết cách tạo USB Boot">
+                    <i class="bi bi-book me-2" aria-hidden="true"></i>Hướng dẫn sử dụng
+                </a>
+            </div>
         </div>
-      </div>
-    </section>
+    </header>
 
-    <section class="py-5" id="audience">
-      <div class="container">
-        <h2 class="text-center section-title">Ai nên dùng phần mềm USB HDD BOOT?</h2>
-        <div class="row text-center">
-          <div class="col-md-3 mb-4">
-            <h3 class="second-title h4">Kỹ thuật viên IT</h3>
-            <p>Giải pháp cứu hộ gọn nhẹ, hiệu quả trong mọi tình huống.</p>
-          </div>
-          <div class="col-md-3 mb-4">
-            <h3 class="second-title h4">Người dùng cá nhân</h3>
-            <p>Tự xử lý lỗi máy tính đơn giản tại nhà.</p>
-          </div>
-          <div class="col-md-3 mb-4">
-            <h3 class="second-title h4">Doanh nghiệp</h3>
-            <p>Tiết kiệm thời gian triển khai và bảo trì hệ thống.</p>
-          </div>
-          <div class="col-md-3 mb-4">
-            <h3 class="second-title h4">Sinh viên CNTT</h3>
-            <p>Công cụ thực hành và học hỏi kỹ năng cứu hộ máy tính.</p>
-          </div>
+    <!-- Nội dung chính -->
+    <main>
+        <!-- Giới thiệu -->
+        <section class="py-5 section-light" id="about">
+            <div class="container py-2">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9 text-center">
+                        <h2 class="section-title">USB HDD BOOT là gì?</h2>
+                        <p class="fs-5 text-secondary mb-0">
+                            <strong class="text-primary">USB HDD BOOT</strong> là <strong class="text-primary">phần mềm miễn phí giúp tạo USB boot đa năng</strong> phục vụ cài đặt hệ điều hành, sửa lỗi, sao lưu và phục hồi dữ liệu. Phần mềm hỗ trợ cả chuẩn <strong class="text-primary">UEFI và Legacy</strong>, và <strong class="text-primary">hỗ trợ Windows XP, Windows Server 2003, Windows 7/8/10/11 và Windows Server (tùy bộ cài/công cụ đi kèm)</strong>. Giao diện tiếng Việt thân thiện, sử dụng dễ dàng cho cả người mới và kỹ thuật viên chuyên nghiệp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tính năng nổi bật -->
+        <section class="py-5" id="features">
+            <div class="container py-2">
+                <div class="text-center">
+                    <h2 class="section-title">Tính năng nổi bật của USB HDD BOOT</h2>
+                    <p class="section-lead">Tích hợp đầy đủ công cụ thiết yếu giúp bạn xử lý nhanh mọi sự cố máy tính chỉ với một chiếc USB.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <article class="feature-card text-center">
+                            <div class="icon-box">
+                                <i class="bi bi-cpu" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 card-title-custom">Tương thích mọi chuẩn BIOS (UEFI/Legacy)</h3>
+                            <p class="card-text-custom">Khởi động dễ dàng trên cả máy UEFI và Legacy.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <article class="feature-card text-center">
+                            <div class="icon-box">
+                                <i class="bi bi-windows" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 card-title-custom">Tạo USB cài Windows</h3>
+                            <p class="card-text-custom">Hỗ trợ nhiều phiên bản Windows (tùy bộ cài/công cụ đi kèm).</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <article class="feature-card text-center">
+                            <div class="icon-box">
+                                <i class="bi bi-tools" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 card-title-custom">Công cụ cứu hộ đa dạng</h3>
+                            <p class="card-text-custom">Windows PE, Ghost, Acronis, Partition Wizard và nhiều tiện ích khác.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <article class="feature-card text-center">
+                            <div class="icon-box">
+                                <i class="bi bi-translate" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h5 card-title-custom">Giao diện tiếng Việt</h3>
+                            <p class="card-text-custom">Dễ hiểu, dễ dùng, thân thiện với người Việt.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lý do nên dùng -->
+        <section class="py-5 section-light" id="why">
+            <div class="container py-2">
+                <div class="text-center">
+                    <h2 class="section-title">Vì sao nên chọn USB HDD BOOT?</h2>
+                    <p class="section-lead">
+                        Với khả năng hoạt động ổn định, dễ tùy chỉnh và hoàn toàn miễn phí, <strong>phần mềm USB HDD BOOT</strong> là lựa chọn hàng đầu của kỹ thuật viên và người yêu công nghệ tại Việt Nam.
+                    </p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <article class="feature-card d-flex align-items-start gap-3">
+                            <div class="icon-box flex-shrink-0 mb-0">
+                                <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 card-title-custom">Hoạt động ổn định</h3>
+                                <p class="card-text-custom">Tối ưu cho tốc độ boot và khả năng tương thích phần cứng.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6">
+                        <article class="feature-card d-flex align-items-start gap-3">
+                            <div class="icon-box flex-shrink-0 mb-0">
+                                <i class="bi bi-sliders" aria-hidden="true"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5 card-title-custom">Linh hoạt cao</h3>
+                                <p class="card-text-custom">Dễ dàng thêm bộ cài ISO, công cụ và tiện ích theo nhu cầu.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Đối tượng phù hợp -->
+        <section class="py-5" id="audience">
+            <div class="container py-2">
+                <div class="text-center">
+                    <h2 class="section-title">Ai nên dùng phần mềm USB HDD BOOT?</h2>
+                    <p class="section-lead">Phù hợp từ nhu cầu sửa máy tại nhà đến triển khai bảo trì hệ thống chuyên nghiệp.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="feature-card text-center">
+                            <div class="icon-box">
+                                <i class="bi bi-wrench-adjustable-circle" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h6 card-title-custom">Kỹ thuật viên IT</h3>
+                            <p class="card-text-custom">Giải pháp cứu hộ gọn nhẹ, hiệu quả trong mọi tình huống.</p>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="feature-card text-center">
+                            <div class="icon-box">
+                                <i class="bi bi-person-check" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h6 card-title-custom">Người dùng cá nhân</h3>
+                            <p class="card-text-custom">Tự xử lý lỗi máy tính đơn giản tại nhà.</p>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="feature-card text-center">
+                            <div class="icon-box">
+                                <i class="bi bi-building-gear" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h6 card-title-custom">Doanh nghiệp</h3>
+                            <p class="card-text-custom">Tiết kiệm thời gian triển khai và bảo trì hệ thống.</p>
+                        </article>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <article class="feature-card text-center">
+                            <div class="icon-box">
+                                <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="h6 card-title-custom">Sinh viên CNTT</h3>
+                            <p class="card-text-custom">Công cụ thực hành và học hỏi kỹ năng cứu hộ máy tính.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hướng dẫn nhanh -->
+        <section class="py-5 section-light" id="quick-guide">
+            <div class="container py-2">
+                <div class="text-center">
+                    <h2 class="section-title">Hướng dẫn nhanh cách tạo USB Boot với USB HDD BOOT</h2>
+                    <p class="section-lead">
+                        Việc tạo một chiếc USB cứu hộ đa năng với <strong>phần mềm USB HDD BOOT</strong> rất đơn giản. Thực hiện theo các bước sau:
+                    </p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="feature-card">
+                            <ol class="list-unstyled mb-4">
+                                <li class="guide-step-item">
+                                    <span class="guide-step-badge">1</span>
+                                    <div>
+                                        <strong>Bước 1:</strong> Tải xuống phiên bản mới nhất của phần mềm từ trang
+                                        <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="fw-semibold text-decoration-none">Tải về USB HDD BOOT</a>.
+                                    </div>
+                                </li>
+                                <li class="guide-step-item">
+                                    <span class="guide-step-badge">2</span>
+                                    <div>
+                                        <strong>Bước 2:</strong> Cắm USB hoặc ổ cứng di động vào máy tính.
+                                    </div>
+                                </li>
+                                <li class="guide-step-item">
+                                    <span class="guide-step-badge">3</span>
+                                    <div>
+                                        <strong>Bước 3:</strong> Chạy phần mềm, chọn đúng thiết bị USB/ổ cứng di động, chọn chuẩn UEFI/Legacy phù hợp rồi bắt đầu tạo boot theo hướng dẫn.
+                                    </div>
+                                </li>
+                                <li class="guide-step-item">
+                                    <span class="guide-step-badge">4</span>
+                                    <div>
+                                        <strong>Bước 4:</strong> Chờ quá trình hoàn tất. Bây giờ bạn đã có một thiết bị <span class="fw-bold text-dark">USB Boot hỗ trợ UEFI/Legacy</span>.
+                                    </div>
+                                </li>
+                            </ol>
+                            <p class="text-muted text-center mb-0">
+                                Để xem hướng dẫn chi tiết hơn, vui lòng truy cập trang
+                                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="fw-semibold text-decoration-none">Hướng dẫn sử dụng USB HDD BOOT</a>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Câu hỏi thường gặp (33 FAQ + Lọc nhanh) -->
+        <section class="py-5" id="faq">
+            <div class="container py-2">
+                <div class="text-center">
+                    <h2 class="section-title">Câu hỏi thường gặp (FAQ)</h2>
+                    <p class="section-lead mb-4">Giải đáp nhanh các tình huống thường gặp khi tạo USB Boot và cứu hộ máy tính.</p>
+                </div>
+
+                <!-- Ô tìm kiếm lọc nhanh 33 câu hỏi -->
+                <div class="faq-search-wrapper">
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text bg-white border-end-0 text-primary">
+                            <i class="bi bi-search" aria-hidden="true"></i>
+                        </span>
+                        <input type="search" id="faqSearch" class="form-control border-start-0" placeholder="Tìm nhanh câu hỏi (ví dụ: UEFI, Secure Boot, ISO, WinPE, mất dữ liệu...)" aria-label="Tìm kiếm câu hỏi thường gặp">
+                    </div>
+                    <div id="faqSearchStatus" class="text-muted small text-center mt-2">Đang hiển thị tất cả 33 câu hỏi</div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+                        <div class="accordion" id="faqAccordion">
+
+                            <!-- 1 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH1">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqC1" aria-expanded="true" aria-controls="faqC1">
+                                        1. Làm sao để tải USB HDD BOOT đúng từ trang chính thức?
+                                    </button>
+                                </h3>
+                                <div id="faqC1" class="accordion-collapse collapse show" aria-labelledby="faqH1" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Tải tại website chính thức: https://usbhddboot.github.io/ (mục Tải về). Không tải từ link lạ/nhóm chat để tránh bản bị chỉnh sửa.</div>
+                                </div>
+                            </div>
+
+                            <!-- 2 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC2" aria-expanded="false" aria-controls="faqC2">
+                                        2. Làm thế nào để tạo USB boot đa năng bằng USB HDD BOOT?
+                                    </button>
+                                </h3>
+                                <div id="faqC2" class="accordion-collapse collapse" aria-labelledby="faqH2" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Sao lưu dữ liệu trong USB/ổ di động trước, cắm thiết bị, chạy bằng quyền Admin, chọn đúng USB/ổ, chọn chế độ UEFI/Legacy phù hợp rồi bắt đầu tạo theo hướng dẫn.</div>
+                                </div>
+                            </div>
+
+                            <!-- 3 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC3" aria-expanded="false" aria-controls="faqC3">
+                                        3. Tạo USB boot bằng USB HDD BOOT có làm mất dữ liệu không?
+                                    </button>
+                                </h3>
+                                <div id="faqC3" class="accordion-collapse collapse" aria-labelledby="faqH3" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Quá trình tạo boot thường format thiết bị nên sẽ mất dữ liệu. Hãy sao lưu trước khi thực hiện.</div>
+                                </div>
+                            </div>
+
+                            <!-- 4 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH4">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC4" aria-expanded="false" aria-controls="faqC4">
+                                        4. USB HDD BOOT có thể tạo USB boot chuẩn UEFI và Legacy không?
+                                    </button>
+                                </h3>
+                                <div id="faqC4" class="accordion-collapse collapse" aria-labelledby="faqH4" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Phần mềm hỗ trợ cả hai chuẩn UEFI và Legacy.</div>
+                                </div>
+                            </div>
+
+                            <!-- 5 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH5">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC5" aria-expanded="false" aria-controls="faqC5">
+                                        5. Vì sao USB đã tạo boot nhưng không boot được trên máy?
+                                    </button>
+                                </h3>
+                                <div id="faqC5" class="accordion-collapse collapse" aria-labelledby="faqH5" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Thường do: chọn sai UEFI/Legacy, Secure Boot chưa phù hợp, thứ tự boot/Boot Menu chọn sai, USB lỗi/cổng USB kén, hoặc bộ công cụ/ISO chưa chép đúng.</div>
+                                </div>
+                            </div>
+
+                            <!-- 6 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH6">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC6" aria-expanded="false" aria-controls="faqC6">
+                                        6. Khi dùng máy UEFI có cần tắt Secure Boot không?
+                                    </button>
+                                </h3>
+                                <div id="faqC6" class="accordion-collapse collapse" aria-labelledby="faqH6" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Tùy máy. Nếu boot UEFI mà bị chặn, bạn có thể cần tắt Secure Boot hoặc dùng chế độ/phiên bản hỗ trợ Secure Boot (nếu có).</div>
+                                </div>
+                            </div>
+
+                            <!-- 7 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH7">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC7" aria-expanded="false" aria-controls="faqC7">
+                                        7. Máy không nhận USB boot trong Boot Menu thì xử lý thế nào?
+                                    </button>
+                                </h3>
+                                <div id="faqC7" class="accordion-collapse collapse" aria-labelledby="faqH7" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Hãy thử đổi cổng USB (ưu tiên USB 2.0 nếu máy kén), kiểm tra USB có bị lỗi, vào BIOS bật USB Boot/CSM (nếu cần), chọn đúng UEFI/Legacy và xem lại Secure Boot. Nếu vẫn không thấy, hãy tạo lại USB và test trên máy khác để loại trừ lỗi thiết bị.</div>
+                                </div>
+                            </div>
+
+                            <!-- 8 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH8">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC8" aria-expanded="false" aria-controls="faqC8">
+                                        8. Nên định dạng USB FAT32 hay NTFS để boot UEFI/Legacy?
+                                    </button>
+                                </h3>
+                                <div id="faqC8" class="accordion-collapse collapse" aria-labelledby="faqH8" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Tùy mục đích. UEFI thường tương thích tốt với FAT32, còn NTFS tiện khi chứa file lớn. USB HDD BOOT sẽ hướng dẫn/thiết lập phù hợp theo chế độ bạn chọn; hãy làm đúng theo hướng dẫn trong phần mềm.</div>
+                                </div>
+                            </div>
+
+                            <!-- 9 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH9">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC9" aria-expanded="false" aria-controls="faqC9">
+                                        9. USB HDD BOOT là gì và dùng trong trường hợp nào?
+                                    </button>
+                                </h3>
+                                <div id="faqC9" class="accordion-collapse collapse" aria-labelledby="faqH9" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Là phần mềm tạo USB boot để cài Windows, cứu hộ và sửa lỗi khi máy không vào được Windows.</div>
+                                </div>
+                            </div>
+
+                            <!-- 10 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH10">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC10" aria-expanded="false" aria-controls="faqC10">
+                                        10. Sau khi tải về có cần cài đặt USB HDD BOOT không?
+                                    </button>
+                                </h3>
+                                <div id="faqC10" class="accordion-collapse collapse" aria-labelledby="faqH10" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Không. Phần mềm chạy trực tiếp, không cần cài đặt vào Windows.</div>
+                                </div>
+                            </div>
+
+                            <!-- 11 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH11">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC11" aria-expanded="false" aria-controls="faqC11">
+                                        11. Có cần giải nén USB HDD BOOT trước khi sử dụng không?
+                                    </button>
+                                </h3>
+                                <div id="faqC11" class="accordion-collapse collapse" aria-labelledby="faqH11" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Giải nén file tải về trước khi chạy chương trình.</div>
+                                </div>
+                            </div>
+
+                            <!-- 12 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH12">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC12" aria-expanded="false" aria-controls="faqC12">
+                                        12. Vì sao phải chạy USB HDD BOOT bằng quyền quản trị (Run as Administrator)?
+                                    </button>
+                                </h3>
+                                <div id="faqC12" class="accordion-collapse collapse" aria-labelledby="faqH12" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Vì phần mềm cần quyền cao để thao tác boot, USB và ổ cứng.</div>
+                                </div>
+                            </div>
+
+                            <!-- 13 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH13">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC13" aria-expanded="false" aria-controls="faqC13">
+                                        13. USB HDD BOOT có những chức năng chính nào?
+                                    </button>
+                                </h3>
+                                <div id="faqC13" class="accordion-collapse collapse" aria-labelledby="faqH13" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Tạo USB/ổ cứng boot UEFI/Legacy, hỗ trợ thêm ISO cài Windows, tạo menu boot trong Windows (nếu máy còn vào Windows), và tích hợp các công cụ cứu hộ trong WinPE.</div>
+                                </div>
+                            </div>
+
+                            <!-- 14 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH14">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC14" aria-expanded="false" aria-controls="faqC14">
+                                        14. Chức năng tạo menu boot trong Windows của USB HDD BOOT là gì?
+                                    </button>
+                                </h3>
+                                <div id="faqC14" class="accordion-collapse collapse" aria-labelledby="faqH14" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Là tính năng tạo lựa chọn khởi động (Boot Menu) để vào WinPE/công cụ cứu hộ ngay trên máy, khi Windows/ổ đĩa hệ thống vẫn hoạt động đủ điều kiện.</div>
+                                </div>
+                            </div>
+
+                            <!-- 15 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH15">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC15" aria-expanded="false" aria-controls="faqC15">
+                                        15. Menu boot trong Windows hoạt động như thế nào?
+                                    </button>
+                                </h3>
+                                <div id="faqC15" class="accordion-collapse collapse" aria-labelledby="faqH15" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Sau khi tạo, khi restart sẽ có mục chọn vào WinPE/cứu hộ. Nếu không thấy, cần kiểm tra quyền Admin, cấu hình BCD/UEFI và Secure Boot.</div>
+                                </div>
+                            </div>
+
+                            <!-- 16 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH16">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC16" aria-expanded="false" aria-controls="faqC16">
+                                        16. Khi nào nên dùng menu boot trong Windows thay vì USB boot?
+                                    </button>
+                                </h3>
+                                <div id="faqC16" class="accordion-collapse collapse" aria-labelledby="faqH16" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Dùng khi máy còn vào Windows được hoặc ổ hệ thống còn truy cập được; nếu máy không vào Windows/không boot ổ, nên dùng USB/ổ boot ngoài.</div>
+                                </div>
+                            </div>
+
+                            <!-- 17 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH17">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC17" aria-expanded="false" aria-controls="faqC17">
+                                        17. USB HDD BOOT yêu cầu USB dung lượng tối thiểu bao nhiêu?
+                                    </button>
+                                </h3>
+                                <div id="faqC17" class="accordion-collapse collapse" aria-labelledby="faqH17" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Nên dùng USB từ 8GB trở lên để chứa đầy đủ công cụ.</div>
+                                </div>
+                            </div>
+
+                            <!-- 18 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH18">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC18" aria-expanded="false" aria-controls="faqC18">
+                                        18. Có thể dùng ổ cứng di động thay cho USB để tạo boot không?
+                                    </button>
+                                </h3>
+                                <div id="faqC18" class="accordion-collapse collapse" aria-labelledby="faqH18" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Ổ cứng di động dùng rất tốt khi cần chứa nhiều bộ cài.</div>
+                                </div>
+                            </div>
+
+                            <!-- 19 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH19">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC19" aria-expanded="false" aria-controls="faqC19">
+                                        19. USB HDD BOOT hỗ trợ những phiên bản Windows nào?
+                                    </button>
+                                </h3>
+                                <div id="faqC19" class="accordion-collapse collapse" aria-labelledby="faqH19" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Hỗ trợ Windows 7/8/10/11 và Windows Server. Với Windows XP/Server 2003 phụ thuộc bộ cài/công cụ và phần cứng, nên khả năng tương thích có thể khác nhau.</div>
+                                </div>
+                            </div>
+
+                            <!-- 20 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH20">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC20" aria-expanded="false" aria-controls="faqC20">
+                                        20. Làm sao để thêm file ISO Windows vào USB boot?
+                                    </button>
+                                </h3>
+                                <div id="faqC20" class="accordion-collapse collapse" aria-labelledby="faqH20" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Sau khi tạo boot, chép ISO vào thư mục theo chuẩn của USB HDD BOOT. Xem hướng dẫn chi tiết trong trang “Hướng dẫn sử dụng” để chép đúng vị trí và đặt tên đúng chuẩn.</div>
+                                </div>
+                            </div>
+
+                            <!-- 21 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH21">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC21" aria-expanded="false" aria-controls="faqC21">
+                                        21. Có thể tích hợp nhiều bộ cài Windows trên cùng một USB không?
+                                    </button>
+                                </h3>
+                                <div id="faqC21" class="accordion-collapse collapse" aria-labelledby="faqH21" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. USB HDD BOOT hỗ trợ nhiều bộ cài trên một USB.</div>
+                                </div>
+                            </div>
+
+                            <!-- 22 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH22">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC22" aria-expanded="false" aria-controls="faqC22">
+                                        22. USB HDD BOOT có tích hợp Windows PE không?
+                                    </button>
+                                </h3>
+                                <div id="faqC22" class="accordion-collapse collapse" aria-labelledby="faqH22" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Windows PE được tích hợp sẵn để cứu hộ hệ thống.</div>
+                                </div>
+                            </div>
+
+                            <!-- 23 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH23">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC23" aria-expanded="false" aria-controls="faqC23">
+                                        23. Windows PE trong USB HDD BOOT dùng để làm gì?
+                                    </button>
+                                </h3>
+                                <div id="faqC23" class="accordion-collapse collapse" aria-labelledby="faqH23" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Dùng để cứu dữ liệu, sửa lỗi, sao lưu và phục hồi hệ thống.</div>
+                                </div>
+                            </div>
+
+                            <!-- 24 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH24">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC24" aria-expanded="false" aria-controls="faqC24">
+                                        24. USB HDD BOOT có thể dùng để cứu dữ liệu khi Windows không vào được không?
+                                    </button>
+                                </h3>
+                                <div id="faqC24" class="accordion-collapse collapse" aria-labelledby="faqH24" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Bạn boot vào WinPE và sao chép dữ liệu ra thiết bị khác.</div>
+                                </div>
+                            </div>
+
+                            <!-- 25 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH25">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC25" aria-expanded="false" aria-controls="faqC25">
+                                        25. USB HDD BOOT có cần Internet khi tạo USB boot không?
+                                    </button>
+                                </h3>
+                                <div id="faqC25" class="accordion-collapse collapse" aria-labelledby="faqH25" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Không bắt buộc Internet để tạo USB boot sau khi đã có đủ bộ công cụ. Internet chỉ cần khi bạn muốn tải/cập nhật thêm thành phần (nếu có).</div>
+                                </div>
+                            </div>
+
+                            <!-- 26 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH26">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC26" aria-expanded="false" aria-controls="faqC26">
+                                        26. USB HDD BOOT có hỗ trợ ổ cứng chuẩn GPT và MBR không?
+                                    </button>
+                                </h3>
+                                <div id="faqC26" class="accordion-collapse collapse" aria-labelledby="faqH26" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Phần mềm hỗ trợ cả GPT và MBR.</div>
+                                </div>
+                            </div>
+
+                            <!-- 27 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH27">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC27" aria-expanded="false" aria-controls="faqC27">
+                                        27. Làm sao kiểm tra USB đã tạo boot thành công hay chưa?
+                                    </button>
+                                </h3>
+                                <div id="faqC27" class="accordion-collapse collapse" aria-labelledby="faqH27" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Thử boot trực tiếp từ USB trên máy. Nên test thêm trên 1 máy khác (UEFI và/hoặc Legacy) để kiểm tra khả năng tương thích.</div>
+                                </div>
+                            </div>
+
+                            <!-- 28 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH28">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC28" aria-expanded="false" aria-controls="faqC28">
+                                        28. Có thể cập nhật thêm công cụ cứu hộ sau khi đã tạo USB boot không?
+                                    </button>
+                                </h3>
+                                <div id="faqC28" class="accordion-collapse collapse" aria-labelledby="faqH28" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Bạn có thể chép thêm công cụ theo hướng dẫn.</div>
+                                </div>
+                            </div>
+
+                            <!-- 29 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH29">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC29" aria-expanded="false" aria-controls="faqC29">
+                                        29. Nếu tạo USB boot bị lỗi thì cần kiểm tra những gì trước tiên?
+                                    </button>
+                                </h3>
+                                <div id="faqC29" class="accordion-collapse collapse" aria-labelledby="faqH29" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Kiểm tra USB/ổ đang chọn có đúng không, quyền quản trị (Run as Administrator), và chọn đúng chế độ UEFI/Legacy theo máy.</div>
+                                </div>
+                            </div>
+
+                            <!-- 30 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH30">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC30" aria-expanded="false" aria-controls="faqC30">
+                                        30. USB HDD BOOT có dùng được cho máy đời cũ không?
+                                    </button>
+                                </h3>
+                                <div id="faqC30" class="accordion-collapse collapse" aria-labelledby="faqH30" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Máy dùng Legacy BIOS vẫn boot bình thường.</div>
+                                </div>
+                            </div>
+
+                            <!-- 31 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH31">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC31" aria-expanded="false" aria-controls="faqC31">
+                                        31. Có thể dùng một USB HDD BOOT cho nhiều máy khác nhau không?
+                                    </button>
+                                </h3>
+                                <div id="faqC31" class="accordion-collapse collapse" aria-labelledby="faqH31" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Có. Chỉ cần máy hỗ trợ boot từ USB.</div>
+                                </div>
+                            </div>
+
+                            <!-- 32 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH32">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC32" aria-expanded="false" aria-controls="faqC32">
+                                        32. Khi có phiên bản mới thì có cần tạo lại USB boot không?
+                                    </button>
+                                </h3>
+                                <div id="faqC32" class="accordion-collapse collapse" aria-labelledby="faqH32" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">Tùy mức thay đổi. Nếu cập nhật lớn (WinPE/công cụ lõi/bootloader) thì nên tạo lại. Nếu chỉ thêm ISO/công cụ rời thì thường chỉ cần chép bổ sung theo hướng dẫn.</div>
+                                </div>
+                            </div>
+
+                            <!-- 33 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="faqH33">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC33" aria-expanded="false" aria-controls="faqC33">
+                                        33. Dùng USB hay ổ cứng di động làm boot tốt hơn?
+                                    </button>
+                                </h3>
+                                <div id="faqC33" class="accordion-collapse collapse" aria-labelledby="faqH33" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">USB gọn nhẹ, tiện mang theo; ổ cứng di động phù hợp khi cần chứa nhiều ISO/công cụ dung lượng lớn. Cả hai đều dùng được, ưu tiên thiết bị chất lượng tốt để giảm lỗi trong quá trình boot.</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
+                <a href="https://usbhddboot.github.io/">Trang chủ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+            </nav>
+            <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
+            <small class="text-white-50">Công cụ tạo USB cứu hộ máy tính miễn phí chuẩn UEFI &amp; Legacy</small>
         </div>
-      </div>
-    </section>
+    </footer>
 
-    <section class="py-5 bg-light">
-      <div class="container">
-        <h2 class="section-title">Hướng dẫn nhanh cách tạo USB Boot với USB HDD BOOT</h2>
-        <p>
-          Việc tạo một chiếc USB cứu hộ đa năng với
-          <strong>phần mềm USB HDD BOOT</strong>
-          rất đơn giản. Thực hiện theo các bước sau:
-        </p>
-        <ol>
-          <li>
-            <strong>Bước 1:</strong>
-            Tải xuống phiên bản mới nhất của phần mềm từ trang
-            <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" target="_blank" rel="noopener noreferrer">
-              Tải về USB HDD BOOT
-            </a>.
-          </li>
-          <li><strong>Bước 2:</strong> Cắm USB hoặc ổ cứng di động vào máy tính.</li>
-          <li><strong>Bước 3:</strong> Chạy phần mềm, chọn đúng thiết bị USB/ổ cứng di động, chọn chuẩn UEFI/Legacy phù hợp rồi bắt đầu tạo boot theo hướng dẫn.</li>
-          <li>
-            <strong>Bước 4:</strong> Chờ quá trình hoàn tất. Bây giờ bạn đã có một thiết bị
-            <span class="fw-bold">USB Boot hỗ trợ UEFI/Legacy</span>.
-          </li>
-        </ol>
-        <p>
-          Để xem hướng dẫn chi tiết hơn, vui lòng truy cập trang
-          <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" target="_blank" rel="noopener noreferrer">
-            Hướng dẫn sử dụng USB HDD BOOT
-          </a>.
-        </p>
-      </div>
-    </section>
+    <!-- Bootstrap JS Bundle & Tương tác giao diện -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Tự đóng menu điều hướng trên mobile khi nhấp ra ngoài hoặc chọn mục
+            var navbar = document.querySelector('.navbar-custom');
+            var navbarCollapse = document.getElementById('mainNavbar');
 
-    <!-- ✅ FAQ SECTION (REORDER ONLY) -->
-    <section class="py-5" id="faq">
-      <div class="container">
-        <h2 class="text-center section-title">Câu hỏi thường gặp (FAQ)</h2>
-        <p class="text-center faq-note mb-4">Giải đáp nhanh các tình huống thường gặp khi tạo USB Boot và cứu hộ máy tính.</p>
+            if (navbar && navbarCollapse && window.bootstrap) {
+                var closeNavbar = function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+                    }
+                };
 
-        <div class="accordion" id="faqAccordion">
+                document.addEventListener('click', function (event) {
+                    if (!navbar.contains(event.target)) {
+                        closeNavbar();
+                    }
+                });
 
-          <!-- 1 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH1">
-              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqC1" aria-expanded="true" aria-controls="faqC1">
-                1. Làm sao để tải USB HDD BOOT đúng từ trang chính thức?
-              </button>
-            </h3>
-            <div id="faqC1" class="accordion-collapse collapse show" aria-labelledby="faqH1" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Tải tại website chính thức: https://usbhddboot.github.io/ (mục Tải về). Không tải từ link lạ/nhóm chat để tránh bản bị chỉnh sửa.</div>
-            </div>
-          </div>
+                navbarCollapse.querySelectorAll('.nav-link, .btn').forEach(function (link) {
+                    link.addEventListener('click', closeNavbar);
+                });
+            }
 
-          <!-- 2 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH2">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC2" aria-expanded="false" aria-controls="faqC2">
-                2. Làm thế nào để tạo USB boot đa năng bằng USB HDD BOOT?
-              </button>
-            </h3>
-            <div id="faqC2" class="accordion-collapse collapse" aria-labelledby="faqH2" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Sao lưu dữ liệu trong USB/ổ di động trước, cắm thiết bị, chạy bằng quyền Admin, chọn đúng USB/ổ, chọn chế độ UEFI/Legacy phù hợp rồi bắt đầu tạo theo hướng dẫn.</div>
-            </div>
-          </div>
+            // 2. Lọc nhanh 33 câu hỏi FAQ (hỗ trợ tiếng Việt có dấu và không dấu)
+            var searchInput = document.getElementById('faqSearch');
+            var statusText = document.getElementById('faqSearchStatus');
+            var items = document.querySelectorAll('#faqAccordion .accordion-item');
 
-          <!-- 3 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH3">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC3" aria-expanded="false" aria-controls="faqC3">
-                3. Tạo USB boot bằng USB HDD BOOT có làm mất dữ liệu không?
-              </button>
-            </h3>
-            <div id="faqC3" class="accordion-collapse collapse" aria-labelledby="faqH3" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Quá trình tạo boot thường format thiết bị nên sẽ mất dữ liệu. Hãy sao lưu trước khi thực hiện.</div>
-            </div>
-          </div>
+            if (searchInput && statusText && items.length) {
+                var normalizeText = function (str) {
+                    return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+                };
 
-          <!-- 4 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH4">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC4" aria-expanded="false" aria-controls="faqC4">
-                4. USB HDD BOOT có thể tạo USB boot chuẩn UEFI và Legacy không?
-              </button>
-            </h3>
-            <div id="faqC4" class="accordion-collapse collapse" aria-labelledby="faqH4" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Phần mềm hỗ trợ cả hai chuẩn UEFI và Legacy.</div>
-            </div>
-          </div>
+                searchInput.addEventListener('input', function () {
+                    var rawQuery = this.value.trim();
+                    var query = normalizeText(rawQuery);
+                    var visibleCount = 0;
 
-          <!-- 5 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH5">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC5" aria-expanded="false" aria-controls="faqC5">
-                5. Vì sao USB đã tạo boot nhưng không boot được trên máy?
-              </button>
-            </h3>
-            <div id="faqC5" class="accordion-collapse collapse" aria-labelledby="faqH5" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Thường do: chọn sai UEFI/Legacy, Secure Boot chưa phù hợp, thứ tự boot/Boot Menu chọn sai, USB lỗi/cổng USB kén, hoặc bộ công cụ/ISO chưa chép đúng.</div>
-            </div>
-          </div>
+                    items.forEach(function (item) {
+                        var content = normalizeText(item.textContent);
+                        var isMatch = !query || content.indexOf(query) !== -1;
+                        item.style.display = isMatch ? '' : 'none';
+                        if (isMatch) visibleCount++;
+                    });
 
-          <!-- 6 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH6">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC6" aria-expanded="false" aria-controls="faqC6">
-                6. Khi dùng máy UEFI có cần tắt Secure Boot không?
-              </button>
-            </h3>
-            <div id="faqC6" class="accordion-collapse collapse" aria-labelledby="faqH6" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Tùy máy. Nếu boot UEFI mà bị chặn, bạn có thể cần tắt Secure Boot hoặc dùng chế độ/phiên bản hỗ trợ Secure Boot (nếu có).</div>
-            </div>
-          </div>
-
-          <!-- 7 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH7">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC7" aria-expanded="false" aria-controls="faqC7">
-                7. Máy không nhận USB boot trong Boot Menu thì xử lý thế nào?
-              </button>
-            </h3>
-            <div id="faqC7" class="accordion-collapse collapse" aria-labelledby="faqH7" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Hãy thử đổi cổng USB (ưu tiên USB 2.0 nếu máy kén), kiểm tra USB có bị lỗi, vào BIOS bật USB Boot/CSM (nếu cần), chọn đúng UEFI/Legacy và xem lại Secure Boot. Nếu vẫn không thấy, hãy tạo lại USB và test trên máy khác để loại trừ lỗi thiết bị.</div>
-            </div>
-          </div>
-
-          <!-- 8 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH8">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC8" aria-expanded="false" aria-controls="faqC8">
-                8. Nên định dạng USB FAT32 hay NTFS để boot UEFI/Legacy?
-              </button>
-            </h3>
-            <div id="faqC8" class="accordion-collapse collapse" aria-labelledby="faqH8" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Tùy mục đích. UEFI thường tương thích tốt với FAT32, còn NTFS tiện khi chứa file lớn. USB HDD BOOT sẽ hướng dẫn/thiết lập phù hợp theo chế độ bạn chọn; hãy làm đúng theo hướng dẫn trong phần mềm.</div>
-            </div>
-          </div>
-
-          <!-- 9 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH9">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC9" aria-expanded="false" aria-controls="faqC9">
-                9. USB HDD BOOT là gì và dùng trong trường hợp nào?
-              </button>
-            </h3>
-            <div id="faqC9" class="accordion-collapse collapse" aria-labelledby="faqH9" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Là phần mềm tạo USB boot để cài Windows, cứu hộ và sửa lỗi khi máy không vào được Windows.</div>
-            </div>
-          </div>
-
-          <!-- 10 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH10">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC10" aria-expanded="false" aria-controls="faqC10">
-                10. Sau khi tải về có cần cài đặt USB HDD BOOT không?
-              </button>
-            </h3>
-            <div id="faqC10" class="accordion-collapse collapse" aria-labelledby="faqH10" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Không. Phần mềm chạy trực tiếp, không cần cài đặt vào Windows.</div>
-            </div>
-          </div>
-
-          <!-- 11 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH11">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC11" aria-expanded="false" aria-controls="faqC11">
-                11. Có cần giải nén USB HDD BOOT trước khi sử dụng không?
-              </button>
-            </h3>
-            <div id="faqC11" class="accordion-collapse collapse" aria-labelledby="faqH11" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Giải nén file tải về trước khi chạy chương trình.</div>
-            </div>
-          </div>
-
-          <!-- 12 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH12">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC12" aria-expanded="false" aria-controls="faqC12">
-                12. Vì sao phải chạy USB HDD BOOT bằng quyền quản trị (Run as Administrator)?
-              </button>
-            </h3>
-            <div id="faqC12" class="accordion-collapse collapse" aria-labelledby="faqH12" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Vì phần mềm cần quyền cao để thao tác boot, USB và ổ cứng.</div>
-            </div>
-          </div>
-
-          <!-- 13 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH13">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC13" aria-expanded="false" aria-controls="faqC13">
-                13. USB HDD BOOT có những chức năng chính nào?
-              </button>
-            </h3>
-            <div id="faqC13" class="accordion-collapse collapse" aria-labelledby="faqH13" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Tạo USB/ổ cứng boot UEFI/Legacy, hỗ trợ thêm ISO cài Windows, tạo menu boot trong Windows (nếu máy còn vào Windows), và tích hợp các công cụ cứu hộ trong WinPE.</div>
-            </div>
-          </div>
-
-          <!-- 14 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH14">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC14" aria-expanded="false" aria-controls="faqC14">
-                14. Chức năng tạo menu boot trong Windows của USB HDD BOOT là gì?
-              </button>
-            </h3>
-            <div id="faqC14" class="accordion-collapse collapse" aria-labelledby="faqH14" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Là tính năng tạo lựa chọn khởi động (Boot Menu) để vào WinPE/công cụ cứu hộ ngay trên máy, khi Windows/ổ đĩa hệ thống vẫn hoạt động đủ điều kiện.</div>
-            </div>
-          </div>
-
-          <!-- 15 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH15">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC15" aria-expanded="false" aria-controls="faqC15">
-                15. Menu boot trong Windows hoạt động như thế nào?
-              </button>
-            </h3>
-            <div id="faqC15" class="accordion-collapse collapse" aria-labelledby="faqH15" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Sau khi tạo, khi restart sẽ có mục chọn vào WinPE/cứu hộ. Nếu không thấy, cần kiểm tra quyền Admin, cấu hình BCD/UEFI và Secure Boot.</div>
-            </div>
-          </div>
-
-          <!-- 16 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH16">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC16" aria-expanded="false" aria-controls="faqC16">
-                16. Khi nào nên dùng menu boot trong Windows thay vì USB boot?
-              </button>
-            </h3>
-            <div id="faqC16" class="accordion-collapse collapse" aria-labelledby="faqH16" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Dùng khi máy còn vào Windows được hoặc ổ hệ thống còn truy cập được; nếu máy không vào Windows/không boot ổ, nên dùng USB/ổ boot ngoài.</div>
-            </div>
-          </div>
-
-          <!-- 17 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH17">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC17" aria-expanded="false" aria-controls="faqC17">
-                17. USB HDD BOOT yêu cầu USB dung lượng tối thiểu bao nhiêu?
-              </button>
-            </h3>
-            <div id="faqC17" class="accordion-collapse collapse" aria-labelledby="faqH17" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Nên dùng USB từ 8GB trở lên để chứa đầy đủ công cụ.</div>
-            </div>
-          </div>
-
-          <!-- 18 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH18">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC18" aria-expanded="false" aria-controls="faqC18">
-                18. Có thể dùng ổ cứng di động thay cho USB để tạo boot không?
-              </button>
-            </h3>
-            <div id="faqC18" class="accordion-collapse collapse" aria-labelledby="faqH18" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Ổ cứng di động dùng rất tốt khi cần chứa nhiều bộ cài.</div>
-            </div>
-          </div>
-
-          <!-- 19 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH19">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC19" aria-expanded="false" aria-controls="faqC19">
-                19. USB HDD BOOT hỗ trợ những phiên bản Windows nào?
-              </button>
-            </h3>
-            <div id="faqC19" class="accordion-collapse collapse" aria-labelledby="faqH19" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Hỗ trợ Windows 7/8/10/11 và Windows Server. Với Windows XP/Server 2003 phụ thuộc bộ cài/công cụ và phần cứng, nên khả năng tương thích có thể khác nhau.</div>
-            </div>
-          </div>
-
-          <!-- 20 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH20">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC20" aria-expanded="false" aria-controls="faqC20">
-                20. Làm sao để thêm file ISO Windows vào USB boot?
-              </button>
-            </h3>
-            <div id="faqC20" class="accordion-collapse collapse" aria-labelledby="faqH20" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Sau khi tạo boot, chép ISO vào thư mục theo chuẩn của USB HDD BOOT. Xem hướng dẫn chi tiết trong trang “Hướng dẫn sử dụng” để chép đúng vị trí và đặt tên đúng chuẩn.</div>
-            </div>
-          </div>
-
-          <!-- 21 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH21">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC21" aria-expanded="false" aria-controls="faqC21">
-                21. Có thể tích hợp nhiều bộ cài Windows trên cùng một USB không?
-              </button>
-            </h3>
-            <div id="faqC21" class="accordion-collapse collapse" aria-labelledby="faqH21" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. USB HDD BOOT hỗ trợ nhiều bộ cài trên một USB.</div>
-            </div>
-          </div>
-
-          <!-- 22 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH22">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC22" aria-expanded="false" aria-controls="faqC22">
-                22. USB HDD BOOT có tích hợp Windows PE không?
-              </button>
-            </h3>
-            <div id="faqC22" class="accordion-collapse collapse" aria-labelledby="faqH22" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Windows PE được tích hợp sẵn để cứu hộ hệ thống.</div>
-            </div>
-          </div>
-
-          <!-- 23 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH23">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC23" aria-expanded="false" aria-controls="faqC23">
-                23. Windows PE trong USB HDD BOOT dùng để làm gì?
-              </button>
-            </h3>
-            <div id="faqC23" class="accordion-collapse collapse" aria-labelledby="faqH23" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Dùng để cứu dữ liệu, sửa lỗi, sao lưu và phục hồi hệ thống.</div>
-            </div>
-          </div>
-
-          <!-- 24 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH24">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC24" aria-expanded="false" aria-controls="faqC24">
-                24. USB HDD BOOT có thể dùng để cứu dữ liệu khi Windows không vào được không?
-              </button>
-            </h3>
-            <div id="faqC24" class="accordion-collapse collapse" aria-labelledby="faqH24" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Bạn boot vào WinPE và sao chép dữ liệu ra thiết bị khác.</div>
-            </div>
-          </div>
-
-          <!-- 25 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH25">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC25" aria-expanded="false" aria-controls="faqC25">
-                25. USB HDD BOOT có cần Internet khi tạo USB boot không?
-              </button>
-            </h3>
-            <div id="faqC25" class="accordion-collapse collapse" aria-labelledby="faqH25" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Không bắt buộc Internet để tạo USB boot sau khi đã có đủ bộ công cụ. Internet chỉ cần khi bạn muốn tải/cập nhật thêm thành phần (nếu có).</div>
-            </div>
-          </div>
-
-          <!-- 26 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH26">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC26" aria-expanded="false" aria-controls="faqC26">
-                26. USB HDD BOOT có hỗ trợ ổ cứng chuẩn GPT và MBR không?
-              </button>
-            </h3>
-            <div id="faqC26" class="accordion-collapse collapse" aria-labelledby="faqH26" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Phần mềm hỗ trợ cả GPT và MBR.</div>
-            </div>
-          </div>
-
-          <!-- 27 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH27">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC27" aria-expanded="false" aria-controls="faqC27">
-                27. Làm sao kiểm tra USB đã tạo boot thành công hay chưa?
-              </button>
-            </h3>
-            <div id="faqC27" class="accordion-collapse collapse" aria-labelledby="faqH27" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Thử boot trực tiếp từ USB trên máy. Nên test thêm trên 1 máy khác (UEFI và/hoặc Legacy) để kiểm tra khả năng tương thích.</div>
-            </div>
-          </div>
-
-          <!-- 28 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH28">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC28" aria-expanded="false" aria-controls="faqC28">
-                28. Có thể cập nhật thêm công cụ cứu hộ sau khi đã tạo USB boot không?
-              </button>
-            </h3>
-            <div id="faqC28" class="accordion-collapse collapse" aria-labelledby="faqH28" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Bạn có thể chép thêm công cụ theo hướng dẫn.</div>
-            </div>
-          </div>
-
-          <!-- 29 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH29">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC29" aria-expanded="false" aria-controls="faqC29">
-                29. Nếu tạo USB boot bị lỗi thì cần kiểm tra những gì trước tiên?
-              </button>
-            </h3>
-            <div id="faqC29" class="accordion-collapse collapse" aria-labelledby="faqH29" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Kiểm tra USB/ổ đang chọn có đúng không, quyền quản trị (Run as Administrator), và chọn đúng chế độ UEFI/Legacy theo máy.</div>
-            </div>
-          </div>
-
-          <!-- 30 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH30">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC30" aria-expanded="false" aria-controls="faqC30">
-                30. USB HDD BOOT có dùng được cho máy đời cũ không?
-              </button>
-            </h3>
-            <div id="faqC30" class="accordion-collapse collapse" aria-labelledby="faqH30" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Máy dùng Legacy BIOS vẫn boot bình thường.</div>
-            </div>
-          </div>
-
-          <!-- 31 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH31">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC31" aria-expanded="false" aria-controls="faqC31">
-                31. Có thể dùng một USB HDD BOOT cho nhiều máy khác nhau không?
-              </button>
-            </h3>
-            <div id="faqC31" class="accordion-collapse collapse" aria-labelledby="faqH31" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Có. Chỉ cần máy hỗ trợ boot từ USB.</div>
-            </div>
-          </div>
-
-          <!-- 32 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH32">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC32" aria-expanded="false" aria-controls="faqC32">
-                32. Khi có phiên bản mới thì có cần tạo lại USB boot không?
-              </button>
-            </h3>
-            <div id="faqC32" class="accordion-collapse collapse" aria-labelledby="faqH32" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">Tùy mức thay đổi. Nếu cập nhật lớn (WinPE/công cụ lõi/bootloader) thì nên tạo lại. Nếu chỉ thêm ISO/công cụ rời thì thường chỉ cần chép bổ sung theo hướng dẫn.</div>
-            </div>
-          </div>
-
-          <!-- 33 -->
-          <div class="accordion-item">
-            <h3 class="accordion-header" id="faqH33">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqC33" aria-expanded="false" aria-controls="faqC33">
-                33. Dùng USB hay ổ cứng di động làm boot tốt hơn?
-              </button>
-            </h3>
-            <div id="faqC33" class="accordion-collapse collapse" aria-labelledby="faqH33" data-bs-parent="#faqAccordion">
-              <div class="accordion-body">USB gọn nhẹ, tiện mang theo; ổ cứng di động phù hợp khi cần chứa nhiều ISO/công cụ dung lượng lớn. Cả hai đều dùng được, ưu tiên thiết bị chất lượng tốt để giảm lỗi trong quá trình boot.</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="text-center">
-    <p>© 2025 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+                    if (!rawQuery) {
+                        statusText.textContent = 'Đang hiển thị tất cả ' + items.length + ' câu hỏi';
+                    } else if (visibleCount === 0) {
+                        statusText.textContent = 'Không tìm thấy câu hỏi phù hợp với từ khóa "' + rawQuery + '"';
+                    } else {
+                        statusText.textContent = 'Tìm thấy ' + visibleCount + ' / ' + items.length + ' câu hỏi phù hợp';
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
