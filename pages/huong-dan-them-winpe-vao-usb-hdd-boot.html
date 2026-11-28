@@ -6,26 +6,31 @@
     <title>Hướng Dẫn Thêm Windows PE &amp; Gói Ứng Dụng Vào USB BOOT - USB HDD BOOT</title>
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Hướng dẫn chi tiết cách tải và thêm Windows PE 7/8.1/10 (32-bit, 64-bit) vào thư mục WINPE và gói driver ứng dụng vào thư mục APPS trên USB HDD BOOT để cứu hộ máy tính.">
-    <meta name="keywords" content="Windows PE, thêm Windows PE vào USB BOOT, USB HDD BOOT, W10PE64.WIM, Appx64.iso, thư mục WINPE, thư mục APPS, cứu hộ máy tính, ghost Windows">
+    <meta name="description" content="Hướng dẫn cách tải và thêm Windows PE (32-bit, 64-bit) vào thư mục WINPE và gói ứng dụng vào thư mục APPS trên USB HDD BOOT để cứu hộ máy tính.">
     <meta name="author" content="Hoàng Đợi">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#091e3a">
-    <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" />
+    <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">
     <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
+
+    <!-- Preload LCP Image -->
+    <link rel="preload" as="image" href="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot.webp" type="image/webp">
 
     <!-- Open Graph Meta (Facebook, Zalo) -->
     <meta property="og:locale" content="vi_VN">
     <meta property="og:site_name" content="USB HDD BOOT">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Hướng dẫn thêm Windows PE vào USB BOOT - USB HDD BOOT">
-    <meta property="og:description" content="Chi tiết cách tải và tích hợp Windows PE 7/8.1/10 cùng gói driver, ứng dụng cứu hộ vào USB HDD BOOT nhanh chóng và chính xác.">
+    <meta property="og:description" content="Chi tiết cách tải và tích hợp Windows PE cùng gói driver, ứng dụng cứu hộ vào USB HDD BOOT.">
     <meta property="og:url" content="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">
     <meta property="og:image" content="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot-1024x1024.webp">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
     <meta property="og:image:alt" content="Hướng dẫn thêm Windows PE vào USB BOOT">
     <meta property="article:author" content="Hoàng Đợi">
+    <meta property="article:section" content="Hướng dẫn sử dụng">
     <meta property="article:published_time" content="2025-05-04T06:43:00+07:00">
-    <meta property="article:modified_time" content="2026-11-26T19:28:00+07:00">
+    <meta property="article:modified_time" content="2026-11-28T10:21:00+07:00">
 
     <!-- Twitter Card Meta -->
     <meta name="twitter:card" content="summary_large_image">
@@ -33,12 +38,38 @@
     <meta name="twitter:title" content="Hướng dẫn thêm Windows PE vào USB BOOT - USB HDD BOOT">
     <meta name="twitter:description" content="Hướng dẫn thêm tệp WIM Windows PE và gói ứng dụng APPS vào USB HDD BOOT để cứu hộ, chia ổ và cài Windows.">
     <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot-1024x1024.webp">
+    <meta name="twitter:image:alt" content="Hướng dẫn thêm Windows PE vào USB BOOT">
 
-    <!-- Structured Data (JSON-LD: TechArticle + HowTo + BreadcrumbList) -->
+    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://usbhddboot.github.io/#website",
+          "url": "https://usbhddboot.github.io/",
+          "name": "USB HDD BOOT",
+          "inLanguage": "vi-VN"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://usbhddboot.github.io/#organization",
+          "name": "USB HDD BOOT",
+          "url": "https://usbhddboot.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
+            "width": 1070,
+            "height": 1070
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://usbhddboot.github.io/#author",
+          "name": "Hoàng Đợi",
+          "url": "https://usbhddboot.github.io/"
+        },
         {
           "@type": "BreadcrumbList",
           "@id": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html#breadcrumb",
@@ -66,27 +97,21 @@
         {
           "@type": "TechArticle",
           "@id": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html#article",
+          "isPartOf": {
+            "@id": "https://usbhddboot.github.io/#website"
+          },
           "headline": "Hướng dẫn thêm Windows PE vào USB BOOT",
-          "description": "Hướng dẫn chi tiết cách thêm Windows PE vào USB BOOT để cứu hộ máy tính, chia ổ, ghost, và cài lại Windows dễ dàng.",
+          "description": "Hướng dẫn chi tiết cách thêm Windows PE vào USB BOOT để cứu hộ máy tính, chia ổ, ghost và cài đặt Windows.",
           "image": "https://usbhddboot.github.io/assets/images/them-winpe-vao-usb-hdd-boot-1024x1024.webp",
           "inLanguage": "vi-VN",
           "author": {
-            "@type": "Person",
-            "name": "Hoàng Đợi"
+            "@id": "https://usbhddboot.github.io/#author"
           },
           "publisher": {
-            "@type": "Organization",
-            "name": "USB HDD BOOT",
-            "url": "https://usbhddboot.github.io/",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
-              "width": 1070,
-              "height": 1070
-            }
+            "@id": "https://usbhddboot.github.io/#organization"
           },
           "datePublished": "2025-05-04T06:43:00+07:00",
-          "dateModified": "2026-11-26T19:28:00+07:00",
+          "dateModified": "2026-11-28T10:21:00+07:00",
           "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html"
@@ -103,15 +128,15 @@
               "@type": "HowToStep",
               "position": 1,
               "name": "Tải về phiên bản Windows PE (.WIM) và chép vào thư mục WINPE",
-              "text": "Chọn tải phiên bản Windows PE 7, 8.1 hoặc 10 (32-bit/64-bit), sau đó chép vào thư mục WINPE trên USB BOOT và đổi tên chính xác như W10PE64.WIM hoặc W10PE32.WIM.",
-              "image": "https://usbhddboot.github.io/assets/images/huong-dan-them-winpe-vao-usb-boot.webp"
+              "text": "Chọn tải phiên bản Windows PE 7, 8.1 hoặc 10 (32-bit/64-bit), chép vào thư mục WINPE trên USB BOOT và đặt tên đúng quy định như W10PE64.WIM hoặc W10PE32.WIM.",
+              "url": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html#winpe"
             },
             {
               "@type": "HowToStep",
               "position": 2,
               "name": "Tải gói ứng dụng, driver (.ISO) và chép vào thư mục APPS",
               "text": "Tải gói ứng dụng cho WinPE 32-bit hoặc 64-bit, chép vào thư mục APPS trên USB BOOT và đặt tên đúng là Appx86.iso hoặc Appx64.iso.",
-              "image": "https://usbhddboot.github.io/assets/images/huong-dan-them-goi-ung-dung-cho-winpe.webp"
+              "url": "https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html#apps"
             }
           ]
         }
@@ -140,6 +165,11 @@
             scroll-behavior: smooth;
         }
 
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
         body {
             font-family: 'Be Vietnam Pro', sans-serif;
             color: var(--text-main);
@@ -147,8 +177,17 @@
             background-color: var(--surface-light);
         }
 
-        section {
-            scroll-margin-top: 76px;
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        code {
+            word-break: break-word;
+        }
+
+        section, h2[id], h3[id] {
+            scroll-margin-top: 84px;
         }
 
         /* Navbar đồng bộ toàn website */
@@ -453,6 +492,11 @@
                     <i class="bi bi-book me-2" aria-hidden="true"></i>Hướng dẫn sử dụng
                 </a>
             </div>
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 gap-sm-3 small text-light opacity-75 mt-3">
+                <span><i class="bi bi-person-circle me-1" aria-hidden="true"></i> Tác giả: <strong rel="author">Hoàng Đợi</strong></span>
+                <span aria-hidden="true">•</span>
+                <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Cập nhật: <time datetime="2026-11-28">28/11/2026</time></span>
+            </div>
         </div>
     </header>
 
@@ -463,7 +507,7 @@
             <!-- Giới thiệu -->
             <article class="content-card">
                 <p class="fs-5 text-dark mb-4">
-                    <strong>Windows PE</strong> (Windows Preinstallation Environment) là môi trường hệ điều hành thu gọn cực kỳ hữu ích trong việc cứu hộ máy tính. Nó giúp bạn thực hiện các thao tác như phục hồi hệ điều hành, sao lưu dữ liệu, ghost ổ đĩa, chia ổ và cài lại Windows nhanh chóng. Việc thêm <strong>Windows PE vào USB BOOT</strong> giúp bạn sở hữu một công cụ cứu hộ di động mạnh mẽ, luôn sẵn sàng khi máy tính gặp sự cố.
+                    <strong>Windows PE</strong> (Windows Preinstallation Environment) là môi trường hệ điều hành thu gọn hỗ trợ cứu hộ máy tính khi hệ thống gặp sự cố, giúp thao tác với phân vùng ổ đĩa, sao lưu dữ liệu và cài đặt hệ điều hành. Thêm <strong>Windows PE vào USB BOOT</strong> giúp bạn mang theo môi trường cứu hộ trên USB hoặc ổ cứng di động.
                 </p>
 
                 <figure class="text-center my-4">
@@ -472,30 +516,31 @@
                          width="600"
                          height="400"
                          fetchpriority="high"
+                         decoding="async"
                          class="img-fluid rounded-3 border shadow-sm mx-auto d-block">
                     <figcaption class="text-muted small mt-2">
-                        Tích hợp môi trường cứu hộ Windows PE đa phiên bản vào USB HDD BOOT
+                        Tích hợp môi trường cứu hộ Windows PE vào USB HDD BOOT
                     </figcaption>
                 </figure>
 
-                <h2 class="h5 fw-bold text-dark mb-3">Lợi ích của việc sử dụng Windows PE trên USB BOOT:</h2>
+                <h2 class="h5 fw-bold text-dark mb-3">Lợi ích khi sử dụng Windows PE trên USB BOOT:</h2>
                 <ul class="benefit-list">
                     <li>
                         <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                        <span><strong>Cứu hộ máy tính:</strong> Khởi động vào giao diện đồ họa trực quan để sửa lỗi boot và khôi phục hệ điều hành khi Windows không thể vào được.</span>
+                        <span><strong>Cứu hộ máy tính:</strong> Khởi động vào môi trường cứu hộ khi hệ điều hành chính không vào được để kiểm tra và sửa lỗi.</span>
                     </li>
                     <li>
                         <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                        <span><strong>Sao lưu và phục hồi dữ liệu:</strong> Truy cập ổ cứng để sao chép dữ liệu quan trọng, ghost hoặc phân vùng lại ổ đĩa an toàn.</span>
+                        <span><strong>Quản lý phân vùng và dữ liệu:</strong> Truy cập ổ đĩa để sao lưu dữ liệu, phân vùng hoặc thực hiện sao lưu/khôi phục ảnh đĩa.</span>
                     </li>
                     <li>
                         <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                        <span><strong>Cài đặt lại Windows:</strong> Cài đặt mới hoặc sửa chữa các phiên bản hệ điều hành Windows trực tiếp từ file ISO.</span>
+                        <span><strong>Hỗ trợ cài đặt Windows:</strong> Chuẩn bị phân vùng và triển khai bộ cài đặt hệ điều hành thuận tiện hơn.</span>
                     </li>
                 </ul>
 
                 <p class="text-secondary mb-0">
-                    Hãy cùng thực hiện theo 2 bước chi tiết dưới đây để thêm <strong>Windows PE</strong> và <strong>gói ứng dụng đi kèm</strong> vào USB BOOT của bạn!
+                    Thực hiện theo các bước dưới đây để thêm <strong>Windows PE</strong> và <strong>gói ứng dụng đi kèm</strong> vào USB BOOT.
                 </p>
             </article>
 
@@ -506,21 +551,22 @@
                     <span>1. Tải về Windows PE và chép vào thư mục WINPE</span>
                 </h2>
                 <p class="text-muted mb-2">
-                    Dưới đây là các phiên bản Windows PE (32-bit và 64-bit) tương thích tốt với USB HDD BOOT để bạn lựa chọn tải về.
+                    Các phiên bản Windows PE (32-bit và 64-bit) dưới đây hỗ trợ sử dụng cùng USB HDD BOOT:
                 </p>
                 <p class="text-dark mb-4">
-                    <strong>Cách thực hiện:</strong> Sau khi tải về, hãy sao chép tệp <code>.WIM</code> vào thư mục <span class="folder-pill">WINPE</span> trên USB BOOT và đổi tên tập tin theo đúng quy định trong bảng sau:
+                    <strong>Cách thực hiện:</strong> Tải tệp <code>.WIM</code>, sao chép vào thư mục <span class="folder-pill">WINPE</span> trên phân vùng dữ liệu của USB BOOT và đặt tên đúng theo cột bên cạnh:
                 </p>
 
                 <figure class="text-center mb-4">
                     <img loading="lazy"
+                         decoding="async"
                          src="https://usbhddboot.github.io/assets/images/huong-dan-them-winpe-vao-usb-boot.webp"
                          alt="Hướng dẫn sao chép tệp WIM Windows PE vào thư mục WINPE của USB HDD BOOT"
                          width="600"
                          height="310"
                          class="img-fluid rounded-3 border shadow-sm mx-auto d-block">
                     <figcaption class="text-muted small mt-2">
-                        Vị trí thư mục <code>WINPE</code> và tên các tệp <code>.WIM</code> chuẩn trên USB BOOT
+                        Vị trí thư mục <code>WINPE</code> và tên các tệp <code>.WIM</code> quy định trên USB BOOT
                     </figcaption>
                 </figure>
 
@@ -630,14 +676,15 @@
                     <span>2. Tải về gói ứng dụng &amp; Driver cho Windows PE</span>
                 </h2>
                 <p class="text-muted mb-2">
-                    Dưới đây là gói Driver (mạng LAN/Wi-Fi, ổ cứng NVMe/RAID) và bộ ứng dụng cứu hộ máy tính chạy trực tiếp bên trong môi trường Windows PE.
+                    Gói ứng dụng và driver hỗ trợ chạy bên trong môi trường Windows PE theo kiến trúc 32-bit hoặc 64-bit:
                 </p>
                 <p class="text-dark mb-4">
-                    <strong>Cách thực hiện:</strong> Sau khi tải về, hãy sao chép tệp <code>.iso</code> vào thư mục <span class="folder-pill">APPS</span> trên USB BOOT và đổi tên tập tin theo đúng quy định trong bảng sau:
+                    <strong>Cách thực hiện:</strong> Tải tệp <code>.iso</code>, sao chép vào thư mục <span class="folder-pill">APPS</span> trên USB BOOT và đặt tên đúng theo bảng sau:
                 </p>
 
                 <figure class="text-center mb-4">
                     <img loading="lazy"
+                         decoding="async"
                          src="https://usbhddboot.github.io/assets/images/huong-dan-them-goi-ung-dung-cho-winpe.webp"
                          alt="Hướng dẫn sao chép gói ứng dụng Appx86.iso và Appx64.iso vào thư mục APPS của USB HDD BOOT"
                          width="600"
@@ -693,7 +740,7 @@
                 <div class="alert-note d-flex align-items-start gap-2" role="note">
                     <i class="bi bi-exclamation-triangle-fill text-warning fs-5 flex-shrink-0 mt-1" aria-hidden="true"></i>
                     <div>
-                        <strong>Lưu ý quan trọng:</strong> Hãy phân biệt đúng 2 thư mục đích và chữ hoa/thường: các tệp hệ điều hành <code>.WIM</code> đặt trong thư mục <code>WINPE</code>, còn các tệp gói phần mềm <code>Appx86.iso</code> / <code>Appx64.iso</code> đặt trong thư mục <code>APPS</code>. Nếu thiếu tệp trong thư mục <code>APPS</code>, màn hình Desktop của WinPE sẽ không hiển thị đầy đủ biểu tượng công cụ cứu hộ.
+                        <strong>Lưu ý quan trọng:</strong> Đặt đúng từng nhóm tệp vào thư mục tương ứng: các tệp <code>.WIM</code> đặt trong <code>WINPE</code>, còn <code>Appx86.iso</code> / <code>Appx64.iso</code> đặt trong <code>APPS</code> và kiểm tra chính xác tên tệp để WinPE nạp đủ công cụ khi khởi động.
                     </div>
                 </div>
             </section>
@@ -705,7 +752,7 @@
                     <span>Kết luận &amp; Hỗ trợ kỹ thuật</span>
                 </h2>
                 <p class="text-secondary">
-                    Như vậy, qua các bước hướng dẫn chi tiết trên, bạn đã biết cách tải về và tích hợp <strong>Windows PE</strong> cùng bộ ứng dụng cứu hộ vào <strong>USB BOOT</strong>. Sau khi hoàn tất, bạn có thể khởi động vào WinPE để cứu hộ máy tính, chia ổ cứng, ghost và cài đặt lại hệ điều hành Windows một cách nhanh chóng. Nếu trong quá trình thực hiện có bất kỳ thắc mắc hoặc gặp lỗi, đừng ngần ngại phản hồi qua fanpage chính thức của <strong>USB HDD BOOT</strong>:
+                    Sau khi chép đúng tệp Windows PE vào thư mục <code>WINPE</code> và gói ứng dụng/driver vào thư mục <code>APPS</code>, bạn có thể khởi động vào WinPE từ USB BOOT để cứu hộ, quản lý phân vùng và thao tác hệ thống. Nếu cần hỗ trợ thêm, bạn có thể liên hệ qua fanpage của <strong>USB HDD BOOT</strong>:
                 </p>
                 <div class="mb-3">
                     <a href="https://m.me/usbhddboot" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary fw-semibold">
@@ -713,7 +760,7 @@
                     </a>
                 </div>
                 <p class="text-secondary mb-0">
-                    Cảm ơn bạn đã tin tưởng sử dụng phần mềm <strong>USB HDD BOOT</strong> – một công cụ miễn phí, tiện dụng và không ngừng được cải tiến nhằm phục vụ tốt nhất cho công việc của mọi người!
+                    Cảm ơn bạn đã sử dụng phần mềm <strong>USB HDD BOOT</strong>.
                 </p>
             </section>
 
@@ -725,15 +772,15 @@
         <div class="container">
             <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
                 <a href="https://usbhddboot.github.io/">Trang chủ</a>
-                <span class="text-white-50">•</span>
+                <span class="text-white-50" aria-hidden="true">•</span>
                 <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
-                <span class="text-white-50">•</span>
+                <span class="text-white-50" aria-hidden="true">•</span>
                 <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
-                <span class="text-white-50">•</span>
+                <span class="text-white-50" aria-hidden="true">•</span>
                 <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
-                <span class="text-white-50">•</span>
+                <span class="text-white-50" aria-hidden="true">•</span>
                 <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
-                <span class="text-white-50">•</span>
+                <span class="text-white-50" aria-hidden="true">•</span>
                 <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
             </nav>
             <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>

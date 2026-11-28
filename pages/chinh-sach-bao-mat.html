@@ -9,7 +9,7 @@
     <meta name="description" content="Chính sách bảo mật thông tin người dùng của website USB HDD BOOT. Cam kết không thu thập dữ liệu cá nhân, tôn trọng quyền riêng tư và minh bạch về cookie, thống kê truy cập.">
     <meta name="keywords" content="chính sách bảo mật USB HDD BOOT, quyền riêng tư USB HDD BOOT, bảo mật thông tin người dùng, Hoàng Đợi">
     <meta name="author" content="Hoàng Đợi">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#091e3a">
     <link rel="canonical" href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html" />
     <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
@@ -21,7 +21,7 @@
     <meta property="og:title" content="Chính Sách Bảo Mật - USB HDD BOOT">
     <meta property="og:description" content="Cam kết bảo vệ quyền riêng tư và minh bạch thông tin khi bạn truy cập và tải phần mềm tại USB HDD BOOT.">
     <meta property="og:url" content="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">
-    <meta property="og:updated_time" content="2026-11-26T19:41:00+07:00">
+    <meta property="og:updated_time" content="2026-11-28T08:53:00+07:00">
     <meta property="og:image" content="https://usbhddboot.github.io/assets/images/usb-hdd-boot-cuu-ho-may-tinh-chuyen-nghiep.jpg">
     <meta property="og:image:alt" content="Chính sách bảo mật website USB HDD BOOT">
 
@@ -31,6 +31,7 @@
     <meta name="twitter:title" content="Chính Sách Bảo Mật - USB HDD BOOT">
     <meta name="twitter:description" content="Thông tin về quyền riêng tư, cookie và bảo mật dữ liệu người dùng tại website USB HDD BOOT.">
     <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/usb-hdd-boot-cuu-ho-may-tinh-chuyen-nghiep.jpg">
+    <meta name="twitter:image:alt" content="Chính sách bảo mật website USB HDD BOOT">
 
     <!-- Structured Data (JSON-LD: WebPage + BreadcrumbList) -->
     <script type="application/ld+json">
@@ -45,7 +46,7 @@
           "description": "Chính sách bảo mật thông tin người dùng và cam kết quyền riêng tư của trang web USB HDD BOOT.",
           "inLanguage": "vi-VN",
           "datePublished": "2025-05-06T00:00:00+07:00",
-          "dateModified": "2026-11-26T19:41:00+07:00",
+          "dateModified": "2026-11-28T08:53:00+07:00",
           "isPartOf": {
             "@id": "https://usbhddboot.github.io/#website"
           },
@@ -96,14 +97,29 @@
             scroll-behavior: smooth;
         }
 
+        /* Khóa tràn ngang trên mobile mà vẫn giữ hoạt động sticky-top */
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
         body {
             font-family: 'Be Vietnam Pro', sans-serif;
             color: var(--text-main);
             line-height: 1.75;
-            background-color: var(--surface-light);
+            background-color: #ffffff;
         }
 
-        section {
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        code {
+            word-break: break-word;
+        }
+
+        section, h2[id], h3[id] {
             scroll-margin-top: 84px;
         }
 
@@ -127,77 +143,40 @@
             color: #ffffff;
         }
 
-        /* Hero Section tương phản cao (> 7:1) */
-        .hero {
+        /* Hero Header đồng bộ các trang con */
+        .article-hero {
             background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
             color: #ffffff;
-            padding: 64px 0 60px;
+            padding: 56px 0 48px;
         }
 
-        .breadcrumb-hero .breadcrumb-item,
-        .breadcrumb-hero .breadcrumb-item a {
+        .breadcrumb-custom .breadcrumb-item,
+        .breadcrumb-custom .breadcrumb-item a {
             color: #cbd5e1;
             text-decoration: none;
             font-size: 0.9rem;
         }
 
-        .breadcrumb-hero .breadcrumb-item a:hover {
+        .breadcrumb-custom .breadcrumb-item a:hover {
             color: #ffffff;
             text-decoration: underline;
         }
 
-        .breadcrumb-hero .breadcrumb-item.active {
-            color: #ffffff;
-            font-weight: 500;
+        .breadcrumb-custom .breadcrumb-item.active {
+            color: #93c5fd;
         }
 
-        .breadcrumb-hero .breadcrumb-item + .breadcrumb-item::before {
-            color: #94a3b8;
+        .breadcrumb-custom .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.45);
         }
 
-        .hero-subtitle {
-            color: #e2e8f0;
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-        .btn-hero-primary {
-            background-color: #ffffff;
-            color: var(--brand-dark);
-            font-weight: 700;
-            border: 2px solid #ffffff;
-            padding: 0.7rem 1.6rem;
-            border-radius: 0.6rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-hero-primary:hover {
-            background-color: #e2e8f0;
-            border-color: #e2e8f0;
-            color: var(--brand-dark);
-            transform: translateY(-2px);
-        }
-
-        /* Content Card */
-        .content-card {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 1rem;
-            padding: 2.25rem;
-            box-shadow: 0 4px 16px -4px rgba(9, 30, 58, 0.05);
-        }
-
-        @media (max-width: 575.98px) {
-            .content-card {
-                padding: 1.5rem 1.25rem;
-            }
-        }
-
+        /* Mục lục & Nội dung chính sách */
         .toc-box {
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background-color: var(--surface-light);
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--brand-primary);
             border-radius: 0.85rem;
-            padding: 1.25rem 1.5rem;
+            padding: 1.25rem 1.35rem;
             margin-bottom: 2rem;
         }
 
@@ -211,39 +190,31 @@
         }
 
         .toc-list a {
-            color: var(--brand-primary);
+            color: var(--text-main);
             text-decoration: none;
             font-weight: 500;
             font-size: 0.95rem;
+            transition: color 0.15s ease;
         }
 
         .toc-list a:hover {
+            color: var(--brand-primary);
             text-decoration: underline;
         }
 
-        .policy-section {
-            padding-top: 1.5rem;
-            margin-top: 1.5rem;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .policy-section:first-of-type {
-            padding-top: 0;
-            margin-top: 0;
-            border-top: none;
-        }
-
-        .policy-heading {
+        .article-h2 {
             font-weight: 700;
-            color: var(--text-main);
-            font-size: 1.3rem;
-            margin-bottom: 0.85rem;
+            color: var(--brand-dark);
+            margin-top: 2.25rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
             display: flex;
             align-items: center;
             gap: 0.6rem;
         }
 
-        .policy-heading i {
+        .article-h2 i {
             color: var(--brand-primary);
         }
 
@@ -257,7 +228,7 @@
         }
 
         .policy-list li {
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
         }
 
         .date-badge {
@@ -269,6 +240,32 @@
             border: 1px solid #bfdbfe;
             padding: 0.2rem 0.55rem;
             border-radius: 0.4rem;
+        }
+
+        .callout-info {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid var(--brand-primary);
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            color: #1e3a8a;
+            margin: 1.5rem 0;
+        }
+
+        /* Sidebar Widget đồng bộ */
+        .sidebar-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.4rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(9, 30, 58, 0.04);
+        }
+
+        .sidebar-cta {
+            background: linear-gradient(135deg, #091e3a 0%, #0052cc 100%);
+            color: #ffffff;
+            border: none;
         }
 
         /* Footer đồng bộ */
@@ -292,7 +289,7 @@
 </head>
 <body>
 
-    <!-- Thanh điều hướng -->
+    <!-- Thanh điều hướng đồng bộ toàn website -->
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
@@ -305,16 +302,22 @@
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
                     <li class="nav-item">
-                        <a class="nav-link" href="https://usbhddboot.github.io/">Trang chủ</a>
+                        <a class="nav-link" href="https://usbhddboot.github.io/#about">Giới thiệu</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                        <a class="nav-link" href="https://usbhddboot.github.io/#features">Tính năng</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#policy-content">Chính sách bảo mật</a>
+                        <a class="nav-link" href="https://usbhddboot.github.io/#quick-guide">Hướng dẫn nhanh</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#faq">Hỏi đáp</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" title="Xem hướng dẫn tạo và sử dụng USB HDD BOOT">Hướng dẫn</a>
                     </li>
                     <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" title="Tải về phần mềm USB HDD BOOT bản mới nhất">
                             <i class="bi bi-download me-1" aria-hidden="true"></i> Tải về
                         </a>
                     </li>
@@ -323,124 +326,183 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="hero text-center">
+    <!-- Page Header đồng bộ -->
+    <header class="article-hero">
         <div class="container">
-            <nav aria-label="Breadcrumb" class="d-flex justify-content-center mb-3">
-                <ol class="breadcrumb breadcrumb-hero mb-0">
+            <nav aria-label="Breadcrumb" class="mb-3">
+                <ol class="breadcrumb breadcrumb-custom mb-0">
                     <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/">Trang chủ</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Chính sách bảo mật</li>
                 </ol>
             </nav>
-            <h1 class="display-5 fw-bold mb-3">Chính sách bảo mật</h1>
-            <p class="lead hero-subtitle mb-4">
-                Chúng tôi cam kết tôn trọng quyền riêng tư và bảo vệ thông tin cá nhân của bạn khi truy cập website USB HDD BOOT.
+            <h1 class="display-6 fw-bold mb-3">Chính sách bảo mật</h1>
+            <p class="lead text-light opacity-90 mb-3" style="max-width: 820px;">
+                Chúng tôi cam kết tôn trọng quyền riêng tư, không thu thập dữ liệu định danh cá nhân và minh bạch thông tin khi bạn truy cập website <strong>USB HDD BOOT</strong>.
             </p>
-            <a href="https://usbhddboot.github.io/" class="btn btn-hero-primary btn-lg">
-                <i class="bi bi-house-door me-2" aria-hidden="true"></i>Quay về Trang chủ
-            </a>
+            <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 small text-light opacity-75">
+                <span><i class="bi bi-person-circle me-1" aria-hidden="true"></i> Quản trị viên: <strong>Hoàng Đợi</strong></span>
+                <span>•</span>
+                <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Cập nhật: 28/11/2026</span>
+                <span>•</span>
+                <span><i class="bi bi-shield-lock-fill me-1" aria-hidden="true"></i> Chuyên mục: Quyền riêng tư &amp; Bảo mật</span>
+            </div>
         </div>
     </header>
 
     <!-- Nội dung chính -->
     <main class="py-5" id="policy-content">
-        <div class="container" style="max-width: 880px;">
-            <article class="content-card">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Cột nội dung chính -->
+                <article class="col-lg-8 min-w-0">
+                    <p class="fs-5 text-secondary">
+                        Trang web <a href="https://usbhddboot.github.io/" class="fw-semibold text-decoration-none">https://usbhddboot.github.io</a> cam kết bảo vệ quyền riêng tư và thông tin cá nhân của người dùng. Chính sách bảo mật này giải thích rõ cách thức chúng tôi thu thập, sử dụng và bảo vệ thông tin khi bạn truy cập và sử dụng tài nguyên trên trang web.
+                    </p>
 
-                <p class="fs-5 text-dark mb-4">
-                    Trang web <a href="https://usbhddboot.github.io/" class="fw-semibold text-decoration-none">https://usbhddboot.github.io</a> cam kết bảo vệ quyền riêng tư và thông tin cá nhân của người dùng. Chính sách bảo mật này giải thích rõ cách thức chúng tôi thu thập, sử dụng và bảo vệ thông tin khi bạn truy cập và sử dụng tài nguyên trên trang web.
-                </p>
+                    <!-- Mục lục điều hướng nhanh -->
+                    <nav class="toc-box" aria-label="Mục lục chính sách bảo mật">
+                        <div class="fw-bold text-dark mb-2">
+                            <i class="bi bi-list-ul text-primary me-1" aria-hidden="true"></i> Nội dung chính trong trang:
+                        </div>
+                        <ul class="toc-list">
+                            <li><a href="#thu-thap">1. Thu thập thông tin</a></li>
+                            <li><a href="#cookie">2. Cookie &amp; Bộ nhớ đệm</a></li>
+                            <li><a href="#lien-ket-ngoai">3. Liên kết bên ngoài</a></li>
+                            <li><a href="#bao-mat">4. Bảo mật dữ liệu</a></li>
+                            <li><a href="#thay-doi">5. Thay đổi chính sách</a></li>
+                            <li><a href="#lien-he">6. Thông tin liên hệ</a></li>
+                        </ul>
+                    </nav>
 
-                <!-- Mục lục điều hướng nhanh -->
-                <nav class="toc-box" aria-label="Mục lục chính sách bảo mật">
-                    <div class="fw-bold text-dark mb-2">
-                        <i class="bi bi-list-ul text-primary me-1" aria-hidden="true"></i> Nội dung chính:
+                    <section id="thu-thap">
+                        <h2 class="article-h2 h3">
+                            <i class="bi bi-person-lock" aria-hidden="true"></i>
+                            <span>1. Thu thập thông tin</span>
+                        </h2>
+                        <p class="policy-card-text">
+                            Trang web hoạt động công khai, <strong>không yêu cầu đăng ký tài khoản</strong> và không thu thập dữ liệu định danh cá nhân như họ tên, địa chỉ email, số điện thoại hay địa chỉ IP của người dùng.
+                        </p>
+                        <p class="policy-card-text mb-2">
+                            Chúng tôi có thể sử dụng các công cụ phân tích lưu lượng truy cập ẩn danh như Google Analytics để cải thiện chất lượng nội dung, bao gồm các dữ liệu thống kê tổng hợp như:
+                        </p>
+                        <ul class="policy-list">
+                            <li>Loại trình duyệt, thiết bị và hệ điều hành đang sử dụng</li>
+                            <li>Thời gian truy cập, số lượt xem trang và tốc độ tải</li>
+                            <li>Quốc gia hoặc khu vực địa lý tổng quát</li>
+                        </ul>
+                    </section>
+
+                    <section id="cookie">
+                        <h2 class="article-h2 h3">
+                            <i class="bi bi-cookie" aria-hidden="true"></i>
+                            <span>2. Cookie &amp; Bộ nhớ đệm</span>
+                        </h2>
+                        <p class="policy-card-text">
+                            Trang web có thể sử dụng cookie kỹ thuật hoặc bộ nhớ cục bộ của trình duyệt để lưu trữ tùy chọn hiển thị nhằm tối ưu trải nghiệm người dùng. Bạn hoàn toàn có thể chủ động từ chối hoặc xóa cookie bất kỳ lúc nào trong phần cài đặt của trình duyệt.
+                        </p>
+                    </section>
+
+                    <section id="lien-ket-ngoai">
+                        <h2 class="article-h2 h3">
+                            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            <span>3. Liên kết bên ngoài</span>
+                        </h2>
+                        <p class="policy-card-text">
+                            Trang web có cung cấp các liên kết tải về và tham khảo đến dịch vụ bên thứ ba (như GitHub Releases, Microsoft OneDrive, Facebook). Chúng tôi không kiểm soát và không chịu trách nhiệm về nội dung hay chính sách bảo mật của các trang web bên ngoài đó.
+                        </p>
+                    </section>
+
+                    <section id="bao-mat">
+                        <h2 class="article-h2 h3">
+                            <i class="bi bi-shield-check" aria-hidden="true"></i>
+                            <span>4. Bảo mật dữ liệu</span>
+                        </h2>
+                        <p class="policy-card-text">
+                            Vì trang web vận hành dưới dạng trang tĩnh trên nền tảng GitHub Pages và không lưu trữ thông tin cá nhân của người dùng trên máy chủ, nguy cơ lộ lọt dữ liệu cá nhân được loại bỏ hoàn toàn. Toàn bộ kết nối truy cập trang đều được mã hóa qua giao thức bảo mật <strong>HTTPS</strong>.
+                        </p>
+                        <div class="callout-info">
+                            <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
+                            <strong>An toàn tệp tin tải về:</strong> Phần mềm <strong>USB HDD BOOT</strong> hoạt động độc lập trên máy tính cá nhân của bạn, không gửi dữ liệu hệ thống hay thông tin ổ cứng của người dùng về bất kỳ máy chủ bên ngoài nào.
+                        </div>
+                    </section>
+
+                    <section id="thay-doi">
+                        <h2 class="article-h2 h3">
+                            <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                            <span>5. Thay đổi chính sách</span>
+                        </h2>
+                        <p class="policy-card-text">
+                            Chính sách bảo mật này có thể được điều chỉnh để phù hợp với các cập nhật kỹ thuật của trang web. Mọi thay đổi sẽ được công bố công khai ngay tại trang này kèm thời gian cập nhật gần nhất.
+                        </p>
+                        <p class="mb-0 text-dark">
+                            <strong>Cập nhật ngày:</strong> <time datetime="2026-11-28T08:53:00+07:00" class="date-badge">28/11/2026</time>
+                        </p>
+                    </section>
+
+                    <section id="lien-he">
+                        <h2 class="article-h2 h3">
+                            <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                            <span>6. Thông tin liên hệ</span>
+                        </h2>
+                        <p class="policy-card-text mb-3">
+                            Nếu có bất kỳ câu hỏi hoặc góp ý nào liên quan đến chính sách bảo mật này, vui lòng liên hệ trực tiếp với quản trị viên qua fanpage chính thức:
+                        </p>
+                        <a href="https://m.me/usbhddboot" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary fw-semibold">
+                            <i class="bi bi-messenger me-2" aria-hidden="true"></i>Liên hệ qua Facebook USB HDD BOOT (fb.me/usbhddboot)
+                        </a>
+                    </section>
+                </article>
+
+                <!-- Cột Sidebar đồng bộ -->
+                <aside class="col-lg-4 min-w-0">
+                    <div class="sticky-top" style="top: 92px;">
+                        <!-- Box Download CTA -->
+                        <div class="sidebar-card sidebar-cta text-center">
+                            <div class="display-6 mb-2"><i class="bi bi-usb-symbol" aria-hidden="true"></i></div>
+                            <h2 class="h5 fw-bold mb-2">Tải USB HDD BOOT Miễn Phí</h2>
+                            <p class="small text-light opacity-90 mb-3">
+                                Công cụ tạo USB Boot cứu hộ &amp; cài đặt Windows chuẩn UEFI/Legacy an toàn, sạch sẽ.
+                            </p>
+                            <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-light fw-bold w-100 text-dark">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i> Tải bản mới nhất
+                            </a>
+                        </div>
+
+                        <!-- Box Liên kết điều hướng nhanh -->
+                        <div class="sidebar-card">
+                            <h2 class="h6 fw-bold text-uppercase text-primary mb-3">
+                                <i class="bi bi-journal-text me-1" aria-hidden="true"></i> Tài liệu &amp; Hướng dẫn
+                            </h2>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Trang chủ giới thiệu USB HDD BOOT</span>
+                                    </a>
+                                </li>
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Hướng dẫn sử dụng USB HDD BOOT chi tiết</span>
+                                    </a>
+                                </li>
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Hướng dẫn thêm Windows PE vào USB Boot</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Thêm gói ứng dụng cứu hộ máy tính vào USB</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
-                    <ul class="toc-list">
-                        <li><a href="#thu-thap">1. Thu thập thông tin</a></li>
-                        <li><a href="#cookie">2. Cookie &amp; Bộ nhớ đệm</a></li>
-                        <li><a href="#lien-ket-ngoai">3. Liên kết bên ngoài</a></li>
-                        <li><a href="#bao-mat">4. Bảo mật dữ liệu</a></li>
-                        <li><a href="#thay-doi">5. Thay đổi chính sách</a></li>
-                        <li><a href="#lien-he">6. Thông tin liên hệ</a></li>
-                    </ul>
-                </nav>
-
-                <section class="policy-section" id="thu-thap">
-                    <h2 class="policy-heading">
-                        <i class="bi bi-person-lock" aria-hidden="true"></i>
-                        <span>1. Thu thập thông tin</span>
-                    </h2>
-                    <p class="policy-card-text">
-                        Trang web hoạt động công khai, <strong>không yêu cầu đăng ký tài khoản</strong> và không thu thập dữ liệu định danh cá nhân như họ tên, địa chỉ email, số điện thoại hay địa chỉ IP của người dùng.
-                    </p>
-                    <p class="policy-card-text mb-2">
-                        Chúng tôi có thể sử dụng các công cụ phân tích lưu lượng truy cập ẩn danh như Google Analytics để cải thiện chất lượng nội dung, bao gồm các dữ liệu thống kê tổng hợp như:
-                    </p>
-                    <ul class="policy-list mb-0">
-                        <li>Loại trình duyệt, thiết bị và hệ điều hành đang sử dụng</li>
-                        <li>Thời gian truy cập, số lượt xem trang và tốc độ tải</li>
-                        <li>Quốc gia hoặc khu vực địa lý tổng quát</li>
-                    </ul>
-                </section>
-
-                <section class="policy-section" id="cookie">
-                    <h2 class="policy-heading">
-                        <i class="bi bi-cookie" aria-hidden="true"></i>
-                        <span>2. Cookie</span>
-                    </h2>
-                    <p class="policy-card-text mb-0">
-                        Trang web có thể sử dụng cookie kỹ thuật hoặc bộ nhớ cục bộ của trình duyệt để lưu trữ tùy chọn hiển thị nhằm tối ưu trải nghiệm người dùng. Bạn hoàn toàn có thể chủ động từ chối hoặc xóa cookie bất kỳ lúc nào trong phần cài đặt của trình duyệt.
-                    </p>
-                </section>
-
-                <section class="policy-section" id="lien-ket-ngoai">
-                    <h2 class="policy-heading">
-                        <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                        <span>3. Liên kết ngoài</span>
-                    </h2>
-                    <p class="policy-card-text mb-0">
-                        Trang web có cung cấp các liên kết tải về và tham khảo đến dịch vụ bên thứ ba (như GitHub Releases, Microsoft OneDrive, Facebook). Chúng tôi không kiểm soát và không chịu trách nhiệm về nội dung hay chính sách bảo mật của các trang web bên ngoài đó.
-                    </p>
-                </section>
-
-                <section class="policy-section" id="bao-mat">
-                    <h2 class="policy-heading">
-                        <i class="bi bi-shield-check" aria-hidden="true"></i>
-                        <span>4. Bảo mật dữ liệu</span>
-                    </h2>
-                    <p class="policy-card-text mb-0">
-                        Vì trang web vận hành dưới dạng trang tĩnh và không lưu trữ thông tin cá nhân của người dùng trên máy chủ, nguy cơ lộ lọt dữ liệu cá nhân được loại bỏ hoàn toàn. Toàn bộ kết nối truy cập trang đều được mã hóa qua giao thức bảo mật <strong>HTTPS</strong>.
-                    </p>
-                </section>
-
-                <section class="policy-section" id="thay-doi">
-                    <h2 class="policy-heading">
-                        <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
-                        <span>5. Thay đổi chính sách</span>
-                    </h2>
-                    <p class="policy-card-text">
-                        Chính sách bảo mật này có thể được điều chỉnh để phù hợp với các cập nhật kỹ thuật của trang web. Mọi thay đổi sẽ được công bố công khai ngay tại trang này kèm thời gian cập nhật gần nhất.
-                    </p>
-                    <p class="mb-0 text-dark">
-                        <strong>Cập nhật ngày:</strong> <time datetime="2026-11-26T19:41:00+07:00" class="date-badge">26/11/2026</time>
-                    </p>
-                </section>
-
-                <section class="policy-section" id="lien-he">
-                    <h2 class="policy-heading">
-                        <i class="bi bi-chat-dots" aria-hidden="true"></i>
-                        <span>6. Liên hệ</span>
-                    </h2>
-                    <p class="policy-card-text mb-3">
-                        Nếu có bất kỳ câu hỏi hoặc góp ý nào liên quan đến chính sách bảo mật này, vui lòng liên hệ trực tiếp với quản trị viên qua fanpage chính thức:
-                    </p>
-                    <a href="https://m.me/usbhddboot" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary fw-semibold">
-                        <i class="bi bi-messenger me-2" aria-hidden="true"></i>Liên hệ qua Facebook USB HDD BOOT (fb.me/usbhddboot)
-                    </a>
-                </section>
-
-            </article>
+                </aside>
+            </div>
         </div>
     </main>
 

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Cách sửa lỗi máy tính không nhận USB Boot trong BIOS &amp; Boot Menu (2026) | USB HDD BOOT</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Đã tạo USB Boot nhưng cắm vào máy tính không nhận hoặc không khởi động được? Xem ngay 7 cách sửa lỗi máy không nhận USB Boot trong BIOS/UEFI chi tiết từ A–Z.">
+    <meta name="author" content="Hoàng Đợi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#091e3a">
+    <link rel="canonical" href="https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html">
+    <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
+
+    <!-- Preload LCP Image -->
+    <link rel="preload" as="image" href="https://usbhddboot.github.io/assets/images/sua-loi-may-tinh-khong-nhan-usb-boot.webp" type="image/webp">
+
+    <!-- Open Graph Meta (Facebook, Zalo) -->
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="USB HDD BOOT">
+    <meta property="og:title" content="7 Cách sửa lỗi máy tính không nhận USB Boot trong BIOS &amp; Boot Menu">
+    <meta property="og:description" content="Hướng dẫn khắc phục triệt để tình trạng cắm USB cứu hộ vào máy nhưng không hiển thị trong Boot Menu hoặc không thể vào WinPE/cài Win.">
+    <meta property="og:image" content="https://usbhddboot.github.io/assets/images/sua-loi-may-tinh-khong-nhan-usb-boot.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    <meta property="og:image:alt" content="7 Cách sửa lỗi máy tính không nhận USB Boot trong BIOS và Boot Menu">
+    <meta property="og:url" content="https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html">
+    <meta property="article:author" content="Hoàng Đợi">
+    <meta property="article:section" content="Xử lý sự cố Boot">
+    <meta property="article:published_time" content="2026-11-27T19:30:00+07:00">
+    <meta property="article:modified_time" content="2026-11-28T09:40:00+07:00">
+
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@usbhddboot">
+    <meta name="twitter:title" content="7 Cách sửa lỗi máy tính không nhận USB Boot trong BIOS &amp; Boot Menu">
+    <meta name="twitter:description" content="Hướng dẫn khắc phục triệt để tình trạng cắm USB cứu hộ vào máy nhưng không hiển thị trong Boot Menu hoặc không thể vào WinPE/cài Win.">
+    <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/sua-loi-may-tinh-khong-nhan-usb-boot.webp">
+    <meta name="twitter:image:alt" content="7 Cách sửa lỗi máy tính không nhận USB Boot trong BIOS và Boot Menu">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://usbhddboot.github.io/#website",
+          "url": "https://usbhddboot.github.io/",
+          "name": "USB HDD BOOT",
+          "inLanguage": "vi-VN"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://usbhddboot.github.io/#author",
+          "name": "Hoàng Đợi",
+          "url": "https://usbhddboot.github.io/"
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#primaryimage",
+          "url": "https://usbhddboot.github.io/assets/images/sua-loi-may-tinh-khong-nhan-usb-boot.webp",
+          "width": 1200,
+          "height": 675,
+          "caption": "Hướng dẫn thiết lập BIOS và tạo phân vùng UEFI Legacy sửa lỗi máy tính không nhận USB Boot"
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#article",
+          "isPartOf": {
+            "@id": "https://usbhddboot.github.io/#website"
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html"
+          },
+          "headline": "7 Cách sửa lỗi máy tính không nhận USB Boot trong BIOS & Boot Menu",
+          "description": "Đã tạo USB Boot nhưng cắm vào máy tính không nhận hoặc không khởi động được? Xem ngay 7 cách sửa lỗi máy không nhận USB Boot trong BIOS/UEFI chi tiết từ A–Z.",
+          "image": {
+            "@id": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#primaryimage"
+          },
+          "author": {
+            "@id": "https://usbhddboot.github.io/#author"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "USB HDD BOOT",
+            "url": "https://usbhddboot.github.io/"
+          },
+          "datePublished": "2026-11-27T19:30:00+07:00",
+          "dateModified": "2026-11-28T09:40:00+07:00",
+          "inLanguage": "vi-VN"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Trang chủ",
+              "item": "https://usbhddboot.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hướng dẫn sử dụng",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Sửa lỗi máy tính không nhận USB Boot",
+              "item": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html"
+            }
+          ]
+        },
+        {
+          "@type": "HowTo",
+          "name": "Cách khắc phục lỗi máy tính không nhận USB Boot trong BIOS và Boot Menu",
+          "description": "Các bước kiểm tra cổng kết nối, thiết lập BIOS/UEFI và nạp lại phân vùng khởi động để máy tính nhận diện chính xác USB Boot.",
+          "image": {
+            "@id": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#primaryimage"
+          },
+          "totalTime": "PT10M",
+          "tool": [
+            {
+              "@type": "HowToTool",
+              "name": "Phần mềm USB HDD BOOT"
+            },
+            {
+              "@type": "HowToTool",
+              "name": "USB cứu hộ / cài đặt Windows"
+            }
+          ],
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Đổi sang cổng USB 2.0 hoặc cổng trực tiếp trên mainboard",
+              "text": "Rút USB khỏi cổng 3.0 hoặc đầu chia/mặt trước vỏ case và cắm sang cổng USB 2.0 hoặc cổng trực tiếp trên mainboard để kiểm tra khả năng nhận diện.",
+              "url": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#loi-1-cong-usb"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Tắt tính năng Secure Boot trong BIOS",
+              "text": "Vào BIOS Setup, chuyển đến thẻ Security hoặc Boot, đổi Secure Boot từ Enabled sang Disabled để cho phép khởi động từ thiết bị ngoài.",
+              "url": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#loi-2-secure-boot"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Bật chế độ CSM / Legacy Support",
+              "text": "Trong mục Boot của BIOS, bật CSM (Compatibility Support Module) hoặc chế độ tương thích Legacy nếu bạn đang khởi động theo chuẩn Legacy.",
+              "url": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#loi-3-csm-legacy"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Tắt Fast Boot và bật USB Boot",
+              "text": "Chuyển Fast Boot sang Disabled trong BIOS và đảm bảo USB Boot được bật để mainboard quét đầy đủ thiết bị USB trước khi khởi động.",
+              "url": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#loi-4-fast-boot"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 5,
+              "name": "Tạo lại USB Boot chuẩn song song UEFI & Legacy",
+              "text": "Dùng phần mềm USB HDD BOOT chạy với quyền Run as Administrator để khởi tạo lại USB hỗ trợ cả chuẩn UEFI và Legacy.",
+              "url": "https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html#loi-6-tao-lai-boot"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Tại sao vào Windows vẫn thấy USB bình thường nhưng vào Boot Menu lại biến mất?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nguyên nhân phổ biến nhất là do cấu trúc khởi động của USB chưa khớp với chế độ boot của máy (UEFI hoặc Legacy), cổng kết nối kém ổn định hoặc tính năng Secure Boot / Fast Boot đang chặn thiết bị ngoài."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Tắt Secure Boot trong BIOS có ảnh hưởng gì đến máy tính không?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Không gây hại cho phần cứng hay dữ liệu. Tắt Secure Boot giúp máy tính khởi động các công cụ cứu hộ và bộ cài từ USB dễ dàng hơn; sau khi hoàn tất bạn có thể bật lại nếu cần."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Laptop đời mới chip Intel Gen 11, 12, 13 không nhận ổ cứng hoặc USB Boot xử lý thế nào?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Với laptop Intel thế hệ 11 trở lên, hãy kiểm tra chế độ boot UEFI (tắt Secure Boot/Fast Boot). Nếu trong trình cài đặt Windows không thấy ổ cứng SSD, hãy kiểm tra thiết lập Intel VMD/RST trong BIOS hoặc cài đặt thông qua môi trường Windows PE của USB HDD BOOT."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Preconnect & Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-dark: #091e3a;
+            --brand-primary: #0052cc;
+            --surface-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-main);
+            line-height: 1.75;
+            background-color: #ffffff;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        code {
+            word-break: break-word;
+        }
+
+        section, h2[id], h3[id] {
+            scroll-margin-top: 84px;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: rgba(9, 30, 58, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .nav-link {
+            color: #e2e8f0;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus,
+        .navbar-custom .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Article Hero Header */
+        .article-hero {
+            background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
+            color: #ffffff;
+            padding: 56px 0 48px;
+        }
+
+        .breadcrumb-custom .breadcrumb-item,
+        .breadcrumb-custom .breadcrumb-item a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-custom .breadcrumb-item a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-custom .breadcrumb-item.active {
+            color: #93c5fd;
+        }
+
+        .breadcrumb-custom .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        /* Article Layout & Cards */
+        .toc-box {
+            background-color: var(--surface-light);
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--brand-primary);
+            border-radius: 0.85rem;
+            padding: 1.25rem 1.35rem;
+            margin-bottom: 2rem;
+        }
+
+        .toc-box a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .toc-box a:hover {
+            color: var(--brand-primary);
+            text-decoration: underline;
+        }
+
+        .article-h2 {
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-top: 2.25rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .fix-card {
+            background-color: var(--surface-light);
+            border: 1px solid #e2e8f0;
+            border-radius: 0.9rem;
+            padding: 1.25rem 1.35rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .fix-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .fix-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .callout-warning {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            color: #78350f;
+            margin: 1.5rem 0;
+        }
+
+        .callout-info {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid var(--brand-primary);
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            color: #1e3a8a;
+            margin: 1.5rem 0;
+        }
+
+        /* Sidebar Widget */
+        .sidebar-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.4rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(9, 30, 58, 0.04);
+        }
+
+        .sidebar-cta {
+            background: linear-gradient(135deg, #091e3a 0%, #0052cc 100%);
+            color: #ffffff;
+            border: none;
+        }
+
+        /* Table */
+        .table-custom thead {
+            background-color: var(--brand-dark);
+            color: #ffffff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
+                <i class="bi bi-usb-drive-fill text-info" aria-hidden="true"></i>
+                <span>USB HDD BOOT</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#about">Giới thiệu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#features">Tính năng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#quick-guide">Hướng dẫn nhanh</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#faq">Hỏi đáp</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" title="Xem hướng dẫn tạo và sử dụng USB HDD BOOT">Hướng dẫn</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" title="Tải về phần mềm USB HDD BOOT bản mới nhất">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Tải về
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="article-hero">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb breadcrumb-custom mb-0">
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Sửa lỗi không nhận USB Boot</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold mb-3">7 Cách sửa lỗi máy tính không nhận USB Boot trong BIOS &amp; Boot Menu</h1>
+            <p class="lead text-light opacity-90 mb-3" style="max-width: 820px;">
+                Đã tạo USB cứu hộ nhưng cắm vào máy tính không hiển thị trong Boot Menu hoặc chọn boot xong máy vẫn vào thẳng Windows cũ? Kiểm tra ngay 7 nguyên nhân và cách xử lý dưới đây.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 small text-light opacity-75">
+                <span><i class="bi bi-person-circle me-1" aria-hidden="true"></i> Tác giả: <strong rel="author">Hoàng Đợi</strong></span>
+                <span aria-hidden="true">•</span>
+                <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Cập nhật: <time datetime="2026-11-28">28/11/2026</time></span>
+                <span aria-hidden="true">•</span>
+                <span><i class="bi bi-wrench-adjustable me-1" aria-hidden="true"></i> Chuyên mục: Xử lý sự cố Boot</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Cột nội dung bài viết -->
+                <article class="col-lg-8 min-w-0">
+                    <p class="fs-5 text-secondary">
+                        Tình trạng <strong>máy tính không nhận USB Boot</strong> thường xảy ra khi cấu hình bảo mật trên BIOS/UEFI chặn thiết bị khởi động bên ngoài, cổng kết nối kém ổn định hoặc chế độ boot của USB chưa khớp với phần cứng máy tính.
+                    </p>
+
+                    <!-- Mục lục nhanh -->
+                    <nav class="toc-box" aria-label="Mục lục bài viết">
+                        <div class="fw-bold text-dark mb-2"><i class="bi bi-list-ul text-primary me-2" aria-hidden="true"></i>7 Cách kiểm tra &amp; khắc phục:</div>
+                        <ol class="mb-0 ps-3">
+                            <li class="mb-1"><a href="#loi-1-cong-usb">Đổi cổng cắm USB (ưu tiên cổng USB 2.0 hoặc cổng trên mainboard)</a></li>
+                            <li class="mb-1"><a href="#loi-2-secure-boot">Tắt tính năng Secure Boot trong BIOS/UEFI</a></li>
+                            <li class="mb-1"><a href="#loi-3-csm-legacy">Bật chế độ CSM / Legacy Support khi cần khởi động Legacy</a></li>
+                            <li class="mb-1"><a href="#loi-4-fast-boot">Tắt Fast Boot và bật hỗ trợ khởi động USB</a></li>
+                            <li class="mb-1"><a href="#loi-5-dinh-dang">Kiểm tra định dạng phân vùng khởi động và phân vùng dữ liệu</a></li>
+                            <li class="mb-1"><a href="#loi-6-tao-lai-boot">Tạo lại USB Boot hỗ trợ đồng thời UEFI &amp; Legacy bằng USB HDD BOOT</a></li>
+                            <li><a href="#giai-phap-du-phong">Tạo Menu Boot trực tiếp trên Windows không cần USB (Giải pháp dự phòng)</a></li>
+                        </ol>
+                    </nav>
+
+                    <figure class="my-4 text-center">
+                        <img src="https://usbhddboot.github.io/assets/images/sua-loi-may-tinh-khong-nhan-usb-boot.webp"
+                             alt="Hướng dẫn thiết lập BIOS và tạo phân vùng UEFI Legacy sửa lỗi máy tính không nhận USB Boot"
+                             width="1200"
+                             height="675"
+                             fetchpriority="high"
+                             decoding="async"
+                             class="img-fluid rounded-3 border shadow-sm">
+                        <figcaption class="figure-caption mt-2 text-muted small">
+                            Kiểm tra thiết lập BIOS (Secure Boot, CSM, Fast Boot) và cấu hình boot UEFI/Legacy để máy tính nhận diện USB Boot
+                        </figcaption>
+                    </figure>
+
+                    <!-- Lỗi 1 -->
+                    <div id="loi-1-cong-usb" class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-badge">1</span>
+                            <h2 class="h5 fw-bold mb-0">1. Đổi cổng cắm USB (Ưu tiên cổng USB 2.0 hoặc cổng trực tiếp trên mainboard)</h2>
+                        </div>
+                        <p class="mb-2">
+                            Một số máy tính hoặc bo mạch chủ kén thiết bị trên cổng USB 3.x (thường có lõi màu xanh dương) hoặc thiếu nguồn cấp ổn định khi cắm qua hub chia cổng và cổng mặt trước vỏ case.
+                        </p>
+                        <ul class="mb-0">
+                            <li>Thử rút USB và cắm sang cổng <strong>USB 2.0 (lõi màu đen hoặc trắng)</strong> nếu máy có trang bị.</li>
+                            <li>Với máy tính để bàn (PC), hãy cắm trực tiếp vào cổng USB phía sau thùng máy (gắn liền mainboard) thay vì cổng mặt trước.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lỗi 2 -->
+                    <div id="loi-2-secure-boot" class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-badge">2</span>
+                            <h2 class="h5 fw-bold mb-0">2. Tắt tính năng Secure Boot trong BIOS/UEFI</h2>
+                        </div>
+                        <p class="mb-2">
+                            <strong>Secure Boot</strong> kiểm tra chữ ký số của trình khởi động trước khi nạp hệ điều hành. Trên một số dòng máy, bật Secure Boot có thể khiến thiết bị boot cứu hộ bị từ chối hoặc không hiển thị như kỳ vọng.
+                        </p>
+                        <ol class="mb-0">
+                            <li>Khởi động lại máy và nhấn phím tắt vào <strong>BIOS</strong> (<kbd>F2</kbd>, <kbd>DEL</kbd>, <kbd>F10</kbd> hoặc <kbd>ESC</kbd> tùy hãng).</li>
+                            <li>Chuyển sang thẻ <strong>Security</strong> hoặc <strong>Boot</strong>.</li>
+                            <li>Đổi <strong>Secure Boot</strong> từ <code>Enabled</code> sang <code>Disabled</code>.</li>
+                            <li>Nhấn <kbd>F10</kbd> &rarr; chọn <strong>Yes</strong> để lưu thiết lập và khởi động lại.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Lỗi 3 -->
+                    <div id="loi-3-csm-legacy" class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-badge">3</span>
+                            <h2 class="h5 fw-bold mb-0">3. Bật chế độ CSM / Legacy Support (Khi cần khởi động Legacy)</h2>
+                        </div>
+                        <p class="mb-2">
+                            Nếu máy tính đang thiết lập thuần <strong>UEFI</strong> và tắt lớp tương thích cũ, các tùy chọn khởi động theo chuẩn <strong>Legacy</strong> sẽ không xuất hiện trên danh sách Boot Menu.
+                        </p>
+                        <p class="mb-0">
+                            <strong>Cách xử lý:</strong> Vào BIOS &rarr; tìm mục <strong>Boot Mode</strong> hoặc <strong>CSM (Compatibility Support Module)</strong> &rarr; chuyển sang <code>Enabled</code> hoặc <code>UEFI and Legacy</code> (tùy dòng mainboard), sau đó lưu lại.
+                        </p>
+                    </div>
+
+                    <!-- Lỗi 4 -->
+                    <div id="loi-4-fast-boot" class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-badge">4</span>
+                            <h2 class="h5 fw-bold mb-0">4. Tắt Fast Boot và kiểm tra quyền bật USB Boot</h2>
+                        </div>
+                        <p class="mb-0">
+                            Chế độ <strong>Fast Boot</strong> rút ngắn quá trình kiểm tra phần cứng lúc bật máy, đôi khi khiến thiết bị USB chưa sẵn sàng kịp khi mở Boot Menu. Hãy vào thẻ <strong>Boot</strong> trong BIOS, đặt <strong>Fast Boot</strong> sang <code>Disabled</code> và kiểm tra các tùy chọn khởi động từ USB/External Device đã được bật.
+                        </p>
+                    </div>
+
+                    <!-- Lỗi 5 -->
+                    <div id="loi-5-dinh-dang" class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-badge">5</span>
+                            <h2 class="h5 fw-bold mb-0">5. Kiểm tra định dạng phân vùng khởi động và phân vùng dữ liệu</h2>
+                        </div>
+                        <p class="mb-0">
+                            Firmware UEFI nhận diện tệp khởi động EFI qua phân vùng <strong>FAT32</strong>, trong khi phân vùng <strong>NTFS</strong> thuận tiện để lưu trữ các tệp dung lượng lớn (như file ISO cài đặt Windows trên 4GB). Nếu bạn tự định dạng USB thủ công không đúng cấu trúc chuẩn, máy có thể không boot được.
+                        </p>
+                    </div>
+
+                    <!-- Lỗi 6 -->
+                    <div id="loi-6-tao-lai-boot" class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-badge">6</span>
+                            <h2 class="h5 fw-bold mb-0">6. Tạo lại USB Boot hỗ trợ đồng thời UEFI &amp; Legacy bằng USB HDD BOOT</h2>
+                        </div>
+                        <p class="mb-2">
+                            Nếu đã kiểm tra cổng cắm và cấu hình BIOS nhưng vẫn không boot được, có thể quá trình tạo boot trước đó thiếu quyền quản trị hoặc bị phần mềm bảo mật can thiệp.
+                        </p>
+                        <ol class="mb-0">
+                            <li>Tải lại bộ cài chuẩn từ trang <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="fw-semibold text-decoration-none">Tải về USB HDD BOOT</a>.</li>
+                            <li>Giải nén vào thư mục không dấu và nhấp chuột phải vào tệp thực thi chọn <strong>Run as Administrator</strong>.</li>
+                            <li>Chọn chế độ tạo boot hỗ trợ <strong>UEFI và Legacy</strong> rồi thực hiện theo hướng dẫn tại bài <a href="https://usbhddboot.github.io/pages/huong-dan-tao-usb-boot-cai-win-uefi-legacy.html" class="fw-semibold text-decoration-none">Hướng dẫn tạo USB Boot &amp; Cài Win</a>.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Mục 7: Giải pháp dự phòng -->
+                    <div id="giai-phap-du-phong" class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-badge">7</span>
+                            <h2 class="h5 fw-bold mb-0">7. Tạo Menu Boot trực tiếp trên Windows không cần USB (Giải pháp dự phòng)</h2>
+                        </div>
+                        <p class="mb-2">
+                            Nếu máy tính bị hỏng cổng USB vật lý hoặc kén thiết bị lưu trữ gắn ngoài nhưng vẫn vào được Windows, bạn có thể sử dụng chức năng <strong>Tạo menu boot cho Windows</strong> tích hợp sẵn trong <strong>USB HDD BOOT</strong>.
+                        </p>
+                        <p class="mb-0">
+                            <strong>Cách thực hiện:</strong> Mở <strong>USB HDD BOOT</strong> bằng quyền <strong>Run as Administrator</strong> &rarr; chọn chức năng tạo menu boot cho Windows &rarr; nhấn <strong>Bắt đầu</strong>. Khi khởi động lại máy, bạn có thể chọn mục boot tương ứng để vào môi trường cứu hộ và cài đặt Windows trực tiếp từ ổ cứng.
+                        </p>
+                    </div>
+
+                    <!-- Bảng tổng hợp triệu chứng (mục tham khảo độc lập) -->
+                    <h2 class="article-h2 h3">Bảng chẩn đoán nhanh theo triệu chứng thực tế</h2>
+                    <div class="table-responsive my-4">
+                        <table class="table table-bordered table-hover table-custom align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Biểu hiện khi khởi động máy</th>
+                                    <th scope="col">Nguyên nhân thường gặp</th>
+                                    <th scope="col">Cách xử lý nhanh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Boot Menu không hiện tên USB</td>
+                                    <td>Cổng USB kém ổn định, bật Fast Boot hoặc cấu trúc boot chưa khớp</td>
+                                    <td>Đổi cổng USB 2.0 / cổng mainboard, tắt Fast Boot, tạo lại boot</td>
+                                </tr>
+                                <tr>
+                                    <td>Báo lỗi liên quan đến bảo mật khởi động</td>
+                                    <td>Secure Boot đang hạn chế thiết bị khởi động ngoài</td>
+                                    <td>Vào BIOS chuyển <strong>Secure Boot</strong> sang <code>Disabled</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Chọn USB xong máy vẫn vào lại Windows cũ</td>
+                                    <td>Chưa nạp hoàn chỉnh gói khởi động / Windows PE hoặc bấm nhầm phím</td>
+                                    <td>Chạy lại USB HDD BOOT bằng quyền Admin và kiểm tra gói WinPE</td>
+                                </tr>
+                                <tr>
+                                    <td>Vào được WinPE nhưng không thấy ổ cứng SSD</td>
+                                    <td>Laptop Intel Gen 11+ bật Intel VMD / RAID</td>
+                                    <td>Kiểm tra tùy chọn Intel VMD/RST trong BIOS hoặc cài qua WinPE</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="callout-warning">
+                        <i class="bi bi-shield-exclamation me-2" aria-hidden="true"></i>
+                        <strong>Kiểm tra phần cứng USB:</strong> Nếu đã tạo boot bằng USB HDD BOOT và kiểm tra trên nhiều máy tính khác nhau nhưng vẫn không nhận diện trong BIOS, rất có thể bộ nhớ hoặc mạch điều khiển của USB đã gặp lỗi vật lý. Hãy thử thay thế bằng một chiếc USB hoặc ổ cứng di động khác.
+                    </div>
+                </article>
+
+                <!-- Cột Sidebar -->
+                <aside class="col-lg-4 min-w-0">
+                    <div class="sticky-top" style="top: 92px;">
+                        <!-- Box Download CTA -->
+                        <div class="sidebar-card sidebar-cta text-center">
+                            <div class="display-6 mb-2"><i class="bi bi-usb-symbol" aria-hidden="true"></i></div>
+                            <h2 class="h5 fw-bold mb-2">Tải USB HDD BOOT Miễn Phí</h2>
+                            <p class="small text-light opacity-90 mb-3">
+                                Hỗ trợ tạo boot chuẩn UEFI &amp; Legacy và tạo menu boot trực tiếp trên Windows.
+                            </p>
+                            <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-light fw-bold w-100 text-dark">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i> Tải bản mới nhất
+                            </a>
+                        </div>
+
+                        <!-- Box Bài viết liên quan -->
+                        <div class="sidebar-card">
+                            <h2 class="h6 fw-bold text-uppercase text-primary mb-3">
+                                <i class="bi bi-journal-text me-1" aria-hidden="true"></i> Hướng dẫn liên quan
+                            </h2>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-tao-usb-boot-cai-win-uefi-legacy.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Hướng dẫn tạo USB Boot và cài Win 10/11 từ A–Z</span>
+                                    </a>
+                                </li>
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Hướng dẫn sử dụng toàn tập USB HDD BOOT</span>
+                                    </a>
+                                </li>
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Cách tích hợp Windows PE cứu hộ vào USB</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://usbhddboot.github.io/#faq" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Tra cứu nhanh 33 câu hỏi thường gặp (FAQ)</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
+                <a href="https://usbhddboot.github.io/">Trang chủ</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+            </nav>
+            <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
+            <small class="text-white-50">Công cụ tạo USB cứu hộ máy tính miễn phí chuẩn UEFI &amp; Legacy</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var navbar = document.querySelector('.navbar-custom');
+            var navbarCollapse = document.getElementById('mainNavbar');
+
+            if (navbar && navbarCollapse && window.bootstrap) {
+                var closeNavbar = function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+                    }
+                };
+
+                document.addEventListener('click', function (event) {
+                    if (!navbar.contains(event.target)) {
+                        closeNavbar();
+                    }
+                });
+
+                navbarCollapse.querySelectorAll('.nav-link, .btn').forEach(function (link) {
+                    link.addEventListener('click', closeNavbar);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

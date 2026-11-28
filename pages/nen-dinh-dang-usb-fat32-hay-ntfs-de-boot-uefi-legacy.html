@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nên định dạng USB FAT32 hay NTFS để chạy Boot UEFI và Legacy? | USB HDD BOOT</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Phân tích sự khác biệt giữa FAT32, NTFS và exFAT khi tạo USB Boot chuẩn UEFI/Legacy. Cách USB HDD BOOT xử lý file ISO Windows lớn hơn 4GB trên định dạng FAT32.">
+    <meta name="author" content="Hoàng Đợi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#091e3a">
+    <link rel="canonical" href="https://usbhddboot.github.io/pages/nen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-legacy.html">
+    <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
+
+    <!-- Preload LCP Image -->
+    <link rel="preload" as="image" href="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-thumbnailnen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-lega.webp" type="image/webp">
+
+    <!-- Open Graph Meta (Facebook, Zalo) -->
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="USB HDD BOOT">
+    <meta property="og:title" content="Nên định dạng USB FAT32 hay NTFS để chạy Boot UEFI và Legacy?">
+    <meta property="og:description" content="Giải đáp lựa chọn định dạng FAT32 hay NTFS khi tạo USB cứu hộ và cách xử lý file ISO Windows trên 4GB trên USB HDD BOOT.">
+    <meta property="og:image" content="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-thumbnailnen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-lega.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="675">
+    <meta property="og:image:alt" content="So sánh định dạng USB FAT32 và NTFS khi tạo USB Boot UEFI và Legacy với USB HDD BOOT">
+    <meta property="og:url" content="https://usbhddboot.github.io/pages/nen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-legacy.html">
+    <meta property="article:author" content="Hoàng Đợi">
+    <meta property="article:section" content="Kiến thức kỹ thuật">
+    <meta property="article:published_time" content="2026-11-27T20:00:00+07:00">
+    <meta property="article:modified_time" content="2026-11-28T10:42:00+07:00">
+
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@usbhddboot">
+    <meta name="twitter:title" content="Nên định dạng USB FAT32 hay NTFS để chạy Boot UEFI và Legacy?">
+    <meta name="twitter:description" content="Giải đáp lựa chọn định dạng FAT32 hay NTFS khi tạo USB cứu hộ và cách xử lý file ISO Windows trên 4GB trên USB HDD BOOT.">
+    <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-thumbnailnen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-lega.webp">
+    <meta name="twitter:image:alt" content="So sánh định dạng USB FAT32 và NTFS khi tạo USB Boot UEFI và Legacy với USB HDD BOOT">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://usbhddboot.github.io/#website",
+          "url": "https://usbhddboot.github.io/",
+          "name": "USB HDD BOOT",
+          "inLanguage": "vi-VN"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://usbhddboot.github.io/#organization",
+          "name": "USB HDD BOOT",
+          "url": "https://usbhddboot.github.io/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://usbhddboot.github.io/assets/images/logo-usb-hdd-boot.png",
+            "width": 1070,
+            "height": 1070
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://usbhddboot.github.io/#author",
+          "name": "Hoàng Đợi",
+          "url": "https://usbhddboot.github.io/"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://usbhddboot.github.io/pages/nen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-legacy.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Trang chủ",
+              "item": "https://usbhddboot.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hướng dẫn sử dụng",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Định dạng USB FAT32 hay NTFS để chạy Boot",
+              "item": "https://usbhddboot.github.io/pages/nen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-legacy.html"
+            }
+          ]
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://usbhddboot.github.io/pages/nen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-legacy.html#article",
+          "isPartOf": {
+            "@id": "https://usbhddboot.github.io/#website"
+          },
+          "headline": "Nên định dạng USB FAT32 hay NTFS để chạy Boot UEFI và Legacy?",
+          "description": "So sánh FAT32, NTFS và exFAT khi tạo USB Boot chuẩn UEFI/Legacy và cách xử lý file ISO bộ cài Windows lớn hơn 4GB trên USB HDD BOOT.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-thumbnailnen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-lega.webp",
+            "width": 1200,
+            "height": 675
+          },
+          "inLanguage": "vi-VN",
+          "author": {
+            "@id": "https://usbhddboot.github.io/#author"
+          },
+          "publisher": {
+            "@id": "https://usbhddboot.github.io/#organization"
+          },
+          "datePublished": "2026-11-27T20:00:00+07:00",
+          "dateModified": "2026-11-28T10:42:00+07:00",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://usbhddboot.github.io/pages/nen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-legacy.html"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://usbhddboot.github.io/pages/nen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-legacy.html#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Nếu chọn định dạng FAT32 mà file ISO Windows lớn hơn 4GB thì USB HDD BOOT xử lý thế nào?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Khi chọn định dạng FAT32 trên USB HDD BOOT, phần mềm có hỗ trợ cắt nhỏ các thành phần vượt ngưỡng 4GB của file ISO bộ cài Windows để có thể tích hợp và khởi động cài đặt trên phân vùng FAT32."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Tại sao USB định dạng NTFS lại không hiện trong Boot Menu trên một số máy UEFI?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Theo chuẩn kỹ thuật UEFI cơ bản, firmware bo mạch chủ hỗ trợ đọc trực tiếp trình khởi động từ phân vùng FAT32; chỉ một số hệ thống có driver hỗ trợ NTFS mới nhận diện trực tiếp phân vùng NTFS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Có nên định dạng USB sang exFAT để tạo USB Boot không?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Không khuyến nghị cho USB Boot đa năng vì phần lớn firmware BIOS/UEFI không hỗ trợ khởi động trực tiếp từ phân vùng exFAT."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Preconnect & Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-dark: #091e3a;
+            --brand-primary: #0052cc;
+            --surface-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Khóa tràn ngang trên mobile mà vẫn giữ hoạt động sticky-top */
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-main);
+            line-height: 1.75;
+            background-color: #ffffff;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        code {
+            word-break: break-word;
+        }
+
+        section, h2[id], h3[id] {
+            scroll-margin-top: 84px;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: rgba(9, 30, 58, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .nav-link {
+            color: #e2e8f0;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus,
+        .navbar-custom .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Article Hero Header */
+        .article-hero {
+            background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
+            color: #ffffff;
+            padding: 56px 0 48px;
+        }
+
+        .breadcrumb-custom .breadcrumb-item,
+        .breadcrumb-custom .breadcrumb-item a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-custom .breadcrumb-item a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-custom .breadcrumb-item.active {
+            color: #93c5fd;
+        }
+
+        .breadcrumb-custom .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        /* Article Layout & Cards */
+        .toc-box {
+            background-color: var(--surface-light);
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--brand-primary);
+            border-radius: 0.85rem;
+            padding: 1.25rem 1.35rem;
+            margin-bottom: 2rem;
+        }
+
+        .toc-box a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .toc-box a:hover {
+            color: var(--brand-primary);
+            text-decoration: underline;
+        }
+
+        .article-h2 {
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-top: 2.25rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .compare-card {
+            background-color: var(--surface-light);
+            border: 1px solid #e2e8f0;
+            border-radius: 0.9rem;
+            padding: 1.35rem;
+            height: 100%;
+        }
+
+        .callout-warning {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            color: #78350f;
+            margin: 1.5rem 0;
+        }
+
+        .callout-info {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid var(--brand-primary);
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            color: #1e3a8a;
+            margin: 1.5rem 0;
+        }
+
+        /* Sidebar Widget */
+        .sidebar-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.4rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(9, 30, 58, 0.04);
+        }
+
+        .sidebar-cta {
+            background: linear-gradient(135deg, #091e3a 0%, #0052cc 100%);
+            color: #ffffff;
+            border: none;
+        }
+
+        /* Table */
+        .table-custom thead {
+            background-color: var(--brand-dark);
+            color: #ffffff;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem !important;
+            overflow: hidden;
+            margin-bottom: 0.85rem;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #ffffff;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--brand-primary);
+            background-color: #f8fafc;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
+                <i class="bi bi-usb-drive-fill text-info" aria-hidden="true"></i>
+                <span>USB HDD BOOT</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#about">Giới thiệu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#features">Tính năng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#quick-guide">Hướng dẫn nhanh</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#faq">Hỏi đáp</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" title="Xem hướng dẫn tạo và sử dụng USB HDD BOOT">Hướng dẫn</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" title="Tải về phần mềm USB HDD BOOT bản mới nhất">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Tải về
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="article-hero">
+        <div class="container">
+            <nav aria-label="Breadcrumb" class="mb-3">
+                <ol class="breadcrumb breadcrumb-custom mb-0">
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Định dạng USB FAT32 hay NTFS</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold mb-3">Nên định dạng USB FAT32 hay NTFS để chạy Boot UEFI và Legacy?</h1>
+            <p class="lead text-light opacity-90 mb-3" style="max-width: 820px;">
+                Phân tích đặc điểm của FAT32, NTFS và exFAT khi tạo USB khởi động, cùng cách xử lý file ISO bộ cài Windows lớn hơn 4GB trên <strong>USB HDD BOOT</strong>.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 small text-light opacity-75">
+                <span><i class="bi bi-person-circle me-1" aria-hidden="true"></i> Tác giả: <strong rel="author">Hoàng Đợi</strong></span>
+                <span aria-hidden="true">•</span>
+                <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Cập nhật: <time datetime="2026-11-28">28/11/2026</time></span>
+                <span aria-hidden="true">•</span>
+                <span><i class="bi bi-cpu-fill me-1" aria-hidden="true"></i> Chuyên mục: Kiến thức kỹ thuật</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Cột nội dung bài viết -->
+                <article class="col-lg-8 min-w-0">
+                    <p class="fs-5 text-secondary">
+                        Khi tạo USB cứu hộ và cài đặt hệ điều hành, việc chọn định dạng <strong>FAT32</strong> hay <strong>NTFS</strong> ảnh hưởng trực tiếp đến khả năng nhận boot trên các chuẩn <strong>UEFI</strong> và <strong>Legacy</strong> cũng như cách lưu trữ tệp dung lượng lớn.
+                    </p>
+
+                    <!-- Mục lục nhanh -->
+                    <nav class="toc-box" aria-label="Mục lục bài viết">
+                        <div class="fw-bold text-dark mb-2"><i class="bi bi-list-ul text-primary me-2" aria-hidden="true"></i>Nội dung chính trong bài:</div>
+                        <ol class="mb-0 ps-3">
+                            <li class="mb-1"><a href="#so-sanh-fat32-ntfs">So sánh FAT32, NTFS và exFAT khi làm USB Boot</a></li>
+                            <li class="mb-1"><a href="#nghich-ly-4gb">Giới hạn 4GB của FAT32 với file ISO bộ cài Windows</a></li>
+                            <li class="mb-1"><a href="#giai-phap-usb-hdd-boot">Xử lý file ISO Windows lớn hơn 4GB trên USB HDD BOOT</a></li>
+                            <li><a href="#faq-dinh-dang">Câu hỏi thường gặp về định dạng USB cứu hộ</a></li>
+                        </ol>
+                    </nav>
+
+                    <!-- Ảnh minh họa chính của bài viết -->
+                    <figure class="my-4 text-center">
+                        <img src="https://usbhddboot.github.io/assets/images/huong-dan-su-dung-usb-hdd-boot-thumbnailnen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-lega.webp"
+                             alt="So sánh định dạng USB FAT32 và NTFS khi chạy Boot UEFI và Legacy trên phần mềm USB HDD BOOT"
+                             width="1200"
+                             height="675"
+                             fetchpriority="high"
+                             decoding="async"
+                             class="img-fluid rounded-3 border shadow-sm">
+                        <figcaption class="figure-caption mt-2 text-muted small">
+                            So sánh chuẩn định dạng USB FAT32 và NTFS cho chế độ khởi động UEFI và Legacy trên USB HDD BOOT
+                        </figcaption>
+                    </figure>
+
+                    <!-- Mục 1 -->
+                    <section id="so-sanh-fat32-ntfs">
+                        <h2 class="article-h2 h3">1. So sánh FAT32, NTFS và exFAT khi làm USB Boot</h2>
+
+                        <div class="row g-3 my-3">
+                            <div class="col-md-6">
+                                <div class="compare-card">
+                                    <h3 class="h5 fw-bold text-primary mb-2"><i class="bi bi-check2-square me-2" aria-hidden="true"></i>Chuẩn FAT32</h3>
+                                    <p class="small text-muted mb-2"><strong>Khả năng khởi động:</strong> Tương thích rộng với cả chuẩn <strong>UEFI</strong> và <strong>Legacy</strong> trên nhiều dòng máy.</p>
+                                    <p class="small text-muted mb-0"><strong>Giới hạn tệp đơn:</strong> Tối đa <strong>4GB</strong> trên mỗi tệp. Nếu chép thẳng tệp <code>.ISO</code> bộ cài Windows vượt quá 4GB khi không có công cụ chia nhỏ sẽ gặp lỗi giới hạn kích thước tệp.</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="compare-card">
+                                    <h3 class="h5 fw-bold text-success mb-2"><i class="bi bi-hdd-stack me-2" aria-hidden="true"></i>Chuẩn NTFS</h3>
+                                    <p class="small text-muted mb-2"><strong>Lưu trữ tệp lớn:</strong> Lưu được tệp đơn lớn hơn 4GB mà không cần chia nhỏ tệp.</p>
+                                    <p class="small text-muted mb-0"><strong>Lưu ý khởi động UEFI:</strong> Một số firmware UEFI không đọc trực tiếp phân vùng NTFS đơn lẻ, có thể gây lỗi <a href="https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html" class="fw-semibold text-decoration-none">máy tính không nhận USB Boot</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive my-4">
+                            <table class="table table-bordered table-custom align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Tiêu chí kỹ thuật</th>
+                                        <th scope="col">FAT32</th>
+                                        <th scope="col">NTFS</th>
+                                        <th scope="col">exFAT</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Khởi động chuẩn UEFI</strong></td>
+                                        <td><span class="badge bg-success">Tương thích rộng</span></td>
+                                        <td><span class="badge bg-warning text-dark">Tùy firmware hỗ trợ</span></td>
+                                        <td><span class="badge bg-danger">Ít hỗ trợ boot</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Khởi động chuẩn Legacy</strong></td>
+                                        <td><span class="badge bg-success">Hỗ trợ</span></td>
+                                        <td><span class="badge bg-success">Hỗ trợ</span></td>
+                                        <td><span class="badge bg-danger">Không phù hợp</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Tệp ISO lớn hơn 4GB</strong></td>
+                                        <td><span class="badge bg-primary">Hỗ trợ khi cắt nhỏ tệp</span></td>
+                                        <td><span class="badge bg-success">Lưu trực tiếp không giới hạn</span></td>
+                                        <td><span class="badge bg-success">Lưu trực tiếp</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phân quyền &amp; cấu trúc</strong></td>
+                                        <td>Đơn giản, tương thích cao</td>
+                                        <td>Hỗ trợ phân quyền và tệp lớn</td>
+                                        <td>Tối ưu lưu trữ dữ liệu lớn</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Mục 2 -->
+                    <section id="nghich-ly-4gb">
+                        <h2 class="article-h2 h3">2. Giới hạn 4GB của FAT32 với file ISO bộ cài Windows</h2>
+                        <p>
+                            Nhiều tệp <code>.ISO</code> bộ cài đặt Windows hiện nay có kích thước lớn hơn <strong>4GB</strong>.
+                        </p>
+                        <p>
+                            Khi dùng định dạng <strong>FAT32</strong>, kích thước tệp đơn lẻ bị giới hạn ở mức 4GB; ngược lại, nếu chỉ dùng <strong>NTFS</strong> thì một số máy tính chạy UEFI có thể không hiển thị hoặc không khởi động trực tiếp từ phân vùng đó.
+                        </p>
+                    </section>
+
+                    <!-- Mục 3 -->
+                    <section id="giai-phap-usb-hdd-boot">
+                        <h2 class="article-h2 h3">3. Xử lý file ISO Windows lớn hơn 4GB trên USB HDD BOOT</h2>
+                        <p>
+                            Khi tạo USB boot với <a href="https://usbhddboot.github.io/" class="fw-semibold text-decoration-none">USB HDD BOOT</a>, bạn có thể chọn định dạng phân vùng phù hợp với nhu cầu:
+                        </p>
+                        <ul>
+                            <li class="mb-2"><strong>Tự động cắt nhỏ file ISO lớn hơn 4GB khi chọn FAT32:</strong> Khi chọn định dạng <strong>FAT32</strong>, USB HDD BOOT hỗ trợ tự động cắt nhỏ các thành phần lớn hơn 4GB của tệp <code>.ISO</code> cài đặt Windows để tích hợp lên phân vùng FAT32.</li>
+                            <li class="mb-2"><strong>Hỗ trợ định dạng NTFS:</strong> Cho phép tạo phân vùng ở định dạng <strong>NTFS</strong> nếu bạn muốn lưu tệp lớn trực tiếp và thiết bị hỗ trợ khởi động tương ứng.</li>
+                        </ul>
+
+                        <div class="callout-info">
+                            <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>
+                            <strong>Gợi ý thực hành:</strong> Chọn <strong>FAT32</strong> nếu ưu tiên khả năng khởi động trên nhiều thiết bị UEFI/Legacy và cần tích hợp tệp ISO Windows lớn hơn 4GB; chọn <strong>NTFS</strong> khi phù hợp với thiết bị và nhu cầu lưu trữ của bạn. Xem quy trình chi tiết tại <a href="https://usbhddboot.github.io/pages/huong-dan-tao-usb-boot-cai-win-uefi-legacy.html" class="fw-semibold text-decoration-none">Hướng dẫn tạo USB Boot &amp; Cài Win</a>.
+                        </div>
+
+                        <div class="callout-warning">
+                            <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
+                            <strong>Lưu ý:</strong> Quá trình tạo phân vùng khởi động sẽ xóa dữ liệu trên phân vùng được chọn; hãy sao lưu dữ liệu quan trọng trước khi thực hiện.
+                        </div>
+                    </section>
+
+                    <!-- Mục 4: FAQ -->
+                    <section id="faq-dinh-dang">
+                        <h2 class="article-h2 h3">4. Câu hỏi thường gặp về định dạng USB cứu hộ</h2>
+                        <div class="accordion mt-3" id="formatFaqAccordion">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="fFaqH1">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fFaqC1" aria-expanded="true" aria-controls="fFaqC1">
+                                        1. Chọn FAT32 khi tạo boot thì file ISO Windows lớn hơn 4GB có thêm được không?
+                                    </button>
+                                </h3>
+                                <div id="fFaqC1" class="accordion-collapse collapse show" aria-labelledby="fFaqH1" data-bs-parent="#formatFaqAccordion">
+                                    <div class="accordion-body">Có. Khi chọn định dạng FAT32 và tích hợp bộ cài Windows qua <strong>USB HDD BOOT</strong>, phần mềm tự động cắt nhỏ các thành phần vượt ngưỡng 4GB để thêm vào USB FAT32.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="fFaqH2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fFaqC2" aria-expanded="false" aria-controls="fFaqC2">
+                                        2. Có thể lưu thêm tài liệu cá nhân trên USB đã tạo boot không?
+                                    </button>
+                                </h3>
+                                <div id="fFaqC2" class="accordion-collapse collapse" aria-labelledby="fFaqH2" data-bs-parent="#formatFaqAccordion">
+                                    <div class="accordion-body">Được. Bạn có thể tạo thư mục riêng trên phân vùng dữ liệu của USB để lưu tài liệu, tránh xóa hoặc đổi tên các thư mục hệ thống của USB HDD BOOT.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="fFaqH3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fFaqC3" aria-expanded="false" aria-controls="fFaqC3">
+                                        3. Ổ cứng di động gắn ngoài có sử dụng được với USB HDD BOOT không?
+                                    </button>
+                                </h3>
+                                <div id="fFaqC3" class="accordion-collapse collapse" aria-labelledby="fFaqH3" data-bs-parent="#formatFaqAccordion">
+                                    <div class="accordion-body">Có. Bạn có thể tạo phân vùng khởi động và tích hợp công cụ cứu hộ hoặc bộ cài Windows trên USB hoặc ổ cứng di động phù hợp.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </article>
+
+                <!-- Cột Sidebar -->
+                <aside class="col-lg-4 min-w-0">
+                    <div class="sticky-top" style="top: 92px;">
+                        <!-- Box Download CTA -->
+                        <div class="sidebar-card sidebar-cta text-center">
+                            <div class="display-6 mb-2"><i class="bi bi-usb-symbol" aria-hidden="true"></i></div>
+                            <h2 class="h5 fw-bold mb-2">Tải USB HDD BOOT Miễn Phí</h2>
+                            <p class="small text-light opacity-90 mb-3">
+                                Hỗ trợ FAT32 (tự động cắt file ISO lớn hơn 4GB) và NTFS chuẩn UEFI/Legacy.
+                            </p>
+                            <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-light fw-bold w-100 text-dark">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i> Tải bản mới nhất
+                            </a>
+                        </div>
+
+                        <!-- Box Bài viết liên quan -->
+                        <div class="sidebar-card">
+                            <h2 class="h6 fw-bold text-uppercase text-primary mb-3">
+                                <i class="bi bi-journal-text me-1" aria-hidden="true"></i> Bài viết liên quan
+                            </h2>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-tao-usb-boot-cai-win-uefi-legacy.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Hướng dẫn tạo USB Boot và cài Win 10/11 từ A–Z</span>
+                                    </a>
+                                </li>
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/cach-kiem-tra-test-usb-boot-ngay-tren-windows.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>3 Cách kiểm tra USB Boot thành công ngay trên Windows</span>
+                                    </a>
+                                </li>
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>7 Cách sửa lỗi máy tính không nhận USB Boot</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-vao-winpe-cuu-du-lieu-chuyen-mbr-sang-gpt.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Cách vào WinPE cứu dữ liệu &amp; chuyển MBR sang GPT</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
+                <a href="https://usbhddboot.github.io/">Trang chủ</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                <span class="text-white-50" aria-hidden="true">•</span>
+                <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+            </nav>
+            <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
+            <small class="text-white-50">Công cụ tạo USB cứu hộ máy tính miễn phí chuẩn UEFI &amp; Legacy</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var navbar = document.querySelector('.navbar-custom');
+            var navbarCollapse = document.getElementById('mainNavbar');
+
+            if (navbar && navbarCollapse && window.bootstrap) {
+                var closeNavbar = function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+                    }
+                };
+
+                document.addEventListener('click', function (event) {
+                    if (!navbar.contains(event.target)) {
+                        closeNavbar();
+                    }
+                });
+
+                navbarCollapse.querySelectorAll('.nav-link, .btn').forEach(function (link) {
+                    link.addEventListener('click', closeNavbar);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
