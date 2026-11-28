@@ -1,49 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <url>
-    <loc>https://usbhddboot.github.io/</loc>
-    <lastmod>2026-11-26T19:50:00+07:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.00</priority>
-  </url>
+    <!-- Trang chủ -->
+    <url>
+        <loc>https://usbhddboot.github.io/</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
 
-  <url>
-    <loc>https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html</loc>
-    <lastmod>2026-11-26T19:43:00+07:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
-  </url>
+    <!-- Trang tải về & hướng dẫn cốt lõi -->
+    <url>
+        <loc>https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
 
-  <url>
-    <loc>https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html</loc>
-    <lastmod>2026-11-26T19:50:00+07:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
+    <url>
+        <loc>https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
 
-  <url>
-    <loc>https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html</loc>
-    <lastmod>2026-11-26T19:50:00+07:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
+    <!-- Nhóm hướng dẫn tạo Boot, định dạng & ổ cứng di động -->
+    <url>
+        <loc>https://usbhddboot.github.io/pages/huong-dan-tao-usb-boot-cai-win-uefi-legacy.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
 
-  <url>
-    <loc>https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html</loc>
-    <lastmod>2026-11-26T19:37:00+07:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
+    <url>
+        <loc>https://usbhddboot.github.io/pages/nen-dinh-dang-usb-fat32-hay-ntfs-de-boot-uefi-legacy.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
 
-  <url>
-    <loc>https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html</loc>
-    <lastmod>2026-11-26T19:41:00+07:00</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.40</priority>
-  </url>
+    <url>
+        <loc>https://usbhddboot.github.io/pages/tao-boot-tren-o-cung-di-dong-hdd-ssd-box-khong-mat-du-lieu.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <url>
+        <loc>https://usbhddboot.github.io/pages/tich-hop-nhieu-bo-cai-windows-vao-1-usb-boot.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <url>
+        <loc>https://usbhddboot.github.io/pages/cach-xoa-usb-boot-format-usb-ve-dung-luong-goc.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <!-- Nhóm hướng dẫn WinPE, gói cứu hộ & sửa lỗi -->
+    <url>
+        <loc>https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <url>
+        <loc>https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <url>
+        <loc>https://usbhddboot.github.io/pages/huong-dan-vao-winpe-cuu-du-lieu-chuyen-mbr-sang-gpt.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <url>
+        <loc>https://usbhddboot.github.io/pages/sua-loi-khoi-dong-windows-fix-boot-bcd-bang-usb-boot.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <url>
+        <loc>https://usbhddboot.github.io/pages/cach-kiem-tra-test-usb-boot-ngay-tren-windows.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <url>
+        <loc>https://usbhddboot.github.io/pages/sua-loi-may-tinh-khong-nhan-usb-boot.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <url>
+        <loc>https://usbhddboot.github.io/pages/cach-xoa-mat-khau-dang-nhap-windows-10-11-bang-usb-boot.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
+
+    <!-- Chính sách -->
+    <url>
+        <loc>https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html</loc>
+        <lastmod>2026-11-28</lastmod>
+    </url>
 
 </urlset>
