@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn chi tiết sao lưu &amp; bung file Ghost (.GHO), Acronis (.TIB) trong WinPE | USB HDD BOOT</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Hướng dẫn từng bước chi tiết cách sao lưu (Backup) và bung file ảnh Windows bằng Acronis True Image (.TIB/.TIBX) và Norton Ghost (.GHO) chuẩn UEFI/GPT &amp; Legacy/MBR trong WinPE của USB HDD BOOT.">
+    <meta name="keywords" content="bung file ghost trong winpe, sao lưu acronis true image tib, tạo file ghost windows 10 11, bung ghost chuẩn uefi gpt, nạp boot efi sau khi bung ghost, cứu hộ máy tính winpe, USB HDD BOOT, Hoàng Đợi">
+    <meta name="author" content="Hoàng Đợi">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#091e3a">
+    <link rel="canonical" href="https://usbhddboot.github.io/pages/huong-dan-sao-luu-bung-file-ghost-acronis-trong-winpe.html" />
+    <link rel="icon" href="https://usbhddboot.github.io/assets/images/favicon.ico" type="image/x-icon">
+
+    <!-- Open Graph Meta (Facebook, Zalo) -->
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="USB HDD BOOT">
+    <meta property="og:title" content="Hướng dẫn chi tiết sao lưu &amp; bung file Ghost (.GHO), Acronis (.TIB) trong WinPE">
+    <meta property="og:description" content="Hướng dẫn từng bước từ khâu nhận diện phân vùng EFI/Windows, sao lưu nguyên bản hệ điều hành, bung ảnh khôi phục và nạp lại boot chuẩn UEFI/Legacy trong WinPE.">
+    <meta property="og:image" content="https://usbhddboot.github.io/assets/images/huong-dan-sao-luu-bung-file-ghost-acronis-trong-winpe.webp">
+    <meta property="og:image:alt" content="Hướng dẫn chi tiết sao lưu và bung file Ghost Acronis True Image trong WinPE bằng USB HDD BOOT">
+    <meta property="og:url" content="https://usbhddboot.github.io/pages/huong-dan-sao-luu-bung-file-ghost-acronis-trong-winpe.webp">
+    <meta property="article:author" content="Hoàng Đợi">
+    <meta property="article:published_time" content="2026-12-02T05:10:00+07:00">
+    <meta property="article:modified_time" content="2026-12-02T05:12:00+07:00">
+
+    <!-- Twitter Card Meta -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@usbhddboot">
+    <meta name="twitter:title" content="Hướng dẫn chi tiết sao lưu &amp; bung file Ghost (.GHO), Acronis (.TIB) trong WinPE">
+    <meta name="twitter:description" content="Hướng dẫn từng bước từ khâu nhận diện phân vùng EFI/Windows, sao lưu nguyên bản hệ điều hành, bung ảnh khôi phục và nạp lại boot chuẩn UEFI/Legacy trong WinPE.">
+    <meta name="twitter:image" content="https://usbhddboot.github.io/assets/images/huong-dan-sao-luu-bung-file-ghost-acronis-trong-winpe.webp">
+    <meta name="twitter:image:alt" content="Hướng dẫn chi tiết sao lưu và bung file Ghost Acronis True Image trong WinPE bằng USB HDD BOOT">
+
+    <!-- Structured Data (JSON-LD: BreadcrumbList + HowTo + FAQPage) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Trang chủ",
+              "item": "https://usbhddboot.github.io/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hướng dẫn sử dụng",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Sao lưu & bung file Ghost / Acronis trong WinPE",
+              "item": "https://usbhddboot.github.io/pages/huong-dan-sao-luu-bung-file-ghost-acronis-trong-winpe.html"
+            }
+          ]
+        },
+        {
+          "@type": "HowTo",
+          "name": "Quy trình chi tiết sao lưu và bung file ảnh hệ điều hành bằng Acronis True Image & Norton Ghost trong WinPE",
+          "description": "Hướng dẫn từng thao tác từ kiểm tra cấu trúc phân vùng EFI/GPT, tạo bản sao lưu sạch, bung file ảnh khôi phục hệ thống và nạp lại khởi động UEFI/Legacy bằng bộ công cụ trên USB HDD BOOT.",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://usbhddboot.github.io/assets/images/huong-dan-sao-luu-bung-file-ghost-acronis-trong-winpe.webp",
+            "width": 1200,
+            "height": 675
+          },
+          "totalTime": "PT10M",
+          "tool": [
+            {
+              "@type": "HowToTool",
+              "name": "USB cứu hộ tạo bằng phần mềm USB HDD BOOT"
+            },
+            {
+              "@type": "HowToTool",
+              "name": "Acronis True Image (trong Windows PE)"
+            },
+            {
+              "@type": "HowToTool",
+              "name": "Norton Ghost 11.5 / 12.0 (trong Windows PE)"
+            },
+            {
+              "@type": "HowToTool",
+              "name": "MiniTool Partition Wizard & BOOTICE (trong Windows PE)"
+            }
+          ],
+          "step": [
+            {
+              "@type": "HowToStep",
+              "position": 1,
+              "name": "Chuẩn bị hệ điều hành trước khi sao lưu và khởi động vào WinPE",
+              "text": "Dọn rác Windows Update, tắt ngủ đông (powercfg -h off), kiểm tra tắt mã hóa BitLocker, sau đó cắm USB HDD BOOT vào máy tính, nhấn phím Boot Menu (F12/F11/ESC/F9) và chọn vào Windows PE 10/11."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 2,
+              "name": "Đối chiếu chính xác phân vùng EFI, phân vùng Windows (C) và ổ dữ liệu (D)",
+              "text": "Mở MiniTool Partition Wizard trong WinPE để xem chuẩn ổ cứng (GPT hay MBR), ghi nhớ dung lượng chính xác của phân vùng EFI (~100MB-300MB) và phân vùng cài Windows (ổ C) nhằm tránh ghi đè nhầm sang ổ dữ liệu.",
+              "image": "https://usbhddboot.github.io/assets/images/huong-dan-sao-luu-bung-file-ghost-acronis-trong-winpe.webp"
+            },
+            {
+              "@type": "HowToStep",
+              "position": 3,
+              "name": "Sao lưu hoặc bung ảnh trọn gói với Acronis True Image (.TIB/.TIBX)",
+              "text": "Trong Acronis True Image, chọn Backup -> Disk and Partition Backup, tick chọn đồng thời phân vùng EFI System Partition và ổ C để lưu thành file .tib/.tibx; khi khôi phục chọn Recovery -> Recover whole disks and partitions."
+            },
+            {
+              "@type": "HowToStep",
+              "position": 4,
+              "name": "Tạo/bung file .GHO với Norton Ghost và nạp lại Boot UEFI",
+              "text": "Nếu dùng Norton Ghost (Local -> Partition -> From Image), sau khi bung file .GHO vào phân vùng ổ C trên ổ cứng GPT, mở Command Prompt chạy lệnh bcdboot C:\\Windows /s S: /f UEFI hoặc dùng BOOTICE để nạp lại tệp khởi động vào phân vùng EFI."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Nên dùng Acronis True Image (.TIB) hay Norton Ghost (.GHO) cho máy tính Windows 10/11 chuẩn UEFI?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bạn nên ưu tiên sử dụng Acronis True Image (.TIB/.TIBX). Acronis hỗ trợ sao lưu và khôi phục trọn vẹn cả phân vùng hệ điều hành (C) lẫn phân vùng khởi động ẩn EFI System Partition (ESP) trên ổ cứng NVMe/GPT mà không cần nạp lại boot thủ công sau khi bung."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Tại sao bung file Ghost (.GHO) xong khởi động lại máy lại báo lỗi 'Operating System not found' hoặc màn hình xanh 0xc000000e?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Norton Ghost chỉ sao lưu và bung duy nhất một phân vùng ổ C mà không bao gồm phân vùng khởi động ẩn (EFI trên GPT hoặc System Reserved trên MBR). Sau khi bung file .GHO xong, bạn chỉ cần mở Command Prompt trong WinPE và chạy lệnh bcdboot C:\\Windows /s S: /f UEFI (với S: là ký tự phân vùng EFI) là máy sẽ vào Windows bình thường."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Tại sao khi tạo bản sao lưu Acronis hoặc Ghost trong WinPE lại báo lỗi khóa phân vùng BitLocker?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Windows 11 trên nhiều dòng laptop mới tự động bật tính năng Device Encryption (BitLocker) làm mã hóa ổ C. Khi vào WinPE, phân vùng này sẽ hiện biểu tượng ổ khóa vàng và không thể nén ảnh bình thường. Bạn cần vào Windows thật, vào Settings -> Privacy & security -> Device encryption để tắt (Turn off) và chờ giải mã xong trước khi vào WinPE sao lưu."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Preconnect & Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-dark: #091e3a;
+            --brand-primary: #0052cc;
+            --surface-light: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Khóa tràn ngang trên mobile mà vẫn giữ hoạt động sticky-top */
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--text-main);
+            line-height: 1.75;
+            background-color: #ffffff;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        code {
+            word-break: break-word;
+        }
+
+        section, h2[id], h3[id] {
+            scroll-margin-top: 84px;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: rgba(9, 30, 58, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-custom .nav-link {
+            color: #e2e8f0;
+            font-weight: 500;
+            padding: 0.5rem 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus,
+        .navbar-custom .nav-link.active {
+            color: #ffffff;
+        }
+
+        /* Article Hero Header */
+        .article-hero {
+            background: linear-gradient(135deg, #091e3a 0%, #0d3b66 55%, #0052cc 100%);
+            color: #ffffff;
+            padding: 56px 0 48px;
+        }
+
+        .breadcrumb-custom .breadcrumb-item,
+        .breadcrumb-custom .breadcrumb-item a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb-custom .breadcrumb-item a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .breadcrumb-custom .breadcrumb-item.active {
+            color: #93c5fd;
+        }
+
+        .breadcrumb-custom .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        /* Article Layout & Cards */
+        .toc-box {
+            background-color: var(--surface-light);
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid var(--brand-primary);
+            border-radius: 0.85rem;
+            padding: 1.25rem 1.35rem;
+            margin-bottom: 2rem;
+        }
+
+        .toc-box a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .toc-box a:hover {
+            color: var(--brand-primary);
+            text-decoration: underline;
+        }
+
+        .article-h2 {
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-top: 2.35rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .article-h3 {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 1.6rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .guide-step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            padding: 1.1rem 1.15rem;
+            background-color: var(--surface-light);
+            border: 1px solid #e2e8f0;
+            border-radius: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .guide-step-item > div {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .guide-step-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--brand-primary);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .path-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0f172a;
+            background-color: #e2e8f0;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.35rem;
+        }
+
+        /* Terminal / Command Box */
+        .cmd-box {
+            background-color: #0f172a;
+            color: #f8fafc;
+            border-radius: 0.85rem;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0 1.5rem;
+            border: 1px solid #1e293b;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.86rem;
+            line-height: 1.65;
+            overflow-x: auto;
+        }
+
+        .cmd-box .cmd-comment {
+            color: #94a3b8;
+        }
+
+        .cmd-box .cmd-highlight {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .callout-warning {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            color: #78350f;
+            margin: 1.5rem 0;
+        }
+
+        .callout-info {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 4px solid var(--brand-primary);
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            color: #1e3a8a;
+            margin: 1.5rem 0;
+        }
+
+        .callout-danger {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+            border-left: 4px solid #dc2626;
+            border-radius: 0.75rem;
+            padding: 1.1rem 1.25rem;
+            color: #7f1d1d;
+            margin: 1.5rem 0;
+        }
+
+        /* Sidebar Widget */
+        .sidebar-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 1.4rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(9, 30, 58, 0.04);
+        }
+
+        .sidebar-cta {
+            background: linear-gradient(135deg, #091e3a 0%, #0052cc 100%);
+            color: #ffffff;
+            border: none;
+        }
+
+        /* Table */
+        .table-custom thead {
+            background-color: var(--brand-dark);
+            color: #ffffff;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem !important;
+            overflow: hidden;
+            margin-bottom: 0.85rem;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            color: var(--text-main);
+            background-color: #ffffff;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--brand-primary);
+            background-color: #f8fafc;
+            box-shadow: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--brand-dark);
+            color: #e2e8f0;
+            padding: 2.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Thanh điều hướng -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top" aria-label="Điều hướng chính">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="https://usbhddboot.github.io/" title="Trang chủ USB HDD BOOT">
+                <i class="bi bi-usb-drive-fill text-info" aria-hidden="true"></i>
+                <span>USB HDD BOOT</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#about">Giới thiệu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#features">Tính năng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#quick-guide">Hướng dẫn nhanh</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://usbhddboot.github.io/#faq">Hỏi đáp</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html" title="Xem hướng dẫn tạo và sử dụng USB HDD BOOT">Hướng dẫn</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-light btn-sm fw-bold px-3 py-2 text-dark" href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" title="Tải về phần mềm USB HDD BOOT bản mới nhất">
+                            <i class="bi bi-download me-1" aria-hidden="true"></i> Tải về
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Article Header -->
+    <header class="article-hero">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb breadcrumb-custom mb-0">
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Sao lưu &amp; bung file Ghost / Acronis trong WinPE</li>
+                </ol>
+            </nav>
+            <h1 class="display-6 fw-bold mb-3">Hướng dẫn chi tiết sao lưu &amp; bung file Ghost (.GHO), Acronis (.TIB) trong WinPE</h1>
+            <p class="lead text-light opacity-90 mb-3" style="max-width: 820px;">
+                Quy trình thực chiến từ khâu chuẩn bị phân vùng, tạo bản sao lưu nguyên bản đến khôi phục toàn bộ Windows, phần mềm và driver chỉ trong 5 phút bằng <strong>USB HDD BOOT</strong>.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 small text-light opacity-75">
+                <span><i class="bi bi-person-circle me-1" aria-hidden="true"></i> Tác giả: <strong>Hoàng Đợi</strong></span>
+                <span>•</span>
+                <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i> Cập nhật: 02/12/2026</span>
+                <span>•</span>
+                <span><i class="bi bi-shield-check me-1" aria-hidden="true"></i> Chuyên mục: Sao lưu &amp; Phục hồi</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Cột nội dung bài viết -->
+                <article class="col-lg-8 min-w-0">
+                    <p class="fs-5 text-secondary">
+                        Khi hệ điều hành gặp lỗi màn hình xanh, nhiễm mã độc hoặc chạy chậm sau thời gian dài sử dụng, việc cài lại Windows từ đầu cùng hàng loạt phần mềm văn phòng, đồ họa và driver thường tiêu tốn từ 1 đến 2 giờ. Nếu bạn đã tạo sẵn một bản sao lưu (System Image) ngay lúc máy vừa cài mới hoàn chỉnh, bạn chỉ cần khởi động vào <strong>Windows PE</strong> của <strong>USB HDD BOOT</strong> và bung lại file ảnh để đưa máy tính trở về trạng thái mượt mà ban đầu chỉ sau 5–7 phút.
+                    </p>
+
+                    <!-- Mục lục nhanh -->
+                    <div class="toc-box">
+                        <div class="fw-bold text-dark mb-2"><i class="bi bi-list-ul text-primary me-2" aria-hidden="true"></i>Nội dung chi tiết trong bài:</div>
+                        <ol class="mb-0 ps-3">
+                            <li class="mb-1"><a href="#chuan-bi-va-nhan-dien-phan-vung">Bước chuẩn bị bắt buộc &amp; cách nhận diện chính xác phân vùng trong WinPE</a></li>
+                            <li class="mb-1"><a href="#so-sanh-acronis-ghost">So sánh Acronis True Image (.TIB) và Norton Ghost (.GHO): Nên dùng loại nào?</a></li>
+                            <li class="mb-1"><a href="#huong-dan-acronis-winpe">Quy trình chi tiết sao lưu &amp; bung file bằng Acronis True Image (Chuẩn UEFI/GPT)</a></li>
+                            <li class="mb-1"><a href="#huong-dan-norton-ghost">Quy trình chi tiết tạo &amp; bung file .GHO bằng Norton Ghost (Chuẩn Legacy/MBR)</a></li>
+                            <li class="mb-1"><a href="#nap-boot-sau-khi-bung-gho">Cách nạp lại Boot Windows khi bung file .GHO trên ổ cứng GPT</a></li>
+                            <li><a href="#faq-ghost-acronis">Câu hỏi thường gặp &amp; xử lý lỗi khi sao lưu/bung ảnh</a></li>
+                        </ol>
+                    </div>
+
+                    <figure class="my-4 text-center">
+                        <img src="https://usbhddboot.github.io/assets/images/huong-dan-sao-luu-bung-file-ghost-acronis-trong-winpe.webp"
+                             alt="Hướng dẫn chi tiết sao lưu và bung file Ghost Acronis True Image chuẩn UEFI và Legacy trong WinPE của USB HDD BOOT"
+                             width="1200"
+                             height="675"
+                             loading="lazy"
+                             decoding="async"
+                             class="img-fluid rounded-3 border shadow-sm">
+                        <figcaption class="figure-caption mt-2 text-muted small">
+                            Sao lưu và khôi phục trọn vẹn hệ điều hành Windows 10/11 bằng Acronis True Image và Norton Ghost trong WinPE
+                        </figcaption>
+                    </figure>
+
+                    <!-- Mục 1 -->
+                    <h2 id="chuan-bi-va-nhan-dien-phan-vung" class="article-h2 h3">1. Bước chuẩn bị bắt buộc &amp; cách nhận diện chính xác phân vùng trong WinPE</h2>
+                    <p>
+                        Trước khi khởi động vào môi trường cứu hộ, bạn cần thực hiện 3 kiểm tra nhỏ ngay trên Windows hiện tại (nếu máy vẫn còn vào được Windows) để file sao lưu gọn nhẹ và không bị lỗi khóa phân vùng:
+                    </p>
+                    <ul>
+                        <li class="mb-2"><strong>Tắt mã hóa BitLocker / Device Encryption:</strong> Nhiều laptop Windows 11 tự động bật mã hóa ổ C. Khi vào WinPE, phân vùng này sẽ hiển thị biểu tượng ổ khóa vàng khiến Acronis/Ghost không thể nén dữ liệu chuẩn xác. Hãy vào <em>Settings -&gt; Privacy &amp; security -&gt; Device encryption</em> (hoặc Control Panel -&gt; BitLocker) và nhấn <strong>Turn off</strong> trước khi tạo ảnh.</li>
+                        <li class="mb-2"><strong>Giảm dung lượng file ảnh từ 5GB–12GB:</strong> Mở Command Prompt (Admin) và chạy lệnh <span class="path-badge">powercfg -h off</span> để xóa tệp ngủ đông <code>hiberfil.sys</code>, đồng thời chạy <em>Disk Cleanup</em> để dọn tệp tạm Windows Update cũ.</li>
+                        <li class="mb-2"><strong>Vào Windows PE của USB HDD BOOT:</strong> Cắm USB đã tạo bằng <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="fw-semibold text-decoration-none">USB HDD BOOT</a>, bật máy và bấm phím tắt mở <strong>Boot Menu</strong> (<kbd>F12</kbd>, <kbd>F11</kbd>, <kbd>ESC</kbd> hoặc <kbd>F9</kbd>), chọn vào <strong>Windows PE 10/11 (x64)</strong>.</li>
+                    </ul>
+
+                    <div class="callout-danger">
+                        <i class="bi bi-shield-exclamation me-2" aria-hidden="true"></i>
+                        <strong>Quy tắc sống còn khi vào WinPE — Đối chiếu cấu trúc phân vùng trước khi thao tác:</strong><br>
+                        Trong WinPE, hệ thống tự cấp phát lại ký tự ổ đĩa nên <strong>ổ C thật có thể biến thành ổ D hoặc ổ E</strong>. Bạn hãy mở phần mềm <strong>MiniTool Partition Wizard</strong> trên Desktop WinPE để đối chiếu đúng bảng cấu trúc dưới đây theo dung lượng và định dạng:
+                    </div>
+
+                    <div class="table-responsive my-3">
+                        <table class="table table-bordered table-custom align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 26%;">Tên phân vùng</th>
+                                    <th style="width: 24%;">Dung lượng &amp; Định dạng</th>
+                                    <th style="width: 50%;">Vai trò &amp; Lưu ý khi sao lưu / bung ảnh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>EFI System Partition (ESP)</strong><br><span class="small text-muted">(Trên ổ cứng GPT/UEFI)</span></td>
+                                    <td>100 MB – 300 MB<br><code>FAT32</code></td>
+                                    <td>Chứa bộ nạp khởi động Windows (<code>bootmgfw.efi</code>). <strong>Bắt buộc phải tick chọn kèm ổ C</strong> khi sao lưu/bung bằng Acronis.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Microsoft Reserved (MSR)</strong></td>
+                                    <td>16 MB – 128 MB<br><code>Unformatted / Other</code></td>
+                                    <td>Phân vùng đệm quản lý của Windows trên đĩa GPT. Có thể chọn kèm hoặc bỏ qua đều không ảnh hưởng khởi động.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phân vùng Windows (Ổ C)</strong></td>
+                                    <td>60 GB – 250 GB<br><code>NTFS</code> (có thư mục <code>Windows</code>, <code>Users</code>)</td>
+                                    <td>Phân vùng chứa hệ điều hành và phần mềm. Đây là đích đến duy nhất khi bung file ảnh khôi phục.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Phân vùng Dữ liệu (Ổ D/E)</strong></td>
+                                    <td>Phần dung lượng còn lại<br><code>NTFS</code></td>
+                                    <td>Chứa tài liệu cá nhân và nơi lưu file <code>.TIB</code> / <code>.GHO</code>. <strong>Tuyệt đối kiểm tra kỹ dung lượng để không chọn nhầm làm ổ đích.</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mục 2 -->
+                    <h2 id="so-sanh-acronis-ghost" class="article-h2 h3">2. So sánh Acronis True Image (.TIB) và Norton Ghost (.GHO)</h2>
+                    <p>
+                        Trong gói <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" class="fw-semibold text-decoration-none">Windows PE trên USB HDD BOOT</a> có sẵn cả hai công cụ này. Bảng dưới đây giúp bạn chọn đúng công cụ ngay từ đầu:
+                    </p>
+
+                    <div class="table-responsive my-4">
+                        <table class="table table-bordered table-custom align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 24%;">Tiêu chí</th>
+                                    <th style="width: 38%;">Acronis True Image (.TIB / .TIBX)</th>
+                                    <th style="width: 38%;">Norton Ghost (.GHO)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Chuẩn ổ cứng &amp; phần cứng</strong></td>
+                                    <td>Hỗ trợ hoàn hảo <strong>UEFI / GPT</strong> và ổ cứng SSD NVMe / Intel Gen 11–14.</td>
+                                    <td>Tương thích tốt nhất với máy đời cũ <strong>Legacy / MBR</strong> và ổ SATA.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Xử lý phân vùng Boot ẩn</strong></td>
+                                    <td>Gộp cả phân vùng <strong>EFI (ESP)</strong> và ổ <strong>C</strong> vào 1 file duy nhất, bung xong khởi động thẳng vào Windows.</td>
+                                    <td>Chỉ thao tác từng phân vùng lẻ (ổ C); bung trên máy UEFI phải nạp lại Boot thủ công.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tính năng nâng cao</strong></td>
+                                    <td>Hỗ trợ <em>Universal Restore</em> (tự gỡ driver cũ khi bung sang máy khác cấu hình) và sao lưu tăng trưởng.</td>
+                                    <td>Gọn nhẹ, thao tác nhanh trên các bản Ghost đa cấu hình <code>.GHO</code> có sẵn.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mục 3 -->
+                    <h2 id="huong-dan-acronis-winpe" class="article-h2 h3">3. Quy trình chi tiết sao lưu &amp; bung file bằng Acronis True Image (Chuẩn UEFI/GPT)</h2>
+
+                    <h3 class="article-h3 h5 text-primary"><i class="bi bi-cloud-upload-fill me-2" aria-hidden="true"></i>Phần A: Các bước tạo bản sao lưu hệ điều hành (Backup ra file .TIB / .TIBX)</h3>
+                    <div class="guide-step-item">
+                        <span class="guide-step-badge">1</span>
+                        <div>
+                            <strong>Mở phần mềm:</strong> Trên màn hình Desktop của WinPE, nhấp đúp biểu tượng <strong>Acronis True Image</strong> (hoặc vào <em>Start -&gt; Backup &amp; Recovery -&gt; Acronis True Image</em>).
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <span class="guide-step-badge">2</span>
+                        <div>
+                            <strong>Chọn nguồn sao lưu:</strong> Ở thanh menu bên trái chọn mục <strong>Backup</strong> -&gt; nhấn <strong>Disk and Partition Backup</strong>. Trong danh sách phân vùng hiện ra, hãy tick chọn đồng thời 2 mục:
+                            <ul class="mt-2 mb-0">
+                                <li>Phân vùng <strong>EFI System Partition</strong> (100MB – 300MB, định dạng FAT32) — hoặc <em>System Reserved</em> nếu là ổ MBR.</li>
+                                <li>Phân vùng chứa hệ điều hành Windows (<strong>ổ C</strong>, định dạng NTFS).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <span class="guide-step-badge">3</span>
+                        <div>
+                            <strong>Chọn nơi lưu tệp sao lưu:</strong> Nhấn nút <strong>Destination</strong> -&gt; chọn <strong>Browse</strong> -&gt; trỏ đến một thư mục riêng trên ổ D hoặc ổ cứng gắn ngoài (ví dụ <code>D:\Backup_Win11\</code>), đặt tên tệp viết liền không dấu như <code>Win11_Pro_2026.tib</code> rồi nhấn <strong>OK</strong>.
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <span class="guide-step-badge">4</span>
+                        <div>
+                            <strong>Tùy chỉnh mức nén &amp; bắt đầu:</strong> Bạn có thể nhấn <strong>Backup options</strong> -&gt; thẻ <em>Advanced -&gt; Compression level</em> chọn <strong>Normal</strong> (cân bằng giữa tốc độ và dung lượng) hoặc <strong>High</strong> (nén gọn nhất). Sau đó nhấn <strong>Proceed</strong> và chờ 3–7 phút đến khi hiện thông báo <em>"The operation has completed"</em>.
+                        </div>
+                    </div>
+
+                    <h3 class="article-h3 h5 text-primary"><i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>Phần B: Các bước bung bản sao lưu để khôi phục Windows (Recovery)</h3>
+                    <div class="guide-step-item">
+                        <span class="guide-step-badge">1</span>
+                        <div>
+                            <strong>Nạp tệp ảnh vào danh sách khôi phục:</strong> Mở <strong>Acronis True Image</strong> trong WinPE -&gt; chọn thẻ <strong>Recovery</strong> ở cột bên trái -&gt; nhấn <strong>Browse for backup</strong> và trỏ tới tệp <code>.tib</code> / <code>.tibx</code> đã lưu.
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <span class="guide-step-badge">2</span>
+                        <div>
+                            <strong>Chọn chế độ khôi phục phân vùng:</strong> Nhấp chuột phải vào bản sao lưu vừa hiển thị và chọn <strong>Recover</strong>. Tại màn hình <em>Recovery method</em>, chọn mục <strong>Recover whole disks and partitions</strong> -&gt; nhấn <strong>Next</strong>.
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <span class="guide-step-badge">3</span>
+                        <div>
+                            <strong>Ánh xạ từng phân vùng nguồn sang ổ cứng đích (quan trọng nhất):</strong>
+                            <ul class="mt-2 mb-0">
+                                <li>Tick chọn phân vùng <strong>EFI System Partition</strong> và phân vùng <strong>Windows (C:)</strong> trong bản sao lưu -&gt; nhấn <strong>Next</strong>.</li>
+                                <li>Tại mục <em>Settings of Partition 1 (EFI)</em>: nhấn <strong>New location</strong> và chọn đúng phân vùng <strong>EFI (FAT32 ~100–300MB)</strong> trên ổ cứng hiện tại của máy -&gt; nhấn <strong>Accept</strong>.</li>
+                                <li>Tại mục <em>Settings of Partition 2 (Windows C:)</em>: nhấn <strong>New location</strong> và chọn đúng phân vùng <strong>ổ C</strong> (đối chiếu kỹ dung lượng GB) -&gt; nhấn <strong>Accept</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="guide-step-item">
+                        <span class="guide-step-badge">4</span>
+                        <div>
+                            <strong>Xác nhận &amp; hoàn tất:</strong> Ở bước <em>Summary</em>, kiểm tra lại bảng tóm tắt các phân vùng sẽ bị ghi đè để chắc chắn ổ D dữ liệu không nằm trong danh sách. Nhấn <strong>Proceed</strong>, chờ phần mềm bung xong thì rút USB và khởi động lại máy tính.
+                        </div>
+                    </div>
+
+                    <!-- Mục 4 -->
+                    <h2 id="huong-dan-norton-ghost" class="article-h2 h3">4. Quy trình chi tiết tạo &amp; bung file .GHO bằng Norton Ghost (Chuẩn Legacy/MBR)</h2>
+                    <p>
+                        Với các bản Ghost đa cấu hình đuôi <code>.GHO</code> hoặc máy tính đời cũ chạy chuẩn <strong>Legacy / MBR</strong>, bạn mở <strong>Norton Ghost</strong> trên màn hình WinPE (lưu ý dùng chuột hoặc phím mũi tên + <kbd>Enter</kbd> để điều hướng):
+                    </p>
+
+                    <div class="row g-3 my-2">
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded-3 h-100">
+                                <h3 class="h6 fw-bold text-primary mb-2"><i class="bi bi-save2-fill me-1" aria-hidden="true"></i> Tạo file Ghost (.GHO)</h3>
+                                <ol class="small text-secondary mb-0 ps-3">
+                                    <li class="mb-1">Chọn <span class="path-badge">Local -&gt; Partition -&gt; To Image</span>.</li>
+                                    <li class="mb-1">Chọn ổ cứng vật lý chứa Windows -&gt; nhấn <strong>OK</strong>.</li>
+                                    <li class="mb-1">Chọn phân vùng <strong>ổ C</strong> (dựa vào cột <em>Size MB</em>) -&gt; nhấn <strong>OK</strong>.</li>
+                                    <li class="mb-1">Chọn ổ D/USB ở khung <em>Look in</em>, nhập tên file vào ô <em>File name</em> -&gt; nhấn <strong>Save</strong>.</li>
+                                    <li>Chọn mức nén <strong>Fast</strong> (khuyên dùng) hoặc <strong>High</strong> -&gt; chọn <strong>Yes</strong> để chạy.</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-3 bg-light border rounded-3 h-100">
+                                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-hdd-fill me-1" aria-hidden="true"></i> Bung file Ghost (.GHO)</h3>
+                                <ol class="small text-secondary mb-0 ps-3">
+                                    <li class="mb-1">Chọn <span class="path-badge">Local -&gt; Partition -&gt; From Image</span>.</li>
+                                    <li class="mb-1">Tìm và chọn tệp <code>.GHO</code> trên ổ D hoặc USB -&gt; nhấn <strong>Open</strong>.</li>
+                                    <li class="mb-1">Chọn phân vùng nguồn bên trong file ảnh -&gt; nhấn <strong>OK</strong>.</li>
+                                    <li class="mb-1">Chọn ổ cứng vật lý đích trên máy -&gt; nhấn <strong>OK</strong>.</li>
+                                    <li>Chọn <strong>chính xác phân vùng ổ C</strong> (đối chiếu dung lượng) -&gt; nhấn <strong>OK</strong> -&gt; chọn <strong>Yes</strong>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="callout-warning">
+                        <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
+                        <strong>Tránh nhầm lẫn giữa "Partition" và "Disk" trong Norton Ghost:</strong><br>
+                        Luôn chọn đúng nhánh <span class="path-badge">Local -&gt; Partition -&gt; From Image</span>. Nếu bạn chọn nhầm sang <em>Local -&gt; Disk -&gt; From Image</em>, Norton Ghost sẽ xóa sạch toàn bộ các phân vùng (bao gồm cả ổ D chứa dữ liệu) trên ổ cứng vật lý đó!
+                    </div>
+
+                    <!-- Mục 5 -->
+                    <h2 id="nap-boot-sau-khi-bung-gho" class="article-h2 h3">5. Cách nạp lại Boot Windows khi bung file .GHO trên ổ cứng GPT</h2>
+                    <p>
+                        Nếu bạn bung một tệp <code>.GHO</code> Windows 10/11 lên máy tính chạy chuẩn <strong>UEFI / GPT</strong>, quá trình bung chỉ ghi dữ liệu vào ổ C mà bỏ qua phân vùng khởi động ẩn <strong>EFI (ESP)</strong>. Do đó, <strong>trước khi khởi động lại máy</strong>, bạn hãy thực hiện ngay thao tác nạp lại tệp boot bằng Command Prompt ngay trong WinPE:
+                    </p>
+
+                    <div class="cmd-box">
+                        <div class="cmd-comment"># Bước 1: Mở Command Prompt (Admin) trong WinPE và chạy diskpart để gán ký tự S: cho phân vùng EFI</div>
+                        <div><span class="cmd-highlight">diskpart</span></div>
+                        <div><span class="cmd-highlight">list disk</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd-comment">&lt;-- Xem số thứ tự ổ cứng chứa Windows (ví dụ Disk 0)</span></div>
+                        <div><span class="cmd-highlight">select disk 0</span></div>
+                        <div><span class="cmd-highlight">list partition</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd-comment">&lt;-- Tìm phân vùng System dung lượng 100MB - 300MB (ví dụ Partition 1)</span></div>
+                        <div><span class="cmd-highlight">select partition 1</span></div>
+                        <div><span class="cmd-highlight">assign letter=S</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmd-comment">&lt;-- Gán tạm ký tự ổ S: cho phân vùng EFI</span></div>
+                        <div><span class="cmd-highlight">exit</span></div>
+                        <br>
+                        <div class="cmd-comment"># Bước 2: Nạp lại toàn bộ tệp khởi động chuẩn UEFI từ ổ Windows (giả sử là C:) sang phân vùng S:</div>
+                        <div><span class="cmd-highlight">bcdboot C:\Windows /s S: /f UEFI</span></div>
+                    </div>
+
+                    <p>
+                        Ngay khi màn hình hiển thị dòng chữ <strong><code>Boot files successfully created.</code></strong>, bạn có thể đóng cửa sổ CMD, rút USB cứu hộ và khởi động lại máy tính để vào thẳng Windows. Nếu gặp các trường hợp lỗi BCD phức tạp hơn, bạn có thể tham khảo thêm bài <a href="https://usbhddboot.github.io/pages/sua-loi-khoi-dong-windows-fix-boot-bcd-bang-usb-boot.html" class="fw-semibold text-decoration-none">Hướng dẫn sửa lỗi khởi động Windows (Fix Boot, BCD, MBR)</a>.
+                    </p>
+
+                    <!-- Mục 6: FAQ -->
+                    <h2 id="faq-ghost-acronis" class="article-h2 h3">6. Câu hỏi thường gặp &amp; xử lý lỗi khi sao lưu/bung ảnh</h2>
+                    <div class="accordion mt-3" id="backupFaqAccordion">
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="bFaqH1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#bFaqC1" aria-expanded="true" aria-controls="bFaqC1">
+                                    1. Tôi muốn lưu file .TIB hoặc .GHO vào USB đang định dạng FAT32 thì có được không?
+                                </button>
+                            </h3>
+                            <div id="bFaqC1" class="accordion-collapse collapse show" aria-labelledby="bFaqH1" data-bs-parent="#backupFaqAccordion">
+                                <div class="accordion-body">Định dạng <strong>FAT32</strong> chỉ cho phép lưu một tệp tin đơn lẻ tối đa <strong>4GB</strong>. Nếu phân vùng lưu trữ trên USB của bạn là FAT32, bạn cần bật tính năng chia nhỏ file trong <em>Acronis (Backup options -&gt; Backup splitting -&gt; Fixed size 3900 MB)</em> hoặc thêm tham số <code>-split=3900</code> khi chạy Norton Ghost. Tốt nhất bạn nên định dạng phân vùng dữ liệu của USB ở chuẩn <strong>NTFS</strong> để lưu nguyên một file duy nhất.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="bFaqH2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bFaqC2" aria-expanded="false" aria-controls="bFaqC2">
+                                    2. Tại sao bung xong bản Ghost/Acronis thì khởi động vào Windows bị màn hình xanh INACCESSIBLE_BOOT_DEVICE?
+                                </button>
+                            </h3>
+                            <div id="bFaqC2" class="accordion-collapse collapse" aria-labelledby="bFaqH2" data-bs-parent="#backupFaqAccordion">
+                                <div class="accordion-body">Lỗi này xảy ra khi bản sao lưu được tạo từ một máy tính đang chạy chế độ ổ cứng <strong>AHCI</strong> nhưng máy đích lại đang bật <strong>Intel VMD / RAID</strong> trong BIOS (hoặc ngược lại). Bạn chỉ cần khởi động lại vào BIOS, chuyển chế độ <em>SATA/Storage Controller</em> về đúng chuẩn <strong>AHCI</strong> (hoặc nạp driver VMD trong WinPE bằng DISM) là Windows sẽ khởi động bình thường.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h3 class="accordion-header" id="bFaqH3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#bFaqC3" aria-expanded="false" aria-controls="bFaqC3">
+                                    3. Có cách nào bung file .TIB hoặc .GHO ngay trên Windows mà không cần cắm USB cứu hộ không?
+                                </button>
+                            </h3>
+                            <div id="bFaqC3" class="accordion-collapse collapse" aria-labelledby="bFaqH3" data-bs-parent="#backupFaqAccordion">
+                                <div class="accordion-body">Không thể bung ảnh trực tiếp lên phân vùng ổ C đang chạy Windows. Tuy nhiên, nếu không có sẵn USB, bạn hoàn toàn có thể dùng tính năng <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html#buoc-3" class="fw-semibold text-decoration-none">Tạo menu boot cho Windows của USB HDD BOOT</a> để tích hợp thẳng WinPE vào ổ cứng, sau đó khởi động lại vào WinPE trên ổ cứng để thực hiện sao lưu hoặc bung ảnh bình thường.</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Cột Sidebar -->
+                <aside class="col-lg-4 min-w-0">
+                    <div class="sticky-top" style="top: 92px;">
+                        <!-- Box Download CTA -->
+                        <div class="sidebar-card sidebar-cta text-center">
+                            <div class="display-6 mb-2"><i class="bi bi-usb-symbol" aria-hidden="true"></i></div>
+                            <h2 class="h5 fw-bold mb-2">Tải USB HDD BOOT Miễn Phí</h2>
+                            <p class="small text-light opacity-90 mb-3">
+                                Tích hợp sẵn Windows PE, Acronis True Image, Norton Ghost và bộ công cụ cứu hộ toàn diện.
+                            </p>
+                            <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html" class="btn btn-light fw-bold w-100 text-dark">
+                                <i class="bi bi-download me-1" aria-hidden="true"></i> Tải bản mới nhất
+                            </a>
+                        </div>
+
+                        <!-- Box Bài viết liên quan -->
+                        <div class="sidebar-card">
+                            <h2 class="h6 fw-bold text-uppercase text-primary mb-3">
+                                <i class="bi bi-journal-text me-1" aria-hidden="true"></i> Bài viết liên quan
+                            </h2>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-vao-winpe-cuu-du-lieu-chuyen-mbr-sang-gpt.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Hướng dẫn vào WinPE cứu dữ liệu &amp; chuyển MBR sang GPT</span>
+                                    </a>
+                                </li>
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/sua-loi-khoi-dong-windows-fix-boot-bcd-bang-usb-boot.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Cách sửa lỗi khởi động Windows (Fix Boot, BCD, MBR)</span>
+                                    </a>
+                                </li>
+                                <li class="mb-2 pb-2 border-bottom">
+                                    <a href="https://usbhddboot.github.io/pages/tao-bo-cai-windows-tu-dong-autounattend-xml.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Cách tạo bộ cài Windows tự động (autounattend.xml) &amp; mẹo cài Win</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html" class="text-decoration-none text-dark fw-medium d-flex align-items-start gap-2">
+                                        <i class="bi bi-chevron-right text-primary mt-1 small" aria-hidden="true"></i>
+                                        <span>Hướng dẫn thêm Windows PE vào USB HDD BOOT</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <nav class="mb-3 d-flex flex-wrap justify-content-center gap-2 gap-md-3 small" aria-label="Điều hướng chân trang">
+                <a href="https://usbhddboot.github.io/">Trang chủ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/tai-ve-usb-hdd-boot.html">Tải về</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-su-dung-usb-hdd-boot.html">Hướng dẫn sử dụng</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-winpe-vao-usb-hdd-boot.html">Thêm Windows PE</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/huong-dan-them-goi-ung-dung-cuu-ho-may-tinh-vao-usb-boot.html">Thêm gói cứu hộ</a>
+                <span class="text-white-50">•</span>
+                <a href="https://usbhddboot.github.io/pages/chinh-sach-bao-mat.html">Chính sách bảo mật</a>
+            </nav>
+            <p class="mb-1 fw-medium">© 2026 USB HDD BOOT - Phát triển bởi Hoàng Đợi</p>
+            <small class="text-white-50">Công cụ tạo USB cứu hộ máy tính miễn phí chuẩn UEFI &amp; Legacy</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var navbar = document.querySelector('.navbar-custom');
+            var navbarCollapse = document.getElementById('mainNavbar');
+
+            if (navbar && navbarCollapse && window.bootstrap) {
+                var closeNavbar = function () {
+                    if (navbarCollapse.classList.contains('show')) {
+                        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+                    }
+                };
+
+                document.addEventListener('click', function (event) {
+                    if (!navbar.contains(event.target)) {
+                        closeNavbar();
+                    }
+                });
+
+                navbarCollapse.querySelectorAll('.nav-link, .btn').forEach(function (link) {
+                    link.addEventListener('click', closeNavbar);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
